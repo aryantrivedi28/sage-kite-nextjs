@@ -99,10 +99,27 @@ import bestBloomerangSetupServiceProviders from '@/app/blog/best-bloomerang-setu
 import bloomerangSetupGuideSmallNonprofits from '@/app/blog/bloomerang-setup-guide-small-nonprofits/post';
 import bloomerangImplementationTimeline from '@/app/blog/bloomerang-implementation-timeline/post';
 import bloomerangFundsCampaignsAppeals from '@/app/blog/bloomerang-funds-campaigns-appeals/post';
+import bloomerangPricing from '@/app/blog/bloomerang-pricing/post';
 
 export * from './types';
 
-export const posts: BlogPost[] = [whatIsDubsado, whatIsHoneyBook, dubsadoVsHoneyBook, aiMarketingAutomationMistakes, dubsadoSetupServices, dubsadoForInteriorDesigners, automateServiceBusinessHoneyBook, bestCrmForCoachesAndConsultants, doINeedAConsultantToImplementMindbody, canBloomerangTrackRecurringDonations, bestBloomerangSetupServiceProviders, bloomerangSetupGuideSmallNonprofits, bloomerangImplementationTimeline, bloomerangFundsCampaignsAppeals];
+export const posts: BlogPost[] = [
+      whatIsDubsado, 
+      whatIsHoneyBook, 
+      dubsadoVsHoneyBook, 
+      aiMarketingAutomationMistakes, 
+      dubsadoSetupServices, 
+      dubsadoForInteriorDesigners, 
+      automateServiceBusinessHoneyBook, 
+      bestCrmForCoachesAndConsultants, 
+      doINeedAConsultantToImplementMindbody, 
+      canBloomerangTrackRecurringDonations, 
+      bestBloomerangSetupServiceProviders, 
+      bloomerangSetupGuideSmallNonprofits, 
+      bloomerangImplementationTimeline, 
+      bloomerangFundsCampaignsAppeals, 
+      bloomerangPricing
+];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
  * The listing, sitemap and related posts also show posts published from the
