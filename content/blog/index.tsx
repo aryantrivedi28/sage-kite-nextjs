@@ -100,6 +100,7 @@ import bloomerangSetupGuideSmallNonprofits from '@/app/blog/bloomerang-setup-gui
 import bloomerangImplementationTimeline from '@/app/blog/bloomerang-implementation-timeline/post';
 import bloomerangFundsCampaignsAppeals from '@/app/blog/bloomerang-funds-campaigns-appeals/post';
 import bloomerangPricing from '@/app/blog/bloomerang-pricing/post';
+import mindbodyPricing from '@/app/blog/mindbody-pricing/post';
 
 export * from './types';
 
@@ -118,7 +119,8 @@ export const posts: BlogPost[] = [
       bloomerangSetupGuideSmallNonprofits, 
       bloomerangImplementationTimeline, 
       bloomerangFundsCampaignsAppeals, 
-      bloomerangPricing
+      bloomerangPricing,
+      mindbodyPricing
 ];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
