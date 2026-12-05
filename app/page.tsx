@@ -18,6 +18,15 @@ import { HOME_FAQ_GROUPS } from '../components/home/faqData';
 import { FinalCTA } from '../components/home/FinalCTA';
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/content/share-image';
+import { CrmPlatforms } from '@/components/home/CrmPlatforms';
+import { AutomationLanes } from '@/components/home/AutomationLanes';
+import { ProblemPipeline } from '@/components/home/ProblemPipeline';
+import { ImplementationJourney } from '@/components/home/ImplementationJourney';
+import { ServicesSplit } from '@/components/home/ServicesSplit';
+import { ThreeWays } from '@/components/home/ThreeWays';
+import { OtherPlatformsRow } from '@/components/home/OtherPlatformsRow';
+import { FaqCrm } from '@/components/home/FaqCrm';
+import { FinalCtaCrm } from '@/components/home/FinalCtaCrm';
 
 export const metadata: Metadata = {
   title: 'Business Growth Consulting Services for SMEs | Sage Kite',
@@ -84,6 +93,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <CrmPlatforms />
+        <AutomationLanes />
+        <ProblemPipeline />
+        <ImplementationJourney />
+        <ServicesSplit />
+        <ThreeWays />
+        <OtherPlatformsRow />
         <Problem />
         <GrowthOperations />
         <Systems />
@@ -97,8 +113,9 @@ export default function Home() {
         <Library />
         <Agency />
         <FAQ />
+        <FaqCrm />
         <FinalCTA />
-      </main>
+        <FinalCtaCrm />      </main>
       <Footer />
     </>
   );

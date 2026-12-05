@@ -4,6 +4,7 @@ import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/content/share-image
 
 import "./brand.css";
 import "./globals.css";
+import "./home-crm.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sagekite.com"),
