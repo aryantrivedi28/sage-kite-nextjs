@@ -102,6 +102,7 @@ import bloomerangFundsCampaignsAppeals from '@/app/blog/bloomerang-funds-campaig
 import bloomerangPricing from '@/app/blog/bloomerang-pricing/post';
 import mindbodyPricing from '@/app/blog/mindbody-pricing/post';
 import bloomerangCanadaOutsideUs from '@/app/blog/bloomerang-canada-outside-us/post';
+import mindbodyMessengerAi from '@/app/blog/mindbody-messenger-ai/post';
 
 export * from './types';
 
@@ -123,6 +124,7 @@ export const posts: BlogPost[] = [
       bloomerangPricing,
       mindbodyPricing,
       bloomerangCanadaOutsideUs,
+      mindbodyMessengerAi,
 
 ];
 
