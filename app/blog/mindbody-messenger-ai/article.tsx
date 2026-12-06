@@ -7,7 +7,7 @@ export default function MindbodyMessengerAiArticle() {
     <>
       <p>
         <em>
-          Last checked: 3 December 2026, against Mindbody&apos;s support centre,
+          Last checked: 5 December 2026, against Mindbody&apos;s support centre,
           pricing page and product pages. Mindbody is changing its AI front desk
           products quickly, so confirm plan availability and pricing with Mindbody
           before you buy.

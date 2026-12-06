@@ -11,8 +11,8 @@ const post: BlogPost = {
   category: 'CRM',
   author: AUTHOR,
   authorImage: AUTHOR_IMAGE,
-  publishedAt: '2026-12-03',
-  updatedAt: '2026-12-03',
+  publishedAt: '2026-12-05',
+  updatedAt: '2026-12-05',
   readingTime: '18 min read',
   featuredImage: '/images/blog/mindbody-messenger-ai-missed-call-to-booking.png',
   imageAlt:
