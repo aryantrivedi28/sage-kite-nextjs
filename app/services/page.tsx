@@ -145,11 +145,7 @@ const services: Service[] = [
 
 // "Start with the problem". Each row points to the service block above.
 const starts = [
-  { problem: "We are not sure what to fix first.", service: "consultancy" },
   { problem: "Leads arrive, then go quiet.", service: "crm-implementation" },
-  { problem: "We spend on marketing but cannot see what it returns.", service: "marketing" },
-  { problem: "The system is there, but nobody has time to run it.", service: "specialist-staffing" },
-  { problem: "Our agency has more client work than delivery capacity.", service: "white-label" },
 ];
 
 // "How the services connect": Strategy, Systems, People, Execution, Growth.
