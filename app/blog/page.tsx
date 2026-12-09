@@ -65,7 +65,11 @@ export const metadata: Metadata = {
 export default async function BlogIndexPage() {
   const featured = await getFeaturedPost();
   // For now the featured post is also listed in the grid.
-  const gridPosts = await getPublishedPosts();
+ const gridPosts = (await getPublishedPosts()).sort((a, b) => {
+  const aDate = a.updatedAt ?? a.publishedAt;
+  const bDate = b.updatedAt ?? b.publishedAt;
+  return bDate.localeCompare(aDate); // newest first
+});
 
   return (
     <>
