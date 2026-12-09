@@ -43,31 +43,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    {
-      url: `${BASE_URL}/services/consultancy`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+    // {
+    //   url: `${BASE_URL}/services/consultancy`,
+    //   changeFrequency: 'monthly',
+    //   priority: 0.9,
+    // },
     {
       url: `${BASE_URL}/services/crm-implementation`,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    {
-      url: `${BASE_URL}/services/marketing`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/services/specialist-staffing`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/services/white-label`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+    // {
+    //   url: `${BASE_URL}/services/marketing`,
+    //   changeFrequency: 'monthly',
+    //   priority: 0.9,
+    // },
+    // {
+    //   url: `${BASE_URL}/services/specialist-staffing`,
+    //   changeFrequency: 'monthly',
+    //   priority: 0.9,
+    // },
+    // {
+    //   url: `${BASE_URL}/services/white-label`,
+    //   changeFrequency: 'monthly',
+    //   priority: 0.9,
+    // },
     {
       url: `${BASE_URL}/platforms`,
       changeFrequency: 'weekly',

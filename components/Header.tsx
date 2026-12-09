@@ -163,7 +163,7 @@ export function Header() {
 
         <nav className={`nav ${open ? 'open' : ''}`}>
           <ul>
-                                    <li><Link href="/services" onClick={() => setOpen(false)}>Services</Link></li>
+            <li><Link href="/services" onClick={() => setOpen(false)}>Services</Link></li>
             <li
               ref={platItem}
               className="has-plat"
