@@ -88,11 +88,9 @@ import type { BlogPost } from './types';
 import whatIsDubsado from '@/app/blog/what-is-dubsado/post';
 import whatIsHoneyBook from '@/app/blog/what-is-honeybook/post';
 import dubsadoVsHoneyBook from '@/app/blog/dubsado-vs-honeybook/post';
-import aiMarketingAutomationMistakes from '@/app/blog/ai-marketing-automation-mistakes/post';
 import dubsadoSetupServices from '@/app/blog/dubsado-setup-services/post';
 import dubsadoForInteriorDesigners from '@/app/blog/dubsado-for-interior-designers/post';
 import automateServiceBusinessHoneyBook from '@/app/blog/automate-service-business-honeybook/post';
-import bestCrmForCoachesAndConsultants from '@/app/blog/best-crm-for-coaches-and-consultants/post';
 import doINeedAConsultantToImplementMindbody from '@/app/blog/do-i-need-a-consultant-to-implement-mindbody/post';
 import canBloomerangTrackRecurringDonations from '@/app/blog/can-bloomerang-track-recurring-donations/post';
 import bestBloomerangSetupServiceProviders from '@/app/blog/best-bloomerang-setup-service-providers/post';
@@ -111,11 +109,9 @@ export const posts: BlogPost[] = [
       whatIsDubsado, 
       whatIsHoneyBook, 
       dubsadoVsHoneyBook, 
-      aiMarketingAutomationMistakes, 
       dubsadoSetupServices, 
       dubsadoForInteriorDesigners, 
       automateServiceBusinessHoneyBook, 
-      bestCrmForCoachesAndConsultants, 
       doINeedAConsultantToImplementMindbody, 
       canBloomerangTrackRecurringDonations, 
       bestBloomerangSetupServiceProviders, 
