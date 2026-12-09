@@ -1,81 +1,140 @@
 import type { BlogPost } from '@/content/blog/types';
 import { AUTHOR, AUTHOR_IMAGE } from '@/content/blog/authors';
-import MindbodyConsultantArticle from './article';
+import DoINeedAConsultantToImplementMindbodyArticle from './article';
 
 const post: BlogPost = {
   slug: 'do-i-need-a-consultant-to-implement-mindbody',
-  // H1 in sentence case and SEO title in title case, both as given in the DOCX's "Final SEO metadata".
-  title: 'Do I need a consultant to implement Mindbody?',
-  seoTitle: 'Do I Need a Consultant to Implement Mindbody?',
+  title: 'What setup help does Mindbody include, and when is paid help worth it?',
+  seoTitle: 'What Setup Help Does Mindbody Include? When a Consultant Is Worth It',
   excerpt:
-    'Mindbody includes one-on-one onboarding at no extra cost. Here is when that is enough, when an independent consultant adds value, and how to decide.',
+    'Mindbody includes 1:1 onboarding, training and 24/7 support on every plan. See what costs extra, what you still do yourself, and when outside help pays off.',
   category: 'CRM',
   author: AUTHOR,
   authorImage: AUTHOR_IMAGE,
   publishedAt: '2026-11-11',
-  updatedAt: '2026-11-11',
-  readingTime: '15 min read',
-  featuredImage: '/images/blog/mindbody-consultant-cover.jpg',
-  imageAlt: "Cover image reading 'Do I Need a Consultant to Implement Mindbody?' beside a laptop showing a class booking calendar in a yoga studio",
-  // The DOCX's primary and secondary keywords.
+  updatedAt: '2026-12-08',
+  readingTime: '20 min read',
+  featuredImage: '/images/blog/mindbody-onboarding-setup-help-timeline.png',
+  imageAlt:
+    'Four-stage Mindbody onboarding timeline from planning to go-live beside a studio setup checklist',
   tags: [
-    'Do I need a consultant to implement Mindbody?',
-    'Mindbody onboarding',
-    'Mindbody implementation consultant',
-    'Mindbody setup help',
-    'Mindbody setup',
-    'Mindbody consultant',
+    'Mindbody',
+    'Onboarding',
+    'Consulting',
+    'Studio software',
+    'Setup',
   ],
+  focusKeyword: 'mindbody consultant',
+  secondaryKeywords: [
+    'mindbody onboarding',
+    'mindbody support',
+    'mindbody training',
+    'mindbody certified consultant',
+    'mindbody setup service',
+  ],
+  featured: false,
   relatedPlatform: 'mindbody',
-  guide: [
-    { id: 'mindbody-onboarding-support', title: 'Does Mindbody provide its own implementation and onboarding support?' },
-    { id: 'what-a-consultant-does', title: 'What does a Mindbody consultant actually do?' },
-    { id: 'onboarding-vs-consultant', title: "Mindbody's onboarding vs hiring an independent consultant" },
-    { id: 'when-onboarding-is-enough', title: "When is Mindbody's included onboarding enough?" },
-    { id: 'when-to-hire-a-consultant', title: 'When should you hire a Mindbody consultant?' },
-    { id: 'what-can-go-wrong', title: 'What can go wrong without proper implementation planning?' },
-    { id: 'what-it-costs', title: 'How much does Mindbody implementation consulting cost?' },
-    { id: 'how-to-decide', title: 'How to decide whether you need a Mindbody consultant' },
-    { id: 'what-to-look-for', title: 'What should you look for when hiring a Mindbody consultant?' },
-    { id: 'frequently-asked-questions', title: 'Frequently asked questions' },
-    { id: 'the-bottom-line', title: 'The bottom line' },
-  ],
-  // Same text as the "Frequently asked questions" section in article.tsx.
   faqs: [
     {
-      q: 'Does Mindbody charge an implementation fee?',
-      a: 'Mindbody says there is no onboarding fee on any plan. Premium implementation, some data conversion services and Technical Account Management are priced separately, with no published prices.',
+      q: 'Does Mindbody charge an implementation or onboarding fee?',
+      a: 'No. Mindbody says there is no onboarding fee on any plan. Premium implementation, custom data conversion and Technical Account Management are priced separately, and Mindbody does not publish those prices.',
     },
     {
-      q: 'Can I set up Mindbody without a consultant?',
-      a: "Yes. Many straightforward single-location setups can be completed with Mindbody's included onboarding, provided someone on your team can dedicate the time.",
+      q: 'Does Mindbody charge to transfer my data?',
+      a: 'It can. Mindbody says it helps move your information, but its pricing page also says "we offer a data transfer service (fees may apply)." It does not publish the fee or say exactly which data is covered, so ask for this in your quote.',
     },
     {
-      q: 'Does Mindbody provide one-on-one onboarding?',
-      a: 'Yes. Mindbody states that every customer gets one-on-one setup and training support at no additional cost.',
+      q: 'Is Mindbody support really 24/7?',
+      a: "Mindbody's pricing page says you can reach its team by phone, chat or email 24/7, and its AI Assistant gives instant answers inside the software. The depth of support, such as priority queues or account managers, can vary by plan and business type.",
+    },
+    {
+      q: 'What is a Mindbody Certified Consultant?',
+      a: "It is a consultant listed in Mindbody's public Certified Consultants directory. Mindbody does not publish how they are selected or whether they hold its Learning Center certificate, which is earned through open-book knowledge checks and lasts one year. Their fees are set by each consultant.",
+    },
+    {
+      q: 'What is Mindbody Technical Account Management?',
+      a: "It is a paid service in which Mindbody's own Technical Account Managers help with strategy, staff training, software audits and reporting projects. It is sold in hourly packages or by individual quote, and rates are not published.",
     },
     {
       q: 'How long does Mindbody setup take?',
-      a: 'Mindbody gives no fixed timeline on its pricing page. Its migration guide cites about 30 days for a single location and says multi-location businesses may need longer. Timing depends largely on how quickly you share your information.',
+      a: 'Mindbody says a single location typically takes about 30 days to fully migrate. Multi-location businesses can take longer, and the pace depends on how quickly you provide data and decisions.',
     },
     {
-      q: 'Does Mindbody help migrate client data?',
-      a: 'Yes, within limits. Mindbody lists client profiles, memberships, packages, balances, gift cards and future bookings as importable, but what transfers depends on your current software, and some conversions can cost extra.',
+      q: 'Can I set up Mindbody without a consultant?',
+      a: "Yes. Many single-location studios with simple pricing launch successfully with Mindbody's included onboarding, as long as someone in the business has time to make decisions, supply data and attend training.",
     },
     {
-      q: 'What does an independent Mindbody consultant do?',
-      a: 'They help design and configure Mindbody around your business processes: pricing, memberships, booking rules, lead follow-up, campaigns, reporting and training. Scope varies by project.',
-    },
-    {
-      q: 'Is hiring a Mindbody consultant worth it?',
-      a: 'It depends on complexity. For a simple new studio, usually not. For multiple locations, a migration or a messy existing account, it often can be. Compare the fee with the cost of getting the setup wrong.',
-    },
-    {
-      q: 'Can a consultant help fix an existing Mindbody account?',
-      a: 'Yes. Cleaning up pricing options, offers, permissions and automations is one of the most common reasons to bring in outside help.',
+      q: 'Can a consultant fix an existing Mindbody account?',
+      a: "Yes. Cleaning up pricing options, intro offers, permissions, booking rules and reports in an established account is common work for Mindbody's TAM team and for independent consultants. Mindbody's included onboarding is aimed at new customers.",
     },
   ],
-  content: () => <MindbodyConsultantArticle />,
+  guide: [
+    { id: 'quick-answer', title: 'Quick answer' },
+    {
+      id: 'what-setup-help-does-mindbody-include',
+      title: 'What setup help does Mindbody include?',
+    },
+    {
+      id: 'how-mindbody-onboarding-works',
+      title: 'How Mindbody onboarding works, step by step',
+    },
+    {
+      id: 'what-costs-extra',
+      title: 'What costs extra or depends on your Mindbody plan?',
+    },
+    {
+      id: 'two-grey-areas',
+      title: 'Two grey areas to clarify before you sign',
+    },
+    {
+      id: 'some-setup-goals-need-a-different-plan',
+      title: 'Some setup goals need a different plan, not more onboarding',
+    },
+    {
+      id: 'what-you-still-have-to-do-yourself',
+      title: 'What you still have to do yourself',
+    },
+    {
+      id: 'paid-help-options',
+      title:
+        'Your paid help options: Mindbody TAM, Certified Consultants and independent specialists',
+    },
+    {
+      id: 'what-does-certified-consultant-mean',
+      title: 'What does "Mindbody Certified Consultant" mean?',
+    },
+    {
+      id: 'what-does-an-independent-consultant-do',
+      title: 'What does an independent Mindbody consultant do?',
+    },
+    {
+      id: 'when-is-included-onboarding-enough',
+      title: "When is Mindbody's included onboarding enough?",
+    },
+    {
+      id: 'when-is-paid-help-worth-it',
+      title: 'When is paid Mindbody help worth it?',
+    },
+    {
+      id: 'middle-path',
+      title: 'A middle path: included onboarding plus targeted help',
+    },
+    {
+      id: 'what-can-go-wrong',
+      title: 'What can go wrong without implementation planning?',
+    },
+    {
+      id: 'how-much-does-paid-help-cost',
+      title: 'How much does paid Mindbody help cost?',
+    },
+    {
+      id: 'questions-to-ask',
+      title: 'Questions to ask before you pay for Mindbody help',
+    },
+    { id: 'frequently-asked-questions', title: 'Frequently asked questions' },
+    { id: 'the-bottom-line', title: 'The bottom line' },
+  ],
+  content: () => <DoINeedAConsultantToImplementMindbodyArticle />,
 };
 
 export default post;
