@@ -220,7 +220,6 @@ const study: CaseStudy = {
   cta: {
     heading: 'Strong trust offline, but few new customers finding you in search?',
     text: 'Book a discovery call and we\'ll look at where your demand sits and whether your site is built to capture it.',
-    secondary: { label: 'See our SEO and marketing services', href: '/services/marketing' },
   },
 };
 

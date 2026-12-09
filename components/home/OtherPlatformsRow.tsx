@@ -10,8 +10,6 @@ const OTHER_PLATFORMS = [
 const INDUSTRIES = [
   { name: 'Nonprofits',              href: '/industries/nonprofits' },
   { name: 'Fitness and wellness',    href: '/industries/fitness-wellness' },
-  { name: 'Coaches and course businesses', href: '/industries/coaching' },
-  { name: 'Law firms',               href: '/industries/law-firms' },
 ];
 
 export function OtherPlatformsRow() {

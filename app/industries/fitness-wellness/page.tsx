@@ -581,10 +581,7 @@ export default function FitnessWellnessIndustryPage() {
               <h2 id="conn-title">The work around a fitness and wellness CRM.</h2>
             </div>
             <div className="conn">
-              <Link href="/platforms/mindbody" style={c('var(--coral)')}><strong>Mindbody setup</strong><span>Pricing, intro offers, leads, campaigns and retention.</span></Link>
               <Link href="/services/crm-implementation" style={c('var(--sage)')}><strong>CRM implementation</strong><span>Setup, cleanup and migration on any platform.</span></Link>
-              <Link href="/services/marketing" style={c('var(--sky)')}><strong>Marketing</strong><span>The campaigns that bring new clients to the intro offer.</span></Link>
-              <Link href="/services/specialist-staffing" style={c('var(--ink)')}><strong>Specialist staffing</strong><span>A VA to keep campaigns running and the data clean.</span></Link>
             </div>
           </div>
         </section>

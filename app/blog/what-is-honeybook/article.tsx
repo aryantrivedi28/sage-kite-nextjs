@@ -607,8 +607,7 @@ export default function WhatIsHoneyBookArticle() {
         enquiries, proposals, payments and follow-up should work in your business, then configuring
         the tool to match. That process-first approach is the basis of Sage Kite&apos;s{' '}
         <a href="/services/crm-implementation">CRM implementation</a> work, and a short{' '}
-        <a href="/services/consultancy">consultancy</a> engagement can help if you are weighing
-        several platforms.
+        
       </p>
 
       <h2 id="what-to-do-next">What to do next</h2>

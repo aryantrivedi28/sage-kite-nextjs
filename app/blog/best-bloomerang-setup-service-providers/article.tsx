@@ -708,14 +708,6 @@ export default function BestBloomerangSetupServiceProvidersArticle() {
         clean an existing database? What reports and training are included? Who
         owns the account? What is in the price? What happens after launch?
       </p>
-      <p>
-        For broader help thinking through systems and operations, you can also
-        explore Sage Kite&apos;s{' '}
-        <a href="https://www.sagekite.com/services/consultancy">
-          consultancy services
-        </a>
-        .
-      </p>
 
       <h2 id="agency-or-independent">
         Do you need a full-service agency or an independent Bloomerang consultant?

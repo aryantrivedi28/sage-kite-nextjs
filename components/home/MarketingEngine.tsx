@@ -33,11 +33,6 @@ export function MarketingEngine() {
           </div>
         </div>
         
-        <div className="engine-note" style={{ display: 'flex', gap: '16px' }}>
-          <Link href="/services/marketing#channels" className="u" style={{ color: 'inherit', fontWeight: 500 }}>SEO</Link>
-          <Link href="/services/marketing#channels" className="u" style={{ color: 'inherit', fontWeight: 500 }}>AI SEO</Link>
-          <Link href="/services/marketing" className="u" style={{ color: 'inherit', fontWeight: 500 }}>All marketing services</Link>
-        </div>
       </div>
     </section>
   );

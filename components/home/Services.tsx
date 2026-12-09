@@ -11,7 +11,7 @@ export function Services() {
       
       <div className="svc-grid">
         {/* Consultancy */}
-        <Link href="/services/consultancy" className="svc" style={{ '--c': 'var(--butter)' } as React.CSSProperties}>
+        {/* <Link href="/services/consultancy" className="svc" style={{ '--c': 'var(--butter)' } as React.CSSProperties}>
           <div className="svc-k">Direction</div>
           <h3>Consultancy</h3>
           <div className="tags">
@@ -20,7 +20,7 @@ export function Services() {
             <span className="tag">Fractional CMO</span>
           </div>
           <span className="more" style={{ textDecorationColor: 'var(--c)' }}>Growth consulting</span>
-        </Link>
+        </Link> */}
 
         {/* CRM */}
         <Link href="/services/crm-implementation" className="svc" style={{ '--c': 'var(--sage)' } as React.CSSProperties}>
@@ -37,7 +37,7 @@ export function Services() {
         </Link>
 
         {/* Marketing */}
-        <Link href="/services/marketing" className="svc" style={{ '--c': 'var(--coral)' } as React.CSSProperties}>
+        {/* <Link href="/services/marketing" className="svc" style={{ '--c': 'var(--coral)' } as React.CSSProperties}>
           <div className="svc-k">Demand</div>
           <h3>Marketing</h3>
           <div className="tags">
@@ -48,10 +48,10 @@ export function Services() {
             <span className="tag">Social</span>
           </div>
           <span className="more" style={{ textDecorationColor: 'var(--c)' }}>Marketing services</span>
-        </Link>
+        </Link> */}
 
         {/* Specialist Staffing */}
-        <Link href="/services/specialist-staffing" className="svc" style={{ '--c': 'var(--ink)' } as React.CSSProperties}>
+        {/* <Link href="/services/specialist-staffing" className="svc" style={{ '--c': 'var(--ink)' } as React.CSSProperties}>
           <div className="svc-k">Capability</div>
           <h3>Specialist Staffing</h3>
           <div className="tags">
@@ -60,17 +60,17 @@ export function Services() {
             <span className="tag">Lead generation</span>
           </div>
           <span className="more" style={{ textDecorationColor: 'var(--c)' }}>Recruitment and staffing</span>
-        </Link>
+        </Link> */}
 
         {/* White-label */}
-        <Link href="/services/white-label" className="svc" style={{ '--c': 'var(--sky)' } as React.CSSProperties}>
+        {/* <Link href="/services/white-label" className="svc" style={{ '--c': 'var(--sky)' } as React.CSSProperties}>
           <div className="svc-k">For agencies</div>
           <h3>White-label delivery</h3>
           <div className="tags">
             <span className="tag">Fulfilment under your brand</span>
           </div>
           <span className="more" style={{ textDecorationColor: 'var(--c)' }}>White-label delivery</span>
-        </Link>
+        </Link> */}
       </div>
       </div>
     </section>

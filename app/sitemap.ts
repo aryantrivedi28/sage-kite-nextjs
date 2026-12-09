@@ -43,31 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    // {
-    //   url: `${BASE_URL}/services/consultancy`,
-    //   changeFrequency: 'monthly',
-    //   priority: 0.9,
-    // },
     {
       url: `${BASE_URL}/services/crm-implementation`,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
-    // {
-    //   url: `${BASE_URL}/services/marketing`,
-    //   changeFrequency: 'monthly',
-    //   priority: 0.9,
-    // },
-    // {
-    //   url: `${BASE_URL}/services/specialist-staffing`,
-    //   changeFrequency: 'monthly',
-    //   priority: 0.9,
-    // },
-    // {
-    //   url: `${BASE_URL}/services/white-label`,
-    //   changeFrequency: 'monthly',
-    //   priority: 0.9,
-    // },
     {
       url: `${BASE_URL}/platforms`,
       changeFrequency: 'weekly',
@@ -77,26 +57,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}/industries`,
       changeFrequency: 'monthly',
       priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/industries/real-estate`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/industries/home-services`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/industries/coaching`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/industries/law-firms`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
     },
     {
       url: `${BASE_URL}/industries/fitness-wellness`,
@@ -110,11 +70,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/industries/service-businesses`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/industries/other-businesses`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },

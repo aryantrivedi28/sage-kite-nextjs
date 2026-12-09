@@ -57,42 +57,42 @@ type Industry = {
 // "Where each industry tends to lose customers". Rendered as rows and listed in the
 // Service schema (hasOfferCatalog), so the page and schema always match.
 const industries: Industry[] = [
-  {
-    id: "home-services", name: "Home services", color: "var(--sky)", page: "/industries/home-services",
-    shape: { label: "Urgent + recurring", color: URGENT },
-    who: "Plumbing, HVAC, electrical, cleaning and other trade businesses.",
-    problem: "Calls get answered on a roof or under a sink, and the estimate goes out when someone is back at the office. The quote nobody follows up is often the easiest job to win back: the customer already said they were interested. Service plans tend to slip first when the diary is full.",
-    build: ["Missed-call and web enquiry capture", "Estimate follow-up that stops once the job is booked", "Service plan reminders and renewals", "Review requests after the job is actually finished"],
-    platforms: ["ServiceTitan", "Housecall Pro", "Jobber"],
-    limit: "If pricing lives in one person's head, quotes stay slow. A proper pricebook helps more than automation.",
-  },
-  {
-    id: "real-estate", name: "Real estate", color: "var(--coral)", page: "/industries/real-estate",
-    shape: { label: "Urgent, then slow", color: URGENT },
-    who: "Agents, teams and brokerages handling buyer and seller leads.",
-    problem: "Leads come from portals, the website, open houses and referrals, and not evenly. A routing rule that worked with three agents gets murky with eight, and nobody is sure who owns Saturday night's lead. Then there's the buyer who won't be ready for six months, which is where follow-up usually thins out.",
-    build: ["Routing rules that match how the team works today", "Long-term follow-up plans for the months before a decision", "Accountability reporting the team lead will actually check", "Past-client and referral touchpoints"],
-    platforms: ["Follow Up Boss", "Lofty"],
-    limit: "Routing decides who gets the lead. It doesn't make that agent pick up the phone.",
-  },
-  {
-    id: "law-firms", name: "Law firms", color: "var(--ink)", page: "/industries/law-firms",
-    shape: { label: "Considered", color: CONSIDERED },
-    who: "Firms that take on new clients through enquiries and consultations.",
-    problem: "The gap is usually between the enquiry and the consultation. Someone fills in a form at 9pm, often at a stressful moment, and hears nothing until a conflict check is done and a slot is found. By then they may have contacted two other firms.",
-    build: ["Intake forms that collect what the lawyer needs, once", "Consultation booking and reminders", "Follow-up when a consultation doesn't become an instruction", "A clean handover into Clio Manage when a matter opens"],
-    platforms: ["Clio Grow"],
-    limit: "Automation never gives advice or decides whether to take a case. Client messages are built to your conduct rules and signed off by your firm.",
-  },
-  {
-    id: "coaching", name: "Coaches & course businesses", color: "var(--butter)", page: "/industries/coaching",
-    shape: { label: "Considered + recurring", color: CONSIDERED },
-    who: "Coaches, educators and creators selling programmes, courses and memberships.",
-    problem: "The content is usually fine. What breaks is everything around it: a free guide that triggers a sequence from two launches ago, onboarding that assumes someone bought a different programme, and so many tags and funnels that nobody knows which automations are still live.",
-    build: ["A tag and segment clean-up before anything new is added", "Enquiry-to-call journeys for higher-priced programmes", "Onboarding that matches what someone actually bought", "Re-engagement for students who stop logging in"],
-    platforms: ["Kajabi", "ActiveCampaign"],
-    limit: "A cleaner funnel won't rescue an offer people don't want. If conversion is low at every step, look at the offer first.",
-  },
+  // {
+  //   id: "home-services", name: "Home services", color: "var(--sky)", page: "/industries/home-services",
+  //   shape: { label: "Urgent + recurring", color: URGENT },
+  //   who: "Plumbing, HVAC, electrical, cleaning and other trade businesses.",
+  //   problem: "Calls get answered on a roof or under a sink, and the estimate goes out when someone is back at the office. The quote nobody follows up is often the easiest job to win back: the customer already said they were interested. Service plans tend to slip first when the diary is full.",
+  //   build: ["Missed-call and web enquiry capture", "Estimate follow-up that stops once the job is booked", "Service plan reminders and renewals", "Review requests after the job is actually finished"],
+  //   platforms: ["ServiceTitan", "Housecall Pro", "Jobber"],
+  //   limit: "If pricing lives in one person's head, quotes stay slow. A proper pricebook helps more than automation.",
+  // },
+  // {
+  //   id: "real-estate", name: "Real estate", color: "var(--coral)", page: "/industries/real-estate",
+  //   shape: { label: "Urgent, then slow", color: URGENT },
+  //   who: "Agents, teams and brokerages handling buyer and seller leads.",
+  //   problem: "Leads come from portals, the website, open houses and referrals, and not evenly. A routing rule that worked with three agents gets murky with eight, and nobody is sure who owns Saturday night's lead. Then there's the buyer who won't be ready for six months, which is where follow-up usually thins out.",
+  //   build: ["Routing rules that match how the team works today", "Long-term follow-up plans for the months before a decision", "Accountability reporting the team lead will actually check", "Past-client and referral touchpoints"],
+  //   platforms: ["Follow Up Boss", "Lofty"],
+  //   limit: "Routing decides who gets the lead. It doesn't make that agent pick up the phone.",
+  // },
+  // {
+  //   id: "law-firms", name: "Law firms", color: "var(--ink)", page: "/industries/law-firms",
+  //   shape: { label: "Considered", color: CONSIDERED },
+  //   who: "Firms that take on new clients through enquiries and consultations.",
+  //   problem: "The gap is usually between the enquiry and the consultation. Someone fills in a form at 9pm, often at a stressful moment, and hears nothing until a conflict check is done and a slot is found. By then they may have contacted two other firms.",
+  //   build: ["Intake forms that collect what the lawyer needs, once", "Consultation booking and reminders", "Follow-up when a consultation doesn't become an instruction", "A clean handover into Clio Manage when a matter opens"],
+  //   platforms: ["Clio Grow"],
+  //   limit: "Automation never gives advice or decides whether to take a case. Client messages are built to your conduct rules and signed off by your firm.",
+  // },
+  // {
+  //   id: "coaching", name: "Coaches & course businesses", color: "var(--butter)", page: "/industries/coaching",
+  //   shape: { label: "Considered + recurring", color: CONSIDERED },
+  //   who: "Coaches, educators and creators selling programmes, courses and memberships.",
+  //   problem: "The content is usually fine. What breaks is everything around it: a free guide that triggers a sequence from two launches ago, onboarding that assumes someone bought a different programme, and so many tags and funnels that nobody knows which automations are still live.",
+  //   build: ["A tag and segment clean-up before anything new is added", "Enquiry-to-call journeys for higher-priced programmes", "Onboarding that matches what someone actually bought", "Re-engagement for students who stop logging in"],
+  //   platforms: ["Kajabi", "ActiveCampaign"],
+  //   limit: "A cleaner funnel won't rescue an offer people don't want. If conversion is low at every step, look at the offer first.",
+  // },
   {
     id: "service-businesses", name: "Client-based service businesses", color: "var(--sage)", page: "/industries/service-businesses",
     shape: { label: "Considered", color: CONSIDERED },
@@ -120,15 +120,15 @@ const industries: Industry[] = [
     platforms: ["Bloomerang"],
     limit: "Major donors need relationships, not sequences. Automation can remind you to call. It shouldn't do the calling.",
   },
-  {
-    id: "cross-industry", name: "Everyone else", color: "var(--sage)", page: "/industries/other-businesses",
-    shape: { label: "Any shape", color: 'var(--sage)' },
-    who: "Clinics, agencies, B2B firms and businesses that don't fit an industry platform.",
-    problem: "Not every business fits a vertical platform, and plenty shouldn't try. A multi-location clinic, a B2B consultancy or a growing agency often needs a general CRM shaped around its own process instead.",
-    build: ["Pipelines built from your actual sales stages", "Lead capture and follow-up across every channel you use", "Reporting tied to decisions someone will make", "Migration from the tool you've outgrown"],
-    platforms: ["GoHighLevel", "HubSpot", "Keap", "ActiveCampaign"],
-    limit: "More freedom also means more ways to build something nobody can maintain. That's why we document what we build.",
-  },
+  // {
+  //   id: "cross-industry", name: "Everyone else", color: "var(--sage)", page: "/industries/other-businesses",
+  //   shape: { label: "Any shape", color: 'var(--sage)' },
+  //   who: "Clinics, agencies, B2B firms and businesses that don't fit an industry platform.",
+  //   problem: "Not every business fits a vertical platform, and plenty shouldn't try. A multi-location clinic, a B2B consultancy or a growing agency often needs a general CRM shaped around its own process instead.",
+  //   build: ["Pipelines built from your actual sales stages", "Lead capture and follow-up across every channel you use", "Reporting tied to decisions someone will make", "Migration from the tool you've outgrown"],
+  //   platforms: ["GoHighLevel", "HubSpot", "Keap", "ActiveCampaign"],
+  //   limit: "More freedom also means more ways to build something nobody can maintain. That's why we document what we build.",
+  // },
 ];
 
 const symptoms = [
@@ -599,9 +599,6 @@ export default function IndustriesPage() {
             </div>
             <div className="conn">
               <Link href="/services/crm-implementation" style={c('var(--sage)')}><strong>CRM implementation</strong><span>Setup, cleanup and migration, built around how you sell.</span></Link>
-              <Link href="/services/consultancy" style={c('var(--butter)')}><strong>Growth consultancy</strong><span>Decide what the system must support before anything is built.</span></Link>
-              <Link href="/services/marketing" style={c('var(--coral)')}><strong>Marketing</strong><span>SEO, paid media and email that bring the right enquiries in.</span></Link>
-              <Link href="/services/specialist-staffing#crm-automation-va" style={c('var(--ink)')}><strong>CRM and automation VA</strong><span>Someone to keep the data clean and workflows running.</span></Link>
             </div>
           </div>
         </section>

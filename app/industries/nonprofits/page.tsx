@@ -109,7 +109,6 @@ const capabilities: Capability[] = [
 const platforms = [
   { name: "Bloomerang", href: "/platforms/bloomerang", color: "var(--sky)", text: "Donor records, gift entry, acknowledgements, Journey Automation and retention reporting, built around keeping donors. For nonprofits in the US and Canada." },
   { name: "The database you already have", href: "/services/crm-implementation", color: "var(--sage)", text: "If your donor database works but has drifted, fixing it is usually cheaper and less disruptive than moving, and we'll say so." },
-  { name: "Outside the US and Canada", href: "/services/consultancy", color: "var(--coral)", text: "Donor platforms vary by country, especially for receipts and tax relief. We help you choose one that works where you are, then set it up the same way." },
 ];
 
 const limits = [
@@ -589,8 +588,6 @@ export default function NonprofitsIndustryPage() {
             <div className="conn">
               <Link href="/platforms/bloomerang" style={c('var(--sky)')}><strong>Bloomerang setup</strong><span>Records, gift entry, acknowledgements and Journey Automation.</span></Link>
               <Link href="/services/crm-implementation" style={c('var(--sage)')}><strong>CRM implementation</strong><span>Cleanup and migration on any platform.</span></Link>
-              <Link href="/services/marketing" style={c('var(--coral)')}><strong>Marketing</strong><span>Email and campaigns that bring in new supporters.</span></Link>
-              <Link href="/services/specialist-staffing" style={c('var(--ink)')}><strong>Specialist staffing</strong><span>A VA to keep gift entry consistent and records clean.</span></Link>
             </div>
           </div>
         </section>

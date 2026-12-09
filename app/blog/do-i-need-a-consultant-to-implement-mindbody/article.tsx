@@ -38,7 +38,6 @@ export default function MindbodyConsultantArticle() {
       </ul>
 
       <h2 id="what-a-consultant-does">What does a Mindbody consultant actually do?</h2>
-      <p><a href="/services/consultancy">A consultant</a> works on the business side of the project before and alongside the software. Where an onboarding specialist is concerned with getting your account configured correctly, an independent consultant is typically concerned with whether the way you have decided to run things is the right one, and then building to match. Depending on the project, that can include:</p>
       <ul>
         <li>mapping how a new client goes from enquiry to first class to member, and where that journey currently breaks</li>
         <li>structuring services, pricing options, packages and membership contracts so they are clear to clients and to your front desk</li>
@@ -196,7 +195,6 @@ export default function MindbodyConsultantArticle() {
 
       <h2 id="the-bottom-line">The bottom line</h2>
       <p>Not every business needs an independent Mindbody consultant. Mindbody&apos;s included onboarding is built to get a straightforward account live, and for a simple studio it is often enough. Extra expertise pays off when the business is more complex, when an existing account needs untangling, when data is being migrated, or when you want lead follow-up and retention designed deliberately rather than left to defaults.</p>
-      <p>If you want a second opinion on where you fall, Sage Kite, a <a href="/services/consultancy">business growth consultancy</a>, can review your setup or plan and help configure Mindbody around how you win, serve and keep clients. You can read more about our <a href="/platforms/mindbody">Mindbody setup and consulting work</a> and start with a discovery conversation.</p>
     </>
   );
 }

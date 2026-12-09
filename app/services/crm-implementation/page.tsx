@@ -515,12 +515,6 @@ export default function CrmImplementationPage() {
               <h2 id="conn-title">The CRM is one part of the growth system.</h2>
               <p className="sub">It records and routes every lead. The work around it decides what to sell, brings demand in and keeps the system running.</p>
             </div>
-            <div className="conn">
-              <Link href="/services/consultancy" style={c('var(--butter)')}><strong>Growth consultancy</strong><span>Decide what the CRM must support before anything is built.</span></Link>
-              <Link href="/services/marketing" style={c('var(--coral)')}><strong>Marketing</strong><span>SEO, paid media and email that bring leads into the CRM.</span></Link>
-              <Link href="/services/specialist-staffing#crm-automation-va" style={c('var(--ink)')}><strong>CRM and automation VA</strong><span>Someone to keep data clean and workflows running.</span></Link>
-              <Link href="/services/white-label" style={c('var(--sky)')}><strong>White-label for agencies</strong><span>CRM builds for your clients, delivered under your brand.</span></Link>
-            </div>
           </div>
         </section>
 

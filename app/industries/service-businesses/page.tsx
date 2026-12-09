@@ -587,7 +587,6 @@ export default function ServiceBusinessesIndustryPage() {
               <Link href="/platforms/dubsado" style={c('var(--coral)')}><strong>Dubsado setup</strong><span>Forms, flows, proposals and branding.</span></Link>
               <Link href="/platforms/honeybook" style={c('var(--sky)')}><strong>HoneyBook setup</strong><span>Pipeline, automations and payments.</span></Link>
               <Link href="/blog/dubsado-setup-services" style={c('var(--sage)')}><strong>What Dubsado setup involves</strong><span>The steps, in more detail.</span></Link>
-              <Link href="/services/specialist-staffing" style={c('var(--ink)')}><strong>Specialist staffing</strong><span>A VA to keep the client journey running.</span></Link>
             </div>
           </div>
         </section>

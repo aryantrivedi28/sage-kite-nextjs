@@ -12,9 +12,6 @@ export function Agency() {
               White-label fulfilment, with scope and client communication agreed before work begins.
             </p>
           </div>
-          <div className="cta-col">
-            <Link href="/services/white-label" className="btn">Explore white-label delivery</Link>
-          </div>
         </div>
       </div>
     </section>

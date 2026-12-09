@@ -791,7 +791,7 @@ export default function DubsadoVsHoneyBookArticle() {
       </p>
       <p>
         If you are weighing these against a broader stack, a short{' '}
-        <a href="/services/consultancy">consultancy</a> engagement can map the process before you
+        engagement can map the process before you
         choose, and <a href="/services/crm-implementation">CRM implementation</a> help can configure
         whichever platform you select.
       </p>

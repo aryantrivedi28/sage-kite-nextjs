@@ -207,7 +207,7 @@ export function Header() {
                 </div>
               </div>
             </li>
-            <li><Link href="/industries" onClick={() => setOpen(false)}>Industries</Link></li>
+            {/* <li><Link href="/industries" onClick={() => setOpen(false)}>Industries</Link></li> */}
             <li><Link href="/case-studies" onClick={() => setOpen(false)}>Case studies</Link></li>
             <li><Link href="/blog" onClick={() => setOpen(false)}>Blogs</Link></li>
             <li><Link href="/about" onClick={() => setOpen(false)}>About us</Link></li>

@@ -19,18 +19,13 @@ export function Footer() {
 
           <div>
             <h2>Services</h2>
-            {/* <Link href="/services/consultancy">Business growth consulting</Link><br /> */}
             <Link href="/services/crm-implementation">CRM implementation</Link><br />
             <Link href="/services/crm-implementation#custom-crm">Custom CRM development</Link><br />
-            {/* <Link href="/services/marketing">Marketing</Link><br />
-            <Link href="/services/specialist-staffing">Specialist staffing</Link><br />
-            <Link href="/services/white-label">White-label delivery</Link> */}
           </div>
 
           <div>
             <h2>Explore</h2>
             <Link href="/platforms">Platforms</Link><br />
-            <Link href="/industries">Industries</Link><br />
             <Link href="/case-studies">Case studies</Link><br />
             <Link href="/blog">Insights</Link><br />
             <Link href="/insights/founders-thoughts">Founder's Thoughts</Link>

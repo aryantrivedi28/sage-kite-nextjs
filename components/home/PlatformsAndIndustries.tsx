@@ -31,7 +31,7 @@ export function PlatformsAndIndustries() {
             <h2 style={{ maxWidth: '14em' }}>SMEs in the US, Canada, Europe, Australia and New Zealand.</h2>
             
             <div className="ind-grid">
-              <Link href="/industries/real-estate">
+              {/* <Link href="/industries/real-estate">
                 Real estate <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
               <Link href="/industries/home-services">
@@ -42,7 +42,7 @@ export function PlatformsAndIndustries() {
               </Link>
               <Link href="/industries/law-firms">
                 Law firms <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </Link>
+              </Link> */}
               <Link href="/industries/fitness-wellness">
                 Fitness and wellness <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
