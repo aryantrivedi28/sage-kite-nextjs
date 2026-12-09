@@ -6,25 +6,25 @@ const SITE_URL = "https://www.sagekite.com";
 const PAGE_URL = `${SITE_URL}/about`;
 
 export const metadata: Metadata = {
-  title: "About Sage Kite | Business Growth Consultancy",
+  title: "About Sage Kite | CRM Services Team",
   description:
-    "Meet Sage Kite, a business growth consultancy founded by Aryan Trivedi that brings strategy, CRM, marketing, automation and specialist people together.",
+    "Meet the people behind Sage Kite's CRM services. Learn how our team helps businesses set up, improve and support Bloomerang, Mindbody, Dubsado and HoneyBook.",
   keywords: ["about Sage Kite", "business growth consultancy", "CRM and automation consultancy", "growth systems", "SME consulting"],
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
     siteName: "Sage Kite",
     url: "https://www.sagekite.com/about",
-    title: "About Sage Kite | Business Growth Consultancy",
+    title: "About Sage Kite | CRM Services Team",
     description:
-      "Meet Sage Kite, a business growth consultancy helping growing businesses make sense of technology, marketing, automation, AI and people through better systems.",
+      "Meet the people behind Sage Kite's CRM services. Learn how our team helps businesses set up, improve and support Bloomerang, Mindbody, Dubsado and HoneyBook.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Sage Kite | Business Growth Consultancy",
+    title: "About Sage Kite | CRM Services Team",
     description:
-      "Sage Kite improves the systems, people and execution behind growth for small and medium-sized businesses.",
+      "Meet the people behind Sage Kite's CRM services. Learn how our team helps businesses set up, improve and support Bloomerang, Mindbody, Dubsado and HoneyBook.",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
@@ -37,7 +37,7 @@ const jsonLd = {
       "@type": "AboutPage",
       "@id": `${PAGE_URL}/#webpage`,
       url: PAGE_URL,
-      name: "About Sage Kite | Business Growth Consultancy",
+      name: "About Sage Kite | CRM Services Team",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
       breadcrumb: { "@id": `${PAGE_URL}/#breadcrumb` },

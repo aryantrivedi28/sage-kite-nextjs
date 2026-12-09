@@ -11,8 +11,8 @@ const SITE_URL = "https://www.sagekite.com";
 const PAGE_URL = `${SITE_URL}/services/crm-implementation`;
 
 export const metadata: Metadata = {
-  title: "CRM Implementation Services for Growing Teams | Sage Kite",
-  description: "Sage Kite provides CRM implementation services, from pipeline setup and data migration to automation and reporting, helping your team manage leads and close sales.",
+  title: "CRM Implementation Services & Support | Sage Kite",
+  description: "CRM implementation services for new setups, data migration and workflow configuration, plus help improving existing accounts and ongoing support.",
   keywords: ["CRM Implementation Services", "CRM Implementation Consultant", "CRM Setup Services", "CRM Data Migration", "CRM Automation Services", "CRM Workflow Automation", "CRM Consulting Services"],
   alternates: {
     canonical: PAGE_URL,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "Sage Kite",
     url: PAGE_URL,
     title: "CRM Implementation Services That Fit Your Sales | Sage Kite",
-    description: "See how Sage Kite CRM implementation services organise leads, automate follow-up, and connect reporting, so your team can manage opportunities and track revenue.",
+    description: "CRM implementation services for new setups, data migration and workflow configuration, plus help improving existing accounts and ongoing support.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {

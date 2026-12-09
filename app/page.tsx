@@ -29,27 +29,27 @@ import { FaqCrm } from '@/components/home/FaqCrm';
 import { FinalCtaCrm } from '@/components/home/FinalCtaCrm';
 
 export const metadata: Metadata = {
-  title: 'Business Growth Consulting Services for SMEs | Sage Kite',
+  title: 'CRM Consulting Services, Setup & Support | Sage Kite',
   description:
-    'Sage Kite offers business growth consulting, CRM, marketing and specialist support to help small and medium-sized businesses improve processes and revenue.',
+    'Get CRM consulting, setup, fixes and ongoing support for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
   keywords: ["Business Growth Consulting", "Business Consulting Services", "CRM Implementation Services", "Digital Marketing Services", "Business Growth Strategy", "Specialist Staffing Services", "White Label Services"],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Sage Kite',
     url: 'https://www.sagekite.com/',
-    title: 'Business Growth Consulting for Growing SMEs | Sage Kite',
+    title: 'CRM Consulting Services, Setup & Support | Sage Kite',
     description:
-      'See how Sage Kite combines business growth consulting, CRM, marketing, and specialist support to help businesses improve operations and generate more revenue.',
+      'Get CRM consulting, setup, fixes and ongoing support for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
     images: DEFAULT_OG_IMAGES,
   },
   // Same text as the root layout's twitter block except the title, which now matches the page title.
   // A page-level twitter block replaces the root one, so the rest is repeated here.
   twitter: {
     card: 'summary_large_image',
-    title: 'Business Growth Consulting & Consultancy for SMEs | Sage Kite',
+    title: 'CRM Consulting Services, Setup & Support | Sage Kite',
     description:
-      'Sage Kite improves the systems, people and execution behind growth for small and medium-sized businesses.',
+      'Get CRM consulting, setup, fixes and ongoing support for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
@@ -61,9 +61,9 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': 'https://www.sagekite.com/#webpage',
       url: 'https://www.sagekite.com/',
-      name: 'Business growth consulting for SMEs | Sage Kite',
+      name: 'CRM Consulting Services, Setup & Support | Sage Kite',
       description:
-        'Sage Kite is a business growth consultancy that improves the systems, people and execution behind growth.',
+        'Get CRM consulting, setup, fixes and ongoing support for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
       isPartOf: { '@id': 'https://www.sagekite.com/#website' },
       about: { '@id': 'https://www.sagekite.com/#organization' },
       inLanguage: 'en',
