@@ -102,6 +102,7 @@ import mindbodyPricing from '@/app/blog/mindbody-pricing/post';
 import bloomerangCanadaOutsideUs from '@/app/blog/bloomerang-canada-outside-us/post';
 import mindbodyMessengerAi from '@/app/blog/mindbody-messenger-ai/post';
 import bloomerangConsultantVsBloomerangServices from '@/app/blog/bloomerang-consultant-vs-bloomerang-services/post';
+import mindbodyMembershipsClassPacksContracts from '@/app/blog/mindbody-memberships-class-packs-contracts/post';
 
 export * from './types';
 
@@ -123,7 +124,7 @@ export const posts: BlogPost[] = [
       bloomerangCanadaOutsideUs,
       mindbodyMessengerAi,
       bloomerangConsultantVsBloomerangServices,
-
+      mindbodyMembershipsClassPacksContracts,
 ];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
