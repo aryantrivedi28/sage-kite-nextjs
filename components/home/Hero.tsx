@@ -60,62 +60,54 @@
 // }
 
 
-
 import Link from 'next/link';
 
 export function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-copy reveal">
-          <div className="ribbon" aria-hidden="true">
-            <span className="c"></span>
-            <span className="b"></span>
-            <span className="s"></span>
-          </div>
-          <p className="label">CRM setup, implementation and support</p>
+          <p className="label">CRM consulting, setup and support</p>
           <h1>
-            CRM setup, implementation and support for <span className="u">Bloomerang, Mindbody,</span> <span className="u">Dubsado and HoneyBook.</span>
+            <span className="u">CRM Consulting,</span> Setup &amp; Support for Growing Businesses
           </h1>
           <p className="lede sub">
-            Sage Kite sets up, fixes and supports your CRM — organising records, building workflows, connecting forms and training your team. Bloomerang for nonprofits, Mindbody for studios, Dubsado and HoneyBook for service businesses.
+            We set up, fix and support CRM systems, with current specialisations in Bloomerang, Mindbody, Dubsado and HoneyBook.
           </p>
           <div className="cta-row">
-            <Link href="/contact" className="btn">Discuss your CRM project</Link>
-            <Link href="#platforms" className="text-link">Choose your platform</Link>
+            <Link href="/contact" className="btn">Discuss Your CRM Project</Link>
+            <Link href="#platforms" className="text-link">Explore Our Platforms</Link>
           </div>
         </div>
 
-        <div className="hero-visual reveal">
+        <div className="hero-visual reveal" aria-hidden="true">
           <div className="ui hv-pipeline">
             <div className="ui-title">Client journey <b>Example</b></div>
-            <div className="bar-row"><span className="label" style={{margin:0}}>Enquiry</span><div className="track"><span className="fill" style={{'--w': '85%'} as React.CSSProperties}></span></div><b>01</b></div>
-            <div className="bar-row"><span className="label" style={{margin:0}}>Proposal</span><div className="track"><span className="fill" style={{'--w': '65%'} as React.CSSProperties}></span></div><b>02</b></div>
-            <div className="bar-row"><span className="label" style={{margin:0}}>Contract</span><div className="track"><span className="fill" style={{'--w': '45%'} as React.CSSProperties}></span></div><b>03</b></div>
-            <div className="bar-row won"><span className="label" style={{margin:0}}>Payment</span><div className="track"><span className="fill" style={{'--w': '25%'} as React.CSSProperties}></span></div><b>04</b></div>
+            <div className="bar-row"><span>Enquiry</span><div className="track"><span className="fill" style={{'--w':'85%'} as React.CSSProperties}></span></div><b>01</b></div>
+            <div className="bar-row"><span>Proposal</span><div className="track"><span className="fill" style={{'--w':'65%'} as React.CSSProperties}></span></div><b>02</b></div>
+            <div className="bar-row"><span>Contract</span><div className="track"><span className="fill" style={{'--w':'45%'} as React.CSSProperties}></span></div><b>03</b></div>
+            <div className="bar-row won"><span>Payment</span><div className="track"><span className="fill" style={{'--w':'25%'} as React.CSSProperties}></span></div><b>04</b></div>
           </div>
 
           <div className="ui hv-flow">
             <div className="ui-title">Automation <b>Example</b></div>
             <ul className="flow">
-              <li><span className="dot"></span> Form submitted</li>
-              <li><span className="dot"></span> Record created in your CRM</li>
-              <li><span className="dot"></span> Follow-up task assigned</li>
-              <li><span className="dot"></span> Booking, gift or payment recorded</li>
-              <li><span className="dot"></span> Report updated</li>
+              <li><span className="dot"></span>Form submitted</li>
+              <li><span className="dot"></span>Record created in your CRM</li>
+              <li><span className="dot"></span>Follow-up task assigned</li>
+              <li><span className="dot"></span>Booking, gift or payment recorded</li>
+              <li><span className="dot" style={{background:'var(--coral)'}}></span>Report updated</li>
             </ul>
           </div>
 
           <div className="ui hv-revenue">
             <div className="ui-title">Reporting <b>Example</b></div>
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none">
-              <polyline points="0,35 20,30 40,32 60,20 80,15 100,5" fill="none" stroke="var(--coral)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <svg viewBox="0 0 160 60" width="100%" height="70" preserveAspectRatio="none">
+              <polyline points="2,52 24,44 46,47 70,33 94,27 118,19 158,6" fill="none" stroke="var(--coral)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
 
-          <p className="hv-caption">
-            Illustrative interface. Sample data, not client results.
-          </p>
+          <p className="hv-caption">Illustrative interface. Sample data.</p>
         </div>
       </div>
     </section>

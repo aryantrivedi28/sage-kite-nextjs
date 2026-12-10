@@ -6,23 +6,28 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import logo from '@/public/sage-kite-logo-transparent.png';
-import { PLATFORM_GROUPS, PLATFORMS, type PlatformGroup } from '@/content/platforms';
+import { PLATFORMS } from '@/content/platforms';
 
 /** The Platforms dropdown's id (aria-controls on its chevron button). */
 export const PLATFORM_MENU_ID = 'nav-platforms';
 
 /*
- * Rows of the dropdown: only platforms with a `slug` (a published page), each labelled with its
- * group's navLabel (else label). "General CRMs" is the cross-industry group; "By industry" is every
- * other group, in PLATFORM_GROUPS order, then PLATFORMS order inside a group (decision.md D071).
+ * The four current specialisations, in the order shown in the homepage Platform cards
+ * (components/home/PlatformCards.tsx). Filtered from PLATFORMS so names/slugs/labels
+ * stay in one place. Only platforms with a `slug` (a published page) can appear.
  */
-interface PlatformRow { name: string; slug: string; group: PlatformGroup }
-const rowsOf = (group: PlatformGroup): PlatformRow[] =>
-  PLATFORMS.flatMap((p) => (p.group === group.id && p.slug ? [{ name: p.name, slug: p.slug, group }] : []));
-const GENERAL_ROWS = PLATFORM_GROUPS.filter((g) => g.id === 'cross-industry').flatMap(rowsOf);
-const INDUSTRY_ROWS = PLATFORM_GROUPS.filter((g) => g.id !== 'cross-industry').flatMap(rowsOf);
+const SPECIALISATION_SLUGS = ['bloomerang', 'mindbody', 'dubsado', 'honeybook'] as const;
 
-/** Hover opens the dropdown only with a mouse, and only at the desktop layout (the mobile menu is below 1041px). */
+const SPECIALISATION_ROWS = SPECIALISATION_SLUGS.flatMap((slug) => {
+  const p = PLATFORMS.find((x) => x.slug === slug);
+  return p && p.slug ? [{ name: p.name, slug: p.slug, group: p.group }] : [];
+});
+
+/** Group labels come from PLATFORM_GROUPS; look up once. */
+import { PLATFORM_GROUPS } from '@/content/platforms';
+const groupFor = (id: string) => PLATFORM_GROUPS.find((g) => g.id === id);
+
+/** Hover opens the dropdown only with a mouse, at the desktop layout (mobile menu is below 1041px). */
 const canHoverOpen = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
@@ -32,7 +37,6 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [platOpen, setPlatOpenState] = useState(false);
-  // The same value, readable at once by event handlers: hover and a click can arrive before React re-renders.
   const platOpenNow = useRef(false);
   const setPlatOpen = (next: boolean) => {
     platOpenNow.current = next;
@@ -41,7 +45,6 @@ export function Header() {
   const platItem = useRef<HTMLLIElement>(null);
   const platButton = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // True while the dropdown is open only because the pointer is over it; a click then keeps it open.
   const openedByHover = useRef(false);
 
   const cancelClose = () => {
@@ -53,18 +56,15 @@ export function Header() {
     openedByHover.current = false;
     setPlatOpen(false);
   };
-  /** Any link in the menu: close the dropdown and the mobile menu. */
   const closeAll = () => {
     closePlatforms();
     setOpen(false);
   };
 
-  // A new page closes the dropdown.
   useEffect(() => {
     closePlatforms();
   }, [pathname]);
 
-  // While open: Escape and a click outside close it.
   useEffect(() => {
     if (!platOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -101,7 +101,6 @@ export function Header() {
   };
   const onPlatToggle = () => {
     cancelClose();
-    // Opened by hovering, then clicked: keep it open (until Escape, a click outside or focus leaving).
     if (platOpenNow.current && openedByHover.current) {
       openedByHover.current = false;
       return;
@@ -110,8 +109,11 @@ export function Header() {
     setPlatOpen(!platOpenNow.current);
   };
 
-  const platformRow = (p: PlatformRow) => {
+  const platformRow = (p: { name: string; slug: string; group: string }) => {
     const href = `/platforms/${p.slug}`;
+    const g = groupFor(p.group);
+    const colour = g?.color ?? 'var(--sage)';
+    const label = g?.navLabel ?? g?.label ?? '';
     return (
       <li key={p.slug}>
         <Link
@@ -119,29 +121,26 @@ export function Header() {
           href={href}
           onClick={closeAll}
           aria-current={pathname === href ? 'page' : undefined}
-          style={{ '--c': p.group.color } as CSSProperties}
+          style={{ '--c': colour } as CSSProperties}
         >
           <span className="plat-name">{p.name}</span>
-          <span className="plat-ind"><span className="plat-dot" aria-hidden="true" />{p.group.navLabel ?? p.group.label}</span>
+          <span className="plat-ind">
+            <span className="plat-dot" aria-hidden="true" />
+            {label}
+          </span>
         </Link>
       </li>
     );
   };
-  const allPlatforms = (
-    <p className="plat-foot">
-      <Link href="/platforms" onClick={closeAll}>All platforms <ArrowRight size={16} aria-hidden="true" /></Link>
-    </p>
-  );
 
   return (
     <header className="site-header">
       <div className="wrap header-inner">
         <Link href="/" className="logo">
-          {/* Displayed at --w (135px, 140px at 420px and below) in globals.css. The fixed
-              aspect-ratio keeps the original's proportions; a resized file rounds its height. */}
           <Image
             src={logo}
-            alt="Sage Kite" title="Sage Kite"
+            alt="Sage Kite"
+            title="Sage Kite"
             sizes="(max-width: 420px) 140px, 135px"
             loading="eager"
             style={{ aspectRatio: `${logo.width} / ${logo.height}` }}
@@ -154,7 +153,7 @@ export function Header() {
             if (open) closePlatforms();
             setOpen(!open);
           }}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
@@ -163,14 +162,13 @@ export function Header() {
 
         <nav className={`nav ${open ? 'open' : ''}`}>
           <ul>
-            <li><Link href="/services" onClick={() => setOpen(false)}>Services</Link></li>
+            {/* Platforms — first, per v5 */}
             <li
               ref={platItem}
               className="has-plat"
               onMouseEnter={onPlatEnter}
               onMouseLeave={onPlatLeave}
               onBlur={(e) => {
-                // Focus moved to something outside the item (Tab past the last link, or Shift+Tab before it).
                 const next = e.relatedTarget as Node | null;
                 if (next && !platItem.current?.contains(next)) closePlatforms();
               }}
@@ -189,34 +187,41 @@ export function Header() {
                   <ChevronDown size={16} aria-hidden="true" />
                 </button>
               </div>
-              {/* Always rendered, so every platform page is linked from the HTML of every page; hidden by CSS when closed. */}
               <div id={PLATFORM_MENU_ID} className={`plat-menu${platOpen ? ' is-open' : ''}`}>
-                <div className={`plat-panel${GENERAL_ROWS.length ? '' : ' no-side'}`}>
-                  {GENERAL_ROWS.length > 0 && (
-                    <div className="plat-side">
-                      <p className="plat-head">General CRMs</p>
-                      <ul>{GENERAL_ROWS.map(platformRow)}</ul>
-                      {allPlatforms}
-                    </div>
-                  )}
+                <div className="plat-panel no-side">
                   <div className="plat-main">
-                    <p className="plat-head">By industry</p>
-                    <ul className="plat-list">{INDUSTRY_ROWS.map(platformRow)}</ul>
-                    {GENERAL_ROWS.length === 0 && allPlatforms}
+                    <p className="plat-head">Our platforms</p>
+                    <ul className="plat-list">{SPECIALISATION_ROWS.map(platformRow)}</ul>
+                    <p className="plat-foot">
+                      <Link href="/platforms" onClick={closeAll}>
+                        All platforms <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </p>
                   </div>
                 </div>
               </div>
             </li>
-            {/* <li><Link href="/industries" onClick={() => setOpen(false)}>Industries</Link></li> */}
-            <li><Link href="/case-studies" onClick={() => setOpen(false)}>Case studies</Link></li>
-            <li><Link href="/blog" onClick={() => setOpen(false)}>Blogs</Link></li>
-            <li><Link href="/about" onClick={() => setOpen(false)}>About us</Link></li>
-            <li className="mobile-only-btn"><Link href="/contact" className="btn btn-small" onClick={() => setOpen(false)}>Get in touch</Link></li>
+
+            {/* Services */}
+            <li><Link href="/services" onClick={() => setOpen(false)}>Services</Link></li>
+
+            {/* Guides */}
+            <li><Link href="/blog" onClick={() => setOpen(false)}>Guides</Link></li>
+
+            {/* About */}
+            <li><Link href="/about" onClick={() => setOpen(false)}>About</Link></li>
+
+            {/* Mobile-only CTA */}
+            <li className="mobile-only-btn">
+              <Link href="/contact" className="btn btn-small" onClick={() => setOpen(false)}>
+                Discuss Your Project
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <div className="header-cta">
-          <Link href="/contact" className="btn btn-small">Get in touch</Link>
+          <Link href="/contact" className="btn btn-small">Discuss Your Project</Link>
         </div>
       </div>
     </header>
