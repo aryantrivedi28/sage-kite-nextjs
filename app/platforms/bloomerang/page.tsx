@@ -2,15 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Check } from "lucide-react";
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/content/share-image';
 
 const PAGE_URL = "https://www.sagekite.com/platforms/bloomerang";
 
 export const metadata: Metadata = {
-  title: "Bloomerang CRM Setup & Consulting Services | Sage Kite",
-  description: "Bloomerang consulting from Sage Kite: donor data cleanup, gift entry, acknowledgements, Journey Automation, reporting and training for nonprofits.",
+  title: "Bloomerang Setup & Consulting for Nonprofits | Sage Kite",
+  description: "Bloomerang setup and implementation for nonprofits: data cleanup, gift coding, acknowledgements, Journey Automation, reporting and training.",
   keywords: ["Bloomerang consultant", "Bloomerang implementation", "Bloomerang CRM setup", "Bloomerang data migration", "Bloomerang Journey Automation", "nonprofit CRM consultant"],
   alternates: {
     canonical: PAGE_URL,
@@ -19,87 +18,19 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Sage Kite",
     url: PAGE_URL,
-    title: "Bloomerang CRM setup and consulting services | Sage Kite",
-    description: "Sage Kite sets up Bloomerang around how your nonprofit raises money and keeps donors: clean records, gift entry, acknowledgements, automation and reporting.",
+    title: "Bloomerang Setup & Consulting for Nonprofits | Sage Kite",
+    description: "Bloomerang setup and implementation for nonprofits: data cleanup, gift coding, acknowledgements, Journey Automation, reporting and training.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bloomerang CRM setup and consulting services | Sage Kite",
-    description: "Bloomerang setup for nonprofits: donor data cleanup, gift entry, acknowledgements, Journey Automation, dashboards and staff training.",
+    title: "Bloomerang Setup & Consulting for Nonprofits | Sage Kite",
+    description: "Bloomerang setup and implementation for nonprofits: data cleanup, gift coding, acknowledgements, Journey Automation, reporting and training.",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
 
-type Capability = { title: string; color: string; text: string; tags: string[]; offered: boolean };
-
-// "What we implement" rows. Offered rows also feed hasOfferCatalog, so schema always matches the page.
-const capabilities: Capability[] = [
-  { title: "Records and households", color: "var(--sage)", offered: true, tags: ["Constituents", "Households", "Custom fields"], text: "Constituents, households, relationships and custom fields structured so each donor appears once, and family giving adds up correctly." },
-  { title: "Gift entry and coding", color: "var(--coral)", offered: true, tags: ["Funds", "Campaigns", "Appeals"], text: "Funds, campaigns and appeals set up with written rules, so every gift is recorded the same way and reports compare year to year." },
-  { title: "Acknowledgements and receipts", color: "var(--butter)", offered: true, tags: ["Thank-yous", "Receipts", "Letters"], text: "Thank-you letters and emails, receipts and year-end statements set up so donors are thanked promptly and consistently." },
-  { title: "Journey Automation", color: "var(--sky)", offered: true, tags: ["First-time donors", "Lapsed donors", "Tasks"], text: "Multi-step journeys for first-time, lapsed and monthly donors, with emails, tasks and relationship-manager assignments triggered by giving activity." },
-  { title: "Engagement and retention", color: "var(--ink)", offered: true, tags: ["Engagement Meter", "Generosity Score", "Retention"], text: "Groups and dashboards built on the Engagement Meter, Generosity Score and retention data, so the team knows who to thank, call and ask next." },
-  { title: "Online giving and fundraising", color: "var(--coral)", offered: true, tags: ["Donation forms", "Recurring gifts", "Events"], text: "Donation forms and recurring giving and, where you use Bloomerang Fundraising, events and peer-to-peer campaigns connected to the CRM." },
-  { title: "Email and communications", color: "var(--sage)", offered: true, tags: ["Email", "Segments", "Newsletters"], text: "Email templates, segments and newsletters sent from the same database, so each message reflects the donor's giving history." },
-  { title: "Reporting and dashboards", color: "var(--ink)", offered: true, tags: ["Board reports", "Scheduled reports", "Dashboards"], text: "Reports and scheduled dashboards for the board, finance and fundraising team, built around the questions you are actually asked." },
-  { title: "Integrations and training", color: "var(--sky)", offered: true, tags: ["QuickBooks", "Zapier", "Training"], text: "QuickBooks, Mailchimp or Zapier connections where you need them, plus training and a written gift-entry guide for staff and volunteers." },
-  { title: "Full data conversion", color: "var(--light-sage)", offered: false, tags: ["With Bloomerang's team"], text: "Bloomerang's own team handles data conversion when it is included in your plan. We prepare the data before it and check the records after." },
-];
-
-type FaqGroup = { label: string; items: { q: string; a: string }[] };
-
-// Rendered on the page and in FAQPage schema from the same data, so the text always matches.
-const faqGroups: FaqGroup[] = [
-  {
-    label: "Bloomerang consulting",
-    items: [
-      { q: "What does a Bloomerang consultant do?", a: "A Bloomerang consultant helps a nonprofit set up and run Bloomerang around how it actually raises money: clean records and households, consistent gift entry, prompt acknowledgements, Journey Automation for key donor stages, and reports the board and team use. Sage Kite starts by mapping the donor journey from first gift to renewal, then configures Bloomerang to match it." },
-      { q: "Doesn't Bloomerang already include onboarding?", a: "Yes. Bloomerang includes onboarding, and data conversion where your plan covers it, delivered by its own team. We work around that: cleaning and preparing data before conversion, designing your gift-entry and acknowledgement process, building automations and reports, and helping staff adopt the system. Many projects also start years after go-live, when an account has drifted." },
-      { q: "Can you clean up an existing Bloomerang database?", a: "Yes. Common issues are duplicate constituents, households set up inconsistently, funds and appeals coded differently by different people, and automations nobody maintains. We audit the database, merge and fix records, write down the coding rules and rebuild the parts that matter." },
-      { q: "How long does a Bloomerang project take?", a: "It depends on the size and condition of your data, how many automations and reports you need, and whether Bloomerang is converting your data at the same time. Your proposal sets out the milestones and dates before work starts, and we plan around Bloomerang's conversion timeline where there is one." },
-    ],
-  },
-  {
-    label: "Scope and data",
-    items: [
-      { q: "Can you migrate our donor data to Bloomerang?", a: "When conversion is part of your Bloomerang plan, Bloomerang's team moves the data. We prepare it first, removing duplicates, standardising names and addresses and mapping funds and appeals, then check the records afterwards. If your plan does not include conversion, we scope the import with you in discovery." },
-      { q: "Can you set up Journey Automation in Bloomerang?", a: "Yes. We build journeys for the moments that matter most, such as welcoming first-time donors, re-engaging lapsed donors and thanking monthly givers, using emails, tasks and relationship-manager assignments triggered by giving activity." },
-      { q: "Can you connect Bloomerang to QuickBooks?", a: "Bloomerang lists integrations with QuickBooks, Mailchimp and Zapier, among others. We set up the connections you need and agree how gifts, funds and accounts should map, so fundraising and finance reconcile without manual rework." },
-      { q: "Which Bloomerang products do we need?", a: "Bloomerang offers its CRM, Fundraising and Volunteer products separately or together as the Giving Platform, priced by the number of records rather than users. We recommend the smallest combination that covers how you raise money and work with volunteers." },
-    ],
-  },
-  {
-    label: "Working with Sage Kite",
-    items: [
-      { q: "Is Bloomerang available outside the United States and Canada?", a: "Bloomerang is built for nonprofits in the United States and Canada. If you are elsewhere, check availability with Bloomerang before you commit. If it is not the right fit, we can recommend and implement a donor management platform that works in your country." },
-      { q: "Is Sage Kite a Bloomerang partner?", a: "Sage Kite is an independent consultant. Bloomerang is a trademark of its owner, and Sage Kite is not affiliated with, endorsed by or certified by Bloomerang. We work on your behalf and are paid by you, not by Bloomerang." },
-      { q: "What happens after the project?", a: "You own the account and can run it. Handover includes training and a written gift-entry guide. Where it helps, Sage Kite offers maintenance with a defined support scope, and a CRM and automation VA to keep records clean and gift entry consistent." },
-      { q: "Is Sage Kite only a Bloomerang consultant?", a: "No. Sage Kite is a business growth consultancy. Bloomerang is one of the platforms we implement, alongside consultancy, marketing, automation and specialist staffing. Bloomerang holds your donor relationships; the broader work decides where to focus and brings in new supporters." },
-    ],
-  },
-];
-
-// Hero diagram: one illustrative donor journey. `human` marks the step kept with a person.
-const journey = [
-  { step: "First gift on a donation form", tool: "Form", color: "var(--sky)" },
-  { step: "Gift recorded and receipted", tool: "Gift", color: "var(--sky)" },
-  { step: "Thank-you within days", tool: "Automation", color: "var(--sky)" },
-  { step: "Call for first-time donors", tool: "You", color: "var(--butter)", human: true },
-  { step: "Engagement tracked over time", tool: "Meter", color: "var(--sky)" },
-  { step: "Second gift asked for", tool: "Group", color: "var(--coral)" },
-  { step: "Renewal or upgrade ask", tool: "Task", color: "var(--sage)" },
-];
-
-// Bloomerang's onboarding compared with Sage Kite's work. From bloomerang.com/pricing and /faq, September 2026.
-const onboarding = [
-  { row: "Starts from", bloomerang: "Your data and Bloomerang's best practice", sagekite: "Your fundraising process and team routines" },
-  { row: "Mainly", bloomerang: "Converting records and training on the product", sagekite: "Cleaning data, designing gift entry, automation and reporting" },
-  { row: "When", bloomerang: "During onboarding", sagekite: "Before conversion, alongside it, or years after go-live" },
-  { row: "Beyond Bloomerang", bloomerang: "Focused on the Bloomerang product", sagekite: "Connected to consultancy, email marketing and staffing" },
-];
-
-const c = (color: string) => ({ '--c': color } as React.CSSProperties);
+const c = (color: string) => ({ ['--c' as string]: color } as React.CSSProperties);
 
 export default function BloomerangPage() {
   const jsonLd = {
@@ -116,7 +47,7 @@ export default function BloomerangPage() {
         "@id": "https://www.sagekite.com/platforms/bloomerang/#webpage",
         "url": PAGE_URL,
         "name": "Bloomerang CRM setup and consulting services | Sage Kite",
-        "description": "Sage Kite sets up Bloomerang for nonprofits: records and households, gift entry and coding, acknowledgements, Journey Automation, engagement and retention, online giving, reporting, integrations and training.",
+        "description": "Bloomerang setup and implementation for nonprofits: data cleanup, gift coding, acknowledgements, Journey Automation, reporting and training.",
         "isPartOf": { "@id": "https://www.sagekite.com/#website" },
         "about": { "@id": "https://www.sagekite.com/platforms/bloomerang/#service" },
         "breadcrumb": { "@id": "https://www.sagekite.com/platforms/bloomerang/#breadcrumb" },
@@ -134,11 +65,10 @@ export default function BloomerangPage() {
       {
         "@type": "Service",
         "@id": "https://www.sagekite.com/platforms/bloomerang/#service",
-        "name": "Bloomerang CRM setup and consulting services",
-        "serviceType": "Bloomerang setup, configuration and consulting",
-        "description": "Donor journey mapping, Bloomerang records and households, gift entry and coding, acknowledgements and receipts, Journey Automation, engagement and retention groups, online giving, email, reporting and dashboards, integrations, data preparation for conversion, testing, training and handover.",
+        "name": "Bloomerang setup service",
+        "serviceType": "Bloomerang setup and implementation",
+        "description": "Bloomerang setup, database cleanup, conversion preparation and training for nonprofits.",
         "provider": { "@id": "https://www.sagekite.com/#organization" },
-        // Bloomerang serves nonprofits in the US and Canada (see FAQ), so this service is scoped to those two markets.
         "areaServed": [
           { "@type": "Country", "name": "United States" },
           { "@type": "Country", "name": "Canada" }
@@ -150,10 +80,17 @@ export default function BloomerangPage() {
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "What we implement in Bloomerang",
-          "itemListElement": capabilities.filter((cap) => cap.offered).map((cap) => ({
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": cap.title }
-          }))
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Records and households" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gift entry and coding" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Acknowledgements and receipts" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Journey Automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Engagement and retention" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online giving and fundraising" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Email and communications" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reporting and dashboards" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integrations and training" } }
+          ]
         }
       },
       {
@@ -162,446 +99,945 @@ export default function BloomerangPage() {
         "isPartOf": { "@id": "https://www.sagekite.com/#website" },
         "about": { "@id": "https://www.sagekite.com/platforms/bloomerang/#service" },
         "inLanguage": "en",
-        "mainEntity": faqGroups.flatMap((g) => g.items).map((f) => ({
-          "@type": "Question",
-          "name": f.q,
-          "acceptedAnswer": { "@type": "Answer", "text": f.a }
-        }))
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a Bloomerang consultant do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A Bloomerang consultant sets up and runs Bloomerang around how your nonprofit raises money. We start by mapping the donor journey, then build the records, gift coding, acknowledgements, automations and reports to match." }
+          },
+          {
+            "@type": "Question",
+            "name": "Should we hire a Bloomerang consultant or use Bloomerang's own services?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use Bloomerang's onboarding and conversion services when you mainly need your data moved and your team trained on the product. Hire a consultant when the harder work is cleaning data, writing gift-entry rules and building automations and reports. The two can work together." }
+          },
+          {
+            "@type": "Question",
+            "name": "Doesn't Bloomerang already include onboarding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Bloomerang includes onboarding with a dedicated specialist, and a conversion project manager when your plan includes data conversion. We work around that on data preparation, process design, automations, reports and staff adoption." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a Bloomerang setup cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on the scope: the condition of your data, how many funds and journeys need building, and whether a conversion is involved. We share the price once the scope is known. Your Bloomerang subscription is separate." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you move our donor data from spreadsheets into Bloomerang?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We clean and map the spreadsheets first. When your plan includes data conversion, Bloomerang's team moves the data and we check the records afterwards. Otherwise we scope the import with you in discovery." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you clean up an existing Bloomerang database?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We audit records, households, funds and groups, merge duplicates, write coding rules and rebuild the parts that are not working." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you set up Journey Automation in Bloomerang?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, for moments such as welcoming first-time donors, re-engaging lapsed donors and thanking monthly givers. What is available depends on your Bloomerang plan." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you connect Bloomerang to QuickBooks?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We set up the connection and agree how gifts and funds map to your accounts." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Bloomerang products do we need?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloomerang sells its CRM, Fundraising and Volunteer products separately or together. We recommend the smallest set that fits how you raise money." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a Bloomerang project take?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on the condition of your data, the scope and any conversion running alongside. The written scope sets milestones before work starts." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Bloomerang available outside the United States and Canada?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloomerang is built for nonprofits in the United States and Canada, so check availability before you commit. If it is not available where you are, we can help you choose another platform." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is your training different from Bloomerang's?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Bloomerang provides training on the product. Ours is built around your own gift-entry rules, funds and routines, and comes with a written guide your team can follow." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which parts stay manual?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Donor conversations, major-gift decisions and personal stewardship stay with your team. We automate the predictable steps." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after the project?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You own the account and receive training and a written gift-entry guide. We can stay on to support changes if you want that." }
+          }
+        ]
       }
     ]
   };
 
   return (
     <>
-      <Header />
-
-      <main id="main">
-        <style dangerouslySetInnerHTML={{ __html: `
-          /* Bloomerang page additions, built from the approved homepage system */
-          .sec{padding:clamp(64px,8vw,104px) 0}
-
-          /* Hero is sized to fit above the fold on a laptop screen at 100% zoom */
-          .pl-hero{padding:clamp(36px,4.2vw,60px) 0 clamp(64px,8vw,104px)}
-          .pl-hero .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
-          .pl-hero h1{font-size:clamp(2.4rem,4.2vw,3.5rem);line-height:1.04;letter-spacing:-.025em;max-width:none;text-wrap:pretty}
-          .pl-hero .sub{margin:20px 0 28px;max-width:54ch}
-          .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.875rem;color:var(--sage);font-weight:600}
-          .hero-facts span{display:inline-flex;align-items:center;gap:8px}
-
-          .journey-fig{background:var(--pale-sage);border-radius:var(--r);padding:clamp(22px,3vw,34px);clip-path:polygon(0 0,calc(100% - 48px) 0,100% 48px,100% 100%,0 100%)}
-          .journey-fig .ui{box-shadow:8px 8px 0 var(--light-sage);padding:18px 20px 16px}
-          .jsteps li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;position:relative;font-size:.925rem;color:var(--ink);font-weight:600;line-height:1.3}
-          .jsteps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:28px;height:calc(100% - 20px);width:1px;background:var(--light-sage)}
-          .jsteps .dot{width:14px;height:14px;border:2px solid var(--c);background:var(--warm-white)}
-          .jsteps li.human .dot{background:var(--butter-soft)}
-          .jsteps small{font-size:.75rem;font-weight:600;color:var(--sage);background:var(--pale-sage);padding:3px 8px;border-radius:4px;white-space:nowrap}
-          .journey-fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--light-sage);font-size:.75rem;color:var(--sage);font-weight:600}
-          .journey-fig .key span{display:inline-flex;align-items:center;gap:6px}
-          .journey-fig figcaption{margin-top:14px;font-size:.75rem;color:var(--sage)}
-
-          .symptoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage);border-left:1px solid var(--light-sage)}
-          .symptoms li{border-right:1px solid var(--light-sage);border-bottom:1px solid var(--light-sage);padding:22px 24px;background:var(--warm-white)}
-          .symptoms strong{display:block;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
-          .symptoms p{font-size:.925rem;line-height:1.5}
-          .after-line{margin-top:26px;max-width:70ch;font-size:1.05rem;color:var(--ink)}
-
-          .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .start{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:26px 24px;background:var(--warm-white);display:flex;flex-direction:column}
-          .start h3{font-size:1.45rem;margin-bottom:10px}
-          .start > p{font-size:.95rem;line-height:1.5}
-          .start ul{margin-top:16px}
-          .start li{position:relative;padding:8px 0 8px 20px;font-size:.9rem;line-height:1.45;border-top:1px solid var(--light-sage)}
-          .start li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:2px;background:var(--c)}
-
-          .cap-list{margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage)}
-          .cap-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--light-sage);align-items:start}
-          .cap-row h3{display:flex;align-items:center;gap:12px;font-size:1.35rem}
-          .cap-row h3::before{content:"";width:5px;height:26px;border-radius:3px;background:var(--c);flex:0 0 auto}
-          .cap-row p{font-size:.975rem;line-height:1.55}
-          .cap-row .tags{margin:0}
-          .cap-row.muted h3,.cap-row.muted p{color:var(--sage)}
-
-          /* Onboarding comparison: two cards whose rows line up (subgrid) */
-          .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:clamp(36px,4vw,52px)}
-          .vs-col{display:grid;grid-row:span 6;grid-template-rows:subgrid;border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:clamp(22px,3vw,32px);padding-bottom:8px}
-          .vs-col.them{background:transparent}
-          .vs-col.us{background:var(--warm-white)}
-          .vs-k{font-size:.8125rem;font-weight:600;color:var(--sage)}
-          .vs-col h3{font-size:1.45rem;margin:2px 0 14px}
-          .vs-row{margin:0;border-top:1px solid var(--light-sage);padding:14px 0 16px}
-          .vs-row dt{font-size:.8125rem;font-weight:600;color:var(--sage);margin-bottom:4px}
-          .vs-row dd{margin:0;font-size:1rem;line-height:1.5;color:var(--dark-sage)}
-          .vs-col.us .vs-row dd{color:var(--ink)}
-          .compare-note{margin-top:20px;max-width:72ch}
-
-          .flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(40px,5vw,64px)}
-          .flow6 li{padding-right:18px}
-          .flow6 .bar{height:4px;background:var(--light-sage);margin-bottom:22px;position:relative}
-          .flow6 .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:40%;background:var(--c)}
-          .flow6 .num{font-weight:700;letter-spacing:-.02em;font-size:2.4rem;line-height:1;color:var(--sage)}
-          .flow6 h3{font-size:1.3rem;margin:8px 0 6px}
-          .flow6 p{font-size:.9rem;line-height:1.45}
-
-          .two-col,.fit2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .panel{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);background:var(--warm-white);padding:clamp(22px,3vw,34px)}
-          .panel h3{font-size:1.35rem;margin-bottom:6px}
-          .panel-k{font-size:.8125rem;font-weight:600;color:var(--sage);margin-bottom:14px}
-          .gets li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--light-sage);font-size:.95rem;line-height:1.45;color:var(--ink)}
-          .gets svg{flex:0 0 auto;margin-top:4px;color:var(--sage)}
-          .fit2 .panel p{font-size:.95rem;line-height:1.55;margin-top:14px}
-
-          .proof-ph{border:1px dashed var(--sage);border-radius:var(--r);padding:clamp(24px,3vw,36px);background:var(--warm-white);box-shadow:10px 10px 0 var(--butter-soft);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
-          .proof-ph h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
-          .proof-ph ul li{padding:8px 0;border-top:1px solid var(--light-sage);font-size:.925rem}
-
-          .conn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,44px)}
-          .conn a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:20px 20px 22px;background:var(--warm-white);text-decoration:none;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
-          .conn a:hover{transform:translateY(-3px);border-color:var(--sage);border-top-color:var(--c)}
-          .conn strong{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
-          .conn span{font-size:.875rem;line-height:1.45}
-
-          .faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:start}
-          .faq-wrap h2{font-size:clamp(1.8rem,3vw,2.4rem)}
-          .faq-grp + .faq-grp{margin-top:36px}
-          .faq-grp > .label{margin-bottom:6px}
-          .qa{border-top:1px solid var(--light-sage)}
-          .faq-grp .qa:last-child{border-bottom:1px solid var(--light-sage)}
-          .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:700;font-size:1.075rem;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
-          .qa summary::-webkit-details-marker{display:none}
-          .qa summary::after{content:"+";flex:0 0 auto;font-weight:400;font-size:1.5rem;color:var(--sage);line-height:1}
-          .qa[open] summary::after{content:"\\2212"}
-          .qa p{padding:0 0 20px;max-width:68ch;font-size:1rem}
-          .trust-note{margin-top:32px;font-size:.85rem;color:var(--sage);max-width:72ch}
-
-          @media (max-width:1040px){
-            .pl-hero .hero-grid{grid-template-columns:1fr}
-            .symptoms,.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
-            .cap-row{grid-template-columns:1fr;gap:10px}
-            .flow6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
-            .proof-ph,.faq-wrap{grid-template-columns:1fr}
-            .conn{grid-template-columns:repeat(2,minmax(0,1fr))}
-          }
-          @media (max-width:680px){
-            .journey-fig{clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}
-            .symptoms,.starts,.two-col,.fit2,.conn{grid-template-columns:1fr}
-            .flow6{grid-template-columns:1fr 1fr}
-            .vs{grid-template-columns:1fr;gap:16px}
-            .vs-col{display:block;grid-row:auto}
-          }
-        ` }} />
-
-        {/* Hero */}
-        <section className="pl-hero" aria-labelledby="hero-title">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <div className="ribbon" aria-hidden="true">
-                <span style={{ background: 'var(--coral)' }}></span>
-                <span style={{ background: 'var(--butter)' }}></span>
-                <span style={{ background: 'var(--sky)' }}></span>
-              </div>
-              <p className="label">Platforms / Bloomerang</p>
-              <h1 id="hero-title">Bloomerang CRM setup and consulting services</h1>
-              <p className="sub">
-                Sage Kite sets up Bloomerang around how your nonprofit raises money and keeps donors. We map the donor journey from first gift to renewal, then configure records, gift entry, thank-yous, automation and reporting to match.
-              </p>
-              <div className="cta-row">
-                <Link href="/contact" className="btn">Discuss your Bloomerang setup</Link>
-                <Link href="#what-we-implement" className="link">See what&apos;s included</Link>
-              </div>
-              <p className="hero-facts">
-                <span><span className="dot" style={c('var(--sage)')}></span>New or existing accounts</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>Donor data cleanup</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Fixed price, agreed up front</span>
-              </p>
-            </div>
-
-            <figure className="journey-fig" aria-labelledby="journey-title">
-              <div className="ui">
-                <p className="ui-title"><b id="journey-title">A donor journey in Bloomerang</b><span>Example</span></p>
-                <ol className="jsteps">
-                  {journey.map((j) => (
-                    <li key={j.step} className={j.human ? 'human' : undefined} style={c(j.color)}>
-                      <span className="dot"></span>{j.step}<small>{j.tool}</small>
-                    </li>
-                  ))}
-                </ol>
-                <p className="key">
-                  <span><span className="dot" style={c('var(--sky)')}></span>Automated in Bloomerang</span>
-                  <span><span className="dot" style={c('var(--butter)')}></span>Kept with a person</span>
-                </p>
-              </div>
-              <figcaption>Illustrative. Your journey is mapped in discovery.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Problems */}
-        <section className="pale sec" id="problems" aria-labelledby="problems-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Common starting situations</p>
-              <h2 id="problems-title">Bloomerang is built for donor retention. Most databases are not set up for it.</h2>
-            </div>
-            <ul className="symptoms">
-              <li><strong>Duplicate donors and households</strong><p>The same family entered three different ways, so giving totals and mailings are both wrong.</p></li>
-              <li><strong>Thank-yous run late</strong><p>Acknowledgements depend on someone exporting a list, so first-time donors wait weeks.</p></li>
-              <li><strong>Retention is a guess</strong><p>No one reviews who has lapsed, so last year&apos;s donors quietly stop giving.</p></li>
-              <li><strong>Gift entry varies by person</strong><p>Funds, campaigns and appeals coded differently, so reports cannot be compared year to year.</p></li>
-              <li><strong>Board reports built in spreadsheets</strong><p>Numbers exported and reworked every month because the dashboards were never set up.</p></li>
-              <li><strong>Tools that do not talk</strong><p>Online giving, events, email and accounting in separate systems, reconciled by hand.</p></li>
-            </ul>
-            <p className="after-line">These are rarely software problems. They come from data that arrived messy and routines that were never written down.</p>
-          </div>
-        </section>
-
-        {/* Starting points */}
-        <section className="sec" id="starting-points" aria-labelledby="starts-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Three starting points</p>
-              <h2 id="starts-title">New to Bloomerang, an account that needs fixing, or a move to Bloomerang.</h2>
-            </div>
-            <div className="starts">
-              <div className="start" style={c('var(--sage)')}>
-                <h3>New Bloomerang setup</h3>
-                <p>You have chosen Bloomerang and want your fundraising process right from the start.</p>
-                <ul>
-                  <li>Funds, campaigns and appeals agreed first</li>
-                  <li>Gift entry and acknowledgement rules written down</li>
-                  <li>Journey Automation set up for key donor stages</li>
-                  <li>Staff trained on the daily routine</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--sky)')}>
-                <h3>Bloomerang database cleanup</h3>
-                <p>You have used Bloomerang for a while and the data or routines have drifted.</p>
-                <ul>
-                  <li>Audit of records, households, funds and groups</li>
-                  <li>Duplicates merged and coding made consistent</li>
-                  <li>Acknowledgements and automations rebuilt</li>
-                  <li>Dashboards the board and team actually use</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--coral)')}>
-                <h3>Moving to Bloomerang</h3>
-                <p>You are leaving spreadsheets or another donor database.</p>
-                <ul>
-                  <li>Data cleaned and mapped before conversion</li>
-                  <li>Work planned around Bloomerang&apos;s conversion team</li>
-                  <li>Records checked after import</li>
-                  <li>Old system retired once giving reconciles</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* What we implement */}
-        <section className="rule sec" id="what-we-implement" aria-labelledby="impl-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">What we implement</p>
-              <h2 id="impl-title">What Bloomerang setup covers.</h2>
-              <p className="sub">Some features depend on the Bloomerang products you use. We confirm what your plan includes during discovery.</p>
-            </div>
-            <div className="cap-list">
-              {capabilities.map((cap) => (
-                <div key={cap.title} className={cap.offered ? 'cap-row' : 'cap-row muted'} style={c(cap.color)}>
-                  <h3>{cap.title}</h3>
-                  <p>{cap.text}</p>
-                  <div className="tags">
-                    {cap.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Bloomerang onboarding vs Sage Kite */}
-        <section className="pale sec" id="onboarding" aria-labelledby="onb-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Bloomerang&apos;s onboarding or Sage Kite?</p>
-              <h2 id="onb-title">Bloomerang converts your data. We help you raise money with it.</h2>
-              <p className="sub">Bloomerang includes onboarding, and data conversion where your plan covers it, delivered by its own specialists. That work is valuable. Ours sits around it.</p>
-            </div>
-            <div className="vs">
-              <div className="vs-col them" style={c('var(--light-sage)')}>
-                <p className="vs-k">Included with Bloomerang</p>
-                <h3>Bloomerang onboarding</h3>
-                {onboarding.map((o) => (
-                  <dl className="vs-row" key={o.row}><dt>{o.row}</dt><dd>{o.bloomerang}</dd></dl>
-                ))}
-              </div>
-              <div className="vs-col us" style={c('var(--coral)')}>
-                <p className="vs-k">Around it</p>
-                <h3>Sage Kite</h3>
-                {onboarding.map((o) => (
-                  <dl className="vs-row" key={o.row}><dt>{o.row}</dt><dd>{o.sagekite}</dd></dl>
-                ))}
-              </div>
-            </div>
-            <p className="compare-note note">
-              What Bloomerang&apos;s onboarding includes depends on your plan, so confirm it with Bloomerang. Details of its products and pricing are on <a className="link" href="https://bloomerang.com/pricing" target="_blank" rel="noopener noreferrer">Bloomerang&apos;s pricing page</a>.
-            </p>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="sec" id="process" aria-labelledby="process-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">How it works</p>
-              <h2 id="process-title">How a Bloomerang project runs.</h2>
-            </div>
-            <ol className="flow6">
-              <li style={c('var(--butter)')}><div className="bar"></div><div className="num">01</div><h3>Discovery</h3><p>Your fundraising process, data, Bloomerang plan and who signs off.</p></li>
-              <li style={c('var(--sage)')}><div className="bar"></div><div className="num">02</div><h3>Proposal</h3><p>Deliverables, exclusions, milestones and a fixed project price.</p></li>
-              <li style={c('var(--sky)')}><div className="bar"></div><div className="num">03</div><h3>Process map</h3><p>Gift entry, coding, acknowledgement and journey rules agreed.</p></li>
-              <li style={c('var(--coral)')}><div className="bar"></div><div className="num">04</div><h3>Build</h3><p>Records, automations, forms and reports, alongside any conversion.</p></li>
-              <li style={c('var(--ink)')}><div className="bar"></div><div className="num">05</div><h3>Test</h3><p>Test gifts run through entry, receipt and thank-you.</p></li>
-              <li style={c('var(--light-sage)')}><div className="bar"></div><div className="num">06</div><h3>Handover</h3><p>Training, a gift-entry guide and optional maintenance.</p></li>
-            </ol>
-          </div>
-        </section>
-
-        {/* Access and deliverables */}
-        <section className="tint sec" id="handover" aria-labelledby="handover-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Before and after</p>
-              <h2 id="handover-title">What we need from you, and what you receive.</h2>
-            </div>
-            <div className="two-col">
-              <div className="panel" style={c('var(--butter)')}>
-                <h3>What we need</h3>
-                <p className="panel-k">Confirmed during discovery</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />Admin access to Bloomerang, or your plan details</li>
-                  <li><Check size={15} aria-hidden="true" />Exports from your current donor database or spreadsheets</li>
-                  <li><Check size={15} aria-hidden="true" />Your list of funds, campaigns and appeals</li>
-                  <li><Check size={15} aria-hidden="true" />Current thank-you letters and receipt templates</li>
-                  <li><Check size={15} aria-hidden="true" />One person who owns fundraising decisions</li>
-                </ul>
-              </div>
-              <div className="panel" style={c('var(--sage)')}>
-                <h3>At handover</h3>
-                <p className="panel-k">Final scope set in your proposal</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />Clean, de-duplicated records and households</li>
-                  <li><Check size={15} aria-hidden="true" />Consistent fund, campaign and appeal coding</li>
-                  <li><Check size={15} aria-hidden="true" />Acknowledgements and receipts, tested</li>
-                  <li><Check size={15} aria-hidden="true" />Journey Automations for key donor stages</li>
-                  <li><Check size={15} aria-hidden="true" />Dashboards for the board and fundraising team</li>
-                  <li><Check size={15} aria-hidden="true" />Training and a written gift-entry guide</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Fit */}
-        <section className="sec" id="fit" aria-labelledby="fit-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Is Bloomerang right for you?</p>
-              <h2 id="fit-title">Bloomerang suits nonprofits that grow by keeping their donors.</h2>
-            </div>
-            <div className="fit2">
-              <div className="panel" style={c('var(--sage)')}>
-                <h3>Usually a good fit</h3>
-                <p>Small and mid-sized nonprofits in the United States and Canada that raise most of their money from individual donors, want retention in plain view, and prefer one system for donors, giving, email and volunteers.</p>
-              </div>
-              <div className="panel" style={c('var(--coral)')}>
-                <h3>Worth comparing first</h3>
-                <p>Organisations outside the United States and Canada should check availability first. If you also run a trading arm, memberships sold like products or a B2B sales process, a general CRM such as <Link className="link" href="/platforms/hubspot">HubSpot</Link> may need to sit alongside Bloomerang. Discovery is where we tell you honestly which way we would go.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Specialist experience: placeholder until approved, attributed examples exist */}
-        <section className="sec" style={{ paddingTop: 0 }} aria-labelledby="proof-title">
-          <div className="wrap">
-            <div className="proof-ph">
-              <div>
-                <p className="label">Specialist experience</p>
-                <h2 id="proof-title">Previous Bloomerang work by a Sage Kite delivery specialist</h2>
-              </div>
-              <div>
-                <p className="note" style={{ marginBottom: '10px' }}>Examples are being prepared. We publish only approved, attributed work. Each example will show:</p>
-                <ul>
-                  <li>Specialist role and what they built</li>
-                  <li>Project context and delivery period</li>
-                  <li>Screenshots with donor details removed</li>
-                  <li>Results only where there is evidence for them</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Where Bloomerang sits */}
-        <section className="pale sec" id="system" aria-labelledby="conn-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Where Bloomerang sits</p>
-              <h2 id="conn-title">The platform is one part of the growth system.</h2>
-              <p className="sub">Bloomerang holds your donor relationships. The work around it decides where to focus and brings in new supporters. See how this fits <Link className="link" href="/industries/nonprofits">nonprofits</Link>.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="sec" id="faq" aria-labelledby="faq-title">
-          <div className="wrap faq-wrap">
-            <div>
-              <p className="label">Questions</p>
-              <h2 id="faq-title">Bloomerang consulting FAQs</h2>
-            </div>
-            <div>
-              {faqGroups.map((group) => (
-                <div className="faq-grp" key={group.label}>
-                  <p className="label">{group.label}</p>
-                  {group.items.map((f) => (
-                    <details className="qa" key={f.q}>
-                      <summary>{f.q}</summary>
-                      <p>{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              ))}
-              <p className="trust-note">Sage Kite is an independent consultant. Bloomerang is a trademark of its owner. Sage Kite is not affiliated with, endorsed by or certified by Bloomerang.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="tint final" id="contact" aria-labelledby="final-title">
-          <div className="wrap">
-            <div className="final-inner">
-              <p className="final-words" aria-hidden="true">
-                <span><span className="dot" style={c('var(--butter)')}></span>Donors</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>Bloomerang</span>
-                <span><span className="dot" style={c('var(--sage)')}></span>Team</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Growth</span>
-              </p>
-              <h2 id="final-title">Build Bloomerang around how you raise money.</h2>
-              <p className="sub">A discovery call looks at your donor data, your current setup or plan, and what a fixed-scope project would cover.</p>
-              <div className="cta-row">
-                <Link href="/book" className="btn">Book a discovery call</Link>
-                <Link href="/platforms" className="link">See other platforms we implement</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Header />
+
+      <main id="main">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .bloomerang-page {
+            --warm-white: #f7f5ee;
+            --ink: #243746;
+            --dark-sage: #344033;
+            --sage: #596b57;
+            --light-sage: #d5ddd2;
+            --pale-sage: #e9eee7;
+            --coral: #d96f4f;
+            --coral-soft: #f5d6ca;
+            --butter: #efc75e;
+            --butter-soft: #f9edc4;
+            --sky: #4f82a3;
+            --sky-soft: #d6e4ee;
+            --r: 10px;
+            --sans: 'Manrope', Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            font-family: var(--sans);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            background: var(--warm-white);
+          }
+          .bloomerang-page * { box-sizing: border-box; }
+          .bloomerang-page h1,
+          .bloomerang-page h2,
+          .bloomerang-page h3 {
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin: 0;
+            font-weight: 800;
+          }
+          .bloomerang-page h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 17em; }
+          .bloomerang-page h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+          .bloomerang-page p { margin: 0; }
+          .bloomerang-page .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+          .bloomerang-page .label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 14px;
+          }
+          .bloomerang-page .sub {
+            font-size: 1.1rem;
+            color: #3d5262;
+            max-width: 40em;
+            margin-top: 18px;
+          }
+          .bloomerang-page section { padding: clamp(64px, 9vw, 112px) 0; }
+          .bloomerang-page .btn {
+            display: inline-block;
+            background: var(--coral);
+            color: var(--ink);
+            font-weight: 700;
+            padding: 15px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 0;
+            box-shadow: 0 3px 0 rgba(36, 55, 70, 0.18);
+            transition: transform 0.15s;
+            font-size: 1rem;
+            cursor: pointer;
+          }
+          .bloomerang-page .btn:hover { transform: translateY(-2px); }
+          .bloomerang-page .btn-light {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: none;
+          }
+          .bloomerang-page .btn-light:hover { background: rgba(255, 255, 255, 0.12); }
+          .bloomerang-page .text-link {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 5px;
+            color: var(--ink);
+          }
+          .bloomerang-page .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 26px;
+            align-items: center;
+            margin-top: 30px;
+          }
+          .bloomerang-page .sec-head { max-width: 46em; }
+          .bloomerang-page .sec-head .sub { margin-top: 14px; }
+
+          /* Hero */
+          .bloomerang-page .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
+          .bloomerang-page .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+          }
+          .bloomerang-page .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 22px; }
+          .bloomerang-page .hero .lede { font-size: 1.08rem; color: #3d5262; max-width: 34em; }
+          .bloomerang-page .sm-print { font-size: 0.85rem; color: #4b6173; margin-top: 22px; }
+          .bloomerang-page .hero-visual {
+            position: relative;
+            background: var(--pale-sage);
+            padding: 34px 28px 48px;
+            clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%);
+          }
+          .bloomerang-page .ui {
+            background: #fff;
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 6px 6px 0 var(--light-sage);
+            font-size: 0.85rem;
+          }
+          .bloomerang-page .ui-title { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; }
+          .bloomerang-page .hv-pipeline { width: 84%; }
+          .bloomerang-page .hv-flow { width: 72%; margin: -18px 0 0 auto; position: relative; }
+          .bloomerang-page .hv-revenue { width: 58%; margin-top: 16px; position: relative; }
+          .bloomerang-page .bar-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 10px; align-items: center; margin: 8px 0; }
+          .bloomerang-page .track-bar { height: 8px; background: #ecefe9; border-radius: 6px; overflow: hidden; }
+          .bloomerang-page .fill { display: block; height: 100%; width: var(--w); background: var(--sage); border-radius: 6px; }
+          .bloomerang-page .bar-row.won .fill { background: var(--coral); }
+          .bloomerang-page .flow-list { list-style: none; margin: 0; padding: 0; }
+          .bloomerang-page .flow-list li { display: flex; align-items: center; gap: 10px; padding: 5px 0; position: relative; }
+          .bloomerang-page .flow-list li + li:before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: -9px;
+            height: 14px;
+            border-left: 2px solid var(--light-sage);
+          }
+          .bloomerang-page .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sky); flex: none; }
+          .bloomerang-page .hv-caption { position: absolute; right: 24px; bottom: 12px; font-size: 0.72rem; color: var(--sage); }
+
+          /* Tint section */
+          .bloomerang-page .tint2 { background: var(--pale-sage); }
+
+          /* Scope list */
+          .bloomerang-page .scope {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 36px;
+            list-style: none;
+            padding: 0;
+          }
+          .bloomerang-page .scope li {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 20px 22px;
+            border-left: 6px solid var(--sage);
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .bloomerang-page .scope li:nth-child(3n+2) { border-left-color: var(--coral); }
+          .bloomerang-page .scope li:nth-child(3n) { border-left-color: var(--sky); }
+          .bloomerang-page .scope h3 { font-size: 1.02rem; margin-bottom: 6px; }
+          .bloomerang-page .scope p { font-size: 0.92rem; color: #3d5262; }
+          .bloomerang-page .cost-note {
+            margin-top: 24px;
+            max-width: 52em;
+            font-size: 0.97rem;
+            color: #3d5262;
+          }
+          .bloomerang-page .cost-note a { font-weight: 700; }
+
+          /* Fit2 */
+          .bloomerang-page .fit2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+          .bloomerang-page .fit2 > div {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .bloomerang-page .fit2 h3 { font-size: 1.02rem; margin-bottom: 8px; }
+          .bloomerang-page .fit2 p { font-size: 0.94rem; color: #3d5262; }
+
+          /* wy3 */
+          .bloomerang-page .wy3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+          }
+          .bloomerang-page .wy3 .s {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px 24px 28px;
+            border-top: 6px solid var(--c);
+            box-shadow: 5px 5px 0 var(--light-sage);
+          }
+          .bloomerang-page .s-ico {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--c);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+          }
+          .bloomerang-page .s.dk .s-ico { color: var(--ink); }
+          .bloomerang-page .wy3 .s h3 { margin: 2px 0 10px; }
+          .bloomerang-page .wy3 .s p { color: #3d5262; font-size: 0.96rem; }
+          .bloomerang-page .wy3 .choose {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--light-sage);
+            font-size: 0.92rem;
+          }
+          .bloomerang-page .wy3 .choose b { color: var(--dark-sage); }
+
+          /* Process */
+          .bloomerang-page .proc {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px 24px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+            counter-reset: p;
+          }
+          .bloomerang-page .proc li {
+            position: relative;
+            padding-left: 52px;
+            font-size: 0.95rem;
+            color: #3d5262;
+          }
+          .bloomerang-page .proc li:before {
+            counter-increment: p;
+            content: counter(p);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+          }
+          .bloomerang-page .proc li b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 2px; }
+          .bloomerang-page .need2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+          .bloomerang-page .need2 div { background: var(--pale-sage); border-radius: 14px; padding: 22px 24px; }
+          .bloomerang-page .tint2 .need2 div { background: #fff; }
+          .bloomerang-page .need2 h3 { font-size: 1rem; margin-bottom: 8px; }
+          .bloomerang-page .need2 p { font-size: 0.94rem; color: #3d5262; }
+
+          /* Sample tag */
+          .bloomerang-page .sample-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--butter);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+          }
+
+          /* Walkthrough */
+          .bloomerang-page .walk {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 34px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+          }
+          .bloomerang-page .walk .pstep {
+            position: relative;
+            background: #fff;
+            border-radius: 14px;
+            padding: 44px 18px 22px;
+            border-top: 6px solid var(--sky);
+            box-shadow: 5px 5px 0 var(--light-sage);
+            font-size: 0.84rem;
+          }
+          .bloomerang-page .walk .pstep:nth-child(2) { border-top-color: var(--sage); }
+          .bloomerang-page .walk .pstep:nth-child(3) { border-top-color: var(--coral); }
+          .bloomerang-page .walk .pstep:nth-child(4) { border-top-color: var(--butter); }
+          .bloomerang-page .walk .num {
+            position: absolute;
+            top: -20px;
+            left: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sky);
+            color: #fff;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            border: 3px solid var(--warm-white);
+          }
+          .bloomerang-page .walk .pstep:nth-child(2) .num { background: var(--sage); }
+          .bloomerang-page .walk .pstep:nth-child(3) .num { background: var(--coral); }
+          .bloomerang-page .walk .pstep:nth-child(4) .num { background: var(--butter); color: var(--ink); }
+          .bloomerang-page .walk .pstep:not(:last-child):after {
+            content: "";
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-top: 3px solid var(--ink);
+            border-right: 3px solid var(--ink);
+            transform: translateY(-50%) rotate(45deg);
+          }
+          .bloomerang-page .walk .pstep h3 { font-size: 1.02rem; margin-bottom: 6px; }
+          .bloomerang-page .walk .pstep p { font-size: 0.9rem; color: #3d5262; }
+          .bloomerang-page .proof-note {
+            font-size: 0.88rem;
+            color: #4b6173;
+            margin-top: 26px;
+            max-width: 52em;
+          }
+
+          /* Costs */
+          .bloomerang-page .costs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 28px;
+            margin-top: 34px;
+            list-style: none;
+            padding: 0;
+          }
+          .bloomerang-page .costs li {
+            padding: 14px 0 14px 18px;
+            border-left: 5px solid var(--butter);
+            font-size: 0.95rem;
+            color: #3d5262;
+          }
+          .bloomerang-page .costs li b { display: block; color: var(--ink); }
+
+          /* FAQs */
+          .bloomerang-page .faqs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 36px;
+            margin-top: 36px;
+          }
+          .bloomerang-page .faqs .faq-item {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .bloomerang-page .faq-item h3 { font-size: 1.08rem; margin-bottom: 8px; }
+          .bloomerang-page .faq-item p { font-size: 0.96rem; color: #3d5262; }
+          .bloomerang-page .faq-item a { font-weight: 700; }
+
+          /* Related */
+          .bloomerang-page .rel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+            list-style: none;
+            padding: 0;
+          }
+          .bloomerang-page .rel a {
+            display: block;
+            background: #fff;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            border-left: 6px solid var(--coral);
+          }
+          .bloomerang-page .rel a span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #3d5262;
+            margin-top: 4px;
+          }
+
+          /* Enquiry */
+          .bloomerang-page .enq { background: var(--dark-sage); color: #f1f3ec; }
+          .bloomerang-page .enq h2 { color: #fff; }
+          .bloomerang-page .enq .sub { color: #cfd8cc; }
+          .bloomerang-page .enq .label { color: var(--butter); }
+          .bloomerang-page .cta-final { max-width: 720px; }
+          .bloomerang-page .cta-final .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+          /* Responsive */
+          @media (max-width: 1000px) {
+            .bloomerang-page .hero-grid { grid-template-columns: 1fr; }
+            .bloomerang-page .scope { grid-template-columns: 1fr 1fr; }
+            .bloomerang-page .wy3 { grid-template-columns: 1fr; }
+            .bloomerang-page .proc { grid-template-columns: 1fr 1fr; }
+            .bloomerang-page .need2 { grid-template-columns: 1fr; }
+            .bloomerang-page .walk { grid-template-columns: 1fr 1fr; gap: 34px 26px; }
+            .bloomerang-page .walk .pstep:nth-child(2):after { display: none; }
+            .bloomerang-page .costs { grid-template-columns: 1fr; }
+            .bloomerang-page .faqs { grid-template-columns: 1fr; }
+            .bloomerang-page .rel { grid-template-columns: 1fr; }
+          }
+          @media (max-width: 680px) {
+            .bloomerang-page .scope { grid-template-columns: 1fr; }
+            .bloomerang-page .fit2 { grid-template-columns: 1fr; }
+            .bloomerang-page .walk { grid-template-columns: 1fr; }
+            .bloomerang-page .walk .pstep:after { display: none !important; }
+            .bloomerang-page .proc { grid-template-columns: 1fr; }
+          }
+          @media (max-width: 560px) {
+            .bloomerang-page { font-size: 16px; }
+            .bloomerang-page .hero-visual { padding: 24px 16px 40px; }
+            .bloomerang-page .hv-pipeline { width: 100%; }
+            .bloomerang-page .hv-flow { width: 92%; }
+            .bloomerang-page .hv-revenue { width: 80%; }
+            .bloomerang-page .bar-row { grid-template-columns: 78px 1fr 24px; }
+          }
+        ` }} />
+
+        <div className="bloomerang-page">
+          {/* HERO */}
+          <section className="hero">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="label">Bloomerang setup service &middot; nonprofit specialist</p>
+                <h1>Bloomerang CRM setup and consulting services</h1>
+                <p className="lede">
+                  Sage Kite is a Bloomerang specialist for nonprofits. We set up Bloomerang around how your organisation raises money, clean up databases that have grown messy and prepare your data for a move into Bloomerang. Donor records, gift coding, acknowledgements, Journey Automation and reports are built, tested and handed over with training for your team.
+                </p>
+                <div className="cta-row">
+                  <Link href="/contact" className="btn">Discuss your project</Link>
+                  <a href="#what-we-build" className="text-link">See what&apos;s included</a>
+                </div>
+                <p className="sm-print">For nonprofits in the United States and Canada, where Bloomerang is available.</p>
+              </div>
+              <div className="hero-visual" aria-hidden="true">
+                <div className="ui hv-pipeline">
+                  <div className="ui-title">Donor journey <b>Example</b></div>
+                  <div className="bar-row"><span>Gift received</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '88%' }} /></div><b>01</b></div>
+                  <div className="bar-row"><span>Thanked</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '72%' }} /></div><b>02</b></div>
+                  <div className="bar-row"><span>Second gift</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '46%' }} /></div><b>03</b></div>
+                  <div className="bar-row won"><span>Monthly giver</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '26%' }} /></div><b>04</b></div>
+                </div>
+                <div className="ui hv-flow">
+                  <div className="ui-title">Automation <b>Example</b></div>
+                  <ul className="flow-list">
+                    <li><span className="dot" />Gift recorded to the right fund</li>
+                    <li><span className="dot" />Receipt sent</li>
+                    <li><span className="dot" />Thank-you task assigned</li>
+                    <li><span className="dot" />Journey starts for first-time donors</li>
+                    <li><span className="dot" style={{ background: 'var(--coral)' }} />Retention report updated</li>
+                  </ul>
+                </div>
+                <div className="ui hv-revenue">
+                  <div className="ui-title">Donor retention <b>Example</b></div>
+                  <svg viewBox="0 0 160 60" width="100%" height="70" preserveAspectRatio="none">
+                    <polyline points="2,50 24,46 46,42 70,36 94,30 118,20 158,8" fill="none" stroke="var(--coral)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="hv-caption">Illustrative interface. Sample data.</p>
+              </div>
+            </div>
+          </section>
+
+          {/* PROBLEMS */}
+          <section className="tint2" id="problems">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Problems we solve</p>
+                <h2>When donor data and fundraising routines are not written down</h2>
+                <p className="sub">
+                  Most nonprofits that look for a Bloomerang consultant already have the software. The trouble is messy data and unwritten routines, not the product itself, and both can be fixed.
+                </p>
+              </div>
+              <ul className="scope">
+                <li><h3>Duplicate donors and households</h3><p>One family appears under several records, so giving totals and mailings are wrong.</p></li>
+                <li><h3>Late thank-yous</h3><p>Acknowledgements rely on manual exports, so first-time donors wait weeks.</p></li>
+                <li><h3>Guessed retention</h3><p>Nobody reviews lapsed donors, so they quietly stop giving.</p></li>
+                <li><h3>Inconsistent gift entry</h3><p>Funds, campaigns and appeals are coded differently, so years cannot be compared.</p></li>
+                <li><h3>Spreadsheet board reports</h3><p>Dashboards were never set up, so numbers are rebuilt every month.</p></li>
+                <li><h3>Disconnected tools</h3><p>Online giving, events, email and accounting are separate and reconciled by hand.</p></li>
+              </ul>
+            </div>
+          </section>
+
+          {/* WHAT WE BUILD */}
+          <section id="what-we-build">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">What setup covers</p>
+                <h2>Bloomerang implementation service for nonprofits: what we build</h2>
+                <p className="sub">
+                  Our Bloomerang implementation service covers the parts of Bloomerang that turn a gift into a clean record, a prompt thank-you and a report the board can trust. The exact scope depends on your organisation and the state of your data, and we agree it with you before work starts.
+                </p>
+              </div>
+              <ul className="scope">
+                <li><h3>Records and households</h3><p>Constituents, households, relationships and custom fields, so each donor appears once and family giving totals correctly.</p></li>
+                <li><h3>Gift entry and coding</h3><p>Funds, campaigns and appeals with written rules, so reports compare year to year.</p></li>
+                <li><h3>Acknowledgements and receipts</h3><p>Thank-you letters, emails, receipts and year-end statements.</p></li>
+                <li><h3>Journey Automation</h3><p>Multi-step journeys for first-time, lapsed and monthly donors, using emails, tasks and relationship-manager assignments.</p></li>
+                <li><h3>Engagement and retention</h3><p>Groups and dashboards built on your retention data and the engagement tools your plan includes.</p></li>
+                <li><h3>Online giving and fundraising</h3><p>Donation forms, recurring gifts and, if you use them, events and peer-to-peer campaigns linked to the CRM.</p></li>
+                <li><h3>Email and communications</h3><p>Templates, segments and newsletters sent from the same database.</p></li>
+                <li><h3>Reporting and dashboards</h3><p>Scheduled reports for the board, finance and fundraising.</p></li>
+                <li><h3>Integrations and training</h3><p>QuickBooks, Mailchimp or Zapier connections where they fit, plus training and a written gift-entry guide.</p></li>
+              </ul>
+              <p className="cost-note">
+                Some Bloomerang features depend on your plan, and Bloomerang sells its CRM, Fundraising and Volunteer products separately or together. We check your plan before we design anything and tell you if a feature needs a different one.
+              </p>
+            </div>
+          </section>
+
+          {/* CONSULTANT VS BLOOMERANG */}
+          <section className="tint2" id="consultant-vs-bloomerang">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Bloomerang services</p>
+                <h2>Should you hire a Bloomerang consultant or use Bloomerang&apos;s own services?</h2>
+                <p className="sub">
+                  Bloomerang includes onboarding with a dedicated specialist, and it offers data conversion when your plan includes it. Bloomerang also sells its own coaching and consulting services. Start there if you mainly need your data converted and your team trained on the product. A consultant is useful when the harder work is your own process: cleaning data, deciding how gifts are coded and building automations and reports around how your team works.
+                </p>
+              </div>
+              <div className="fit2">
+                <div>
+                  <h3>Bloomerang&apos;s own onboarding and services</h3>
+                  <p>Starts from your data and Bloomerang&apos;s best practices. It converts records and trains your team on the product, and it focuses on Bloomerang itself.</p>
+                </div>
+                <div>
+                  <h3>Specialist help from Sage Kite</h3>
+                  <p>Starts from your fundraising process and team routines. We clean the data, write gift-entry rules and build acknowledgements, automations and reports. We can work before conversion, alongside it, or long after go-live.</p>
+                </div>
+              </div>
+              <p className="cost-note">
+                For a longer comparison, read <a href="https://www.sagekite.com/blog/bloomerang-consultant-vs-bloomerang-services">Bloomerang consultant or Bloomerang&apos;s own services: what each covers</a>.
+              </p>
+            </div>
+          </section>
+
+          {/* NEW / FIX / MIGRATE */}
+          <section id="new-fix-migrate">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Where to start</p>
+                <h2>New Bloomerang setup, database cleanup, or moving to Bloomerang</h2>
+                <p className="sub">
+                  Most nonprofits start in one of three places: a new account, an existing database that needs repair, or a move from spreadsheets or another system. A single fix, such as acknowledgements or gift coding, is a valid project.
+                </p>
+              </div>
+              <ul className="wy3">
+                <li className="s dk" style={c('var(--butter)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 3v4M12 17v4M3 12h4M17 12h4" /><circle cx="12" cy="12" r="4" />
+                    </svg>
+                  </div>
+                  <h3>New Bloomerang setup</h3>
+                  <p>We agree funds, campaigns and appeals first, write gift-entry and acknowledgement rules, set up Journey Automation for key donor stages and train your staff.</p>
+                  <p className="choose"><b>Choose this if</b> you have chosen Bloomerang and want it built around your fundraising from the start.</p>
+                </li>
+                <li className="s" style={c('var(--coral)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.7-8.7z" transform="translate(-1 0)" /><path d="m5 5 3 3" />
+                    </svg>
+                  </div>
+                  <h3>Database audit and cleanup</h3>
+                  <p>We audit records, households, funds and groups, merge duplicates, make coding consistent, rebuild acknowledgements and automations and create dashboards your team uses.</p>
+                  <p className="choose"><b>Choose this if</b> your Bloomerang account works but the data and routines have drifted.</p>
+                </li>
+                <li className="s" style={c('var(--sky)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 0 1 18 0" /><rect x="3" y="12" width="4" height="7" rx="1.5" /><rect x="17" y="12" width="4" height="7" rx="1.5" /><path d="M21 19a3 3 0 0 1-3 3h-3" />
+                    </svg>
+                  </div>
+                  <h3>Moving to Bloomerang</h3>
+                  <p>We clean and map your data before conversion, work alongside Bloomerang&apos;s conversion team, check records after import and help you retire the old system once giving reconciles.</p>
+                  <p className="choose"><b>Choose this if</b> you are leaving spreadsheets or another database and want the move planned, not improvised.</p>
+                </li>
+              </ul>
+              <p className="cost-note">
+                Moving donor data from spreadsheets: when your Bloomerang plan includes data conversion, Bloomerang&apos;s team moves the data after we prepare and check it. When it does not, we scope the import with you in discovery.
+              </p>
+            </div>
+          </section>
+
+          {/* PROCESS */}
+          <section className="tint2" id="process">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Process</p>
+                <h2>How a Bloomerang project runs</h2>
+                <p className="sub">
+                  A Bloomerang project runs in seven steps, from the first conversation to ongoing support. We agree the scope in writing before any build starts, and the timeline depends on the size of the project and the condition of your data.
+                </p>
+              </div>
+              <ol className="proc">
+                <li><b>Discovery</b>We review your fundraising process, your data, your Bloomerang plan and who signs off decisions.</li>
+                <li><b>Scope</b>We agree deliverables, exclusions and milestones before work starts.</li>
+                <li><b>Process map</b>We agree gift entry, coding, acknowledgement and journey rules.</li>
+                <li><b>Build</b>We create records, automations, forms and reports, alongside any conversion.</li>
+                <li><b>Test</b>We run test gifts through entry, receipt and thank-you.</li>
+                <li><b>Handover</b>Your team is trained and receives a written gift-entry guide.</li>
+                <li><b>Ongoing support</b>Help with changes and questions after launch, if you want it.</li>
+              </ol>
+              <div className="need2">
+                <div>
+                  <h3>What we need from you</h3>
+                  <p>Admin access or plan details, exports from your current database or spreadsheets, your funds, campaigns and appeals, current thank-you letters and receipts, and one person who owns fundraising decisions.</p>
+                </div>
+                <div>
+                  <h3>What you receive</h3>
+                  <p>Clean, de-duplicated records and households, consistent coding, tested acknowledgements, Journey Automations for key stages, board and team dashboards, and training with a written guide.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* PROOF / WALKTHROUGH */}
+          <section id="proof">
+            <div className="wrap">
+              <div className="sec-head">
+                <span className="sample-tag">Sample walkthrough &middot; sample data, not a client project</span>
+                <h2>A sample Bloomerang workflow: online gift to report</h2>
+                <p className="sub">This is the kind of journey we build and test. The records below are made up.</p>
+              </div>
+              <ol className="walk">
+                <li className="pstep"><span className="num">1</span><h3>Gift form submitted</h3><p><i>Sample Donor</i> gives online and the gift arrives in Bloomerang.</p></li>
+                <li className="pstep"><span className="num">2</span><h3>Gift recorded and coded</h3><p>The gift lands on the right fund, campaign and appeal under one household record.</p></li>
+                <li className="pstep"><span className="num">3</span><h3>Receipt and thank-you sent</h3><p>A receipt goes out and a thank-you task is assigned. A first-time donor enters a welcome journey.</p></li>
+                <li className="pstep"><span className="num">4</span><h3>Report updated</h3><p>The gift appears in the board report and the retention dashboard.</p></li>
+              </ol>
+              <p className="proof-note">This illustrates how we test a workflow. It is not the result of a client project.</p>
+              <div className="cta-row">
+                <Link href="/contact" className="btn">Discuss your project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* IS BLOOMERANG RIGHT FOR YOU */}
+          <section className="tint2" id="is-bloomerang-right">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Choosing a platform</p>
+                <h2>Is Bloomerang right for your nonprofit?</h2>
+                <p className="sub">
+                  Bloomerang usually suits small and mid-sized nonprofits in the United States and Canada that raise most funds from individuals and want one system for donors, giving, email and volunteers. If you are not sure, we say so in discovery.
+                </p>
+              </div>
+              <div className="fit2">
+                <div>
+                  <h3>Usually a good fit</h3>
+                  <p>Nonprofits that raise most of their income from individual donors and want donor records, online giving and communications in one place.</p>
+                </div>
+                <div>
+                  <h3>Worth comparing first</h3>
+                  <p>Organisations outside the United States and Canada should check availability first. Organisations with a trading arm, product-style memberships or B2B sales may need a general-purpose CRM alongside Bloomerang.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SPECIALIST */}
+          <section id="specialist">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Specialist help</p>
+                <h2>Why hire a Bloomerang specialist?</h2>
+                <p className="sub">
+                  A Bloomerang specialist designs your donor process before building it. Bloomerang will store and report whatever your team enters, so the value is in deciding how gifts are coded, thanked and tracked. It is worth paying for when the data is messy, the team is small, or the setup was never written down.
+                </p>
+              </div>
+              <ul className="scope">
+                <li><h3>Process design first</h3><p>Gift-entry and acknowledgement rules are agreed before any setting is changed.</p></li>
+                <li><h3>Cleaner data</h3><p>Duplicates merged and coding made consistent, so reports can be trusted.</p></li>
+                <li><h3>Tested before donors see it</h3><p>Test gifts run through entry, receipt and thank-you.</p></li>
+                <li><h3>Less manual admin</h3><p>Predictable steps such as receipts and welcome emails run on their own.</p></li>
+                <li><h3>A clear handover</h3><p>Training and a written gift-entry guide, so new staff can follow the rules.</p></li>
+                <li><h3>Support after launch</h3><p>Help with changes as your fundraising evolves, if you want it.</p></li>
+              </ul>
+            </div>
+          </section>
+
+          {/* COST */}
+          <section className="tint2" id="cost">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Cost</p>
+                <h2>What affects the cost of a Bloomerang setup</h2>
+                <p className="sub">
+                  The price depends on the scope of the project, and we share it once the scope is known. These are the main factors.
+                </p>
+              </div>
+              <ul className="costs">
+                <li><b>Condition of the data</b>Duplicates, households and inconsistent coding take longer to untangle.</li>
+                <li><b>Funds, campaigns and appeals</b>How many need rules, and how far past years need recoding.</li>
+                <li><b>Automations and acknowledgements</b>How many journeys, letters and receipts are built and tested.</li>
+                <li><b>Forms and integrations</b>Donation forms, QuickBooks, email and other connections.</li>
+                <li><b>Conversion</b>Whether a move from another system is part of the project.</li>
+                <li><b>Training and support</b>Team size and whether you want ongoing help.</li>
+              </ul>
+              <p className="cost-note">
+                Your Bloomerang subscription and any conversion fees are paid to Bloomerang and are separate from our work. For what Bloomerang itself charges, read <a href="https://www.sagekite.com/blog/bloomerang-pricing">how much Bloomerang costs, including onboarding and data conversion</a>.
+              </p>
+              <div className="cta-row" style={{ marginTop: '24px' }}>
+                <Link href="/contact" className="btn">Discuss your project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section id="faq">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">FAQ</p>
+                <h2>Bloomerang setup FAQs</h2>
+              </div>
+              <div className="faqs">
+                <div className="faq-item">
+                  <h3>What does a Bloomerang consultant do?</h3>
+                  <p>A Bloomerang consultant sets up and runs Bloomerang around how your nonprofit raises money. We start by mapping the donor journey, then build the records, gift coding, acknowledgements, automations and reports to match.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Should we hire a Bloomerang consultant or use Bloomerang&apos;s own services?</h3>
+                  <p>Use Bloomerang&apos;s onboarding and conversion services when you mainly need your data moved and your team trained on the product. Hire a consultant when the harder work is cleaning data, writing gift-entry rules and building automations and reports. The two can work together. See <a href="https://www.sagekite.com/blog/bloomerang-consultant-vs-bloomerang-services">the full comparison</a>.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Doesn&apos;t Bloomerang already include onboarding?</h3>
+                  <p>Yes. Bloomerang includes onboarding with a dedicated specialist, and a conversion project manager when your plan includes data conversion. We work around that on data preparation, process design, automations, reports and staff adoption.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>How much does a Bloomerang setup cost?</h3>
+                  <p>It depends on the scope: the condition of your data, how many funds and journeys need building, and whether a conversion is involved. We share the price once the scope is known. Your Bloomerang subscription is separate.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you move our donor data from spreadsheets into Bloomerang?</h3>
+                  <p>Yes. We clean and map the spreadsheets first. When your plan includes data conversion, Bloomerang&apos;s team moves the data and we check the records afterwards. Otherwise we scope the import with you in discovery.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you clean up an existing Bloomerang database?</h3>
+                  <p>Yes. We audit records, households, funds and groups, merge duplicates, write coding rules and rebuild the parts that are not working.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you set up Journey Automation in Bloomerang?</h3>
+                  <p>Yes, for moments such as welcoming first-time donors, re-engaging lapsed donors and thanking monthly givers. What is available depends on your Bloomerang plan.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you connect Bloomerang to QuickBooks?</h3>
+                  <p>Yes. We set up the connection and agree how gifts and funds map to your accounts.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Which Bloomerang products do we need?</h3>
+                  <p>Bloomerang sells its CRM, Fundraising and Volunteer products separately or together. We recommend the smallest set that fits how you raise money.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>How long does a Bloomerang project take?</h3>
+                  <p>It depends on the condition of your data, the scope and any conversion running alongside. The written scope sets milestones before work starts. For what to prepare, read <a href="https://www.sagekite.com/blog/bloomerang-implementation-timeline">Bloomerang implementation: timeline and what to prepare</a>.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Is Bloomerang available outside the United States and Canada?</h3>
+                  <p>Bloomerang is built for nonprofits in the United States and Canada, so check availability before you commit. If it is not available where you are, we can help you choose another platform. More in <a href="https://www.sagekite.com/blog/bloomerang-canada-outside-us">Is Bloomerang available in Canada and outside the US?</a></p>
+                </div>
+                <div className="faq-item">
+                  <h3>How is your training different from Bloomerang&apos;s?</h3>
+                  <p>Bloomerang provides training on the product. Ours is built around your own gift-entry rules, funds and routines, and comes with a written guide your team can follow.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Which parts stay manual?</h3>
+                  <p>Donor conversations, major-gift decisions and personal stewardship stay with your team. We automate the predictable steps.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>What happens after the project?</h3>
+                  <p>You own the account and receive training and a written gift-entry guide. We can stay on to support changes if you want that.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* RELATED */}
+          <section className="tint2" id="related">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Related</p>
+                <h2>Guides and other services</h2>
+              </div>
+              <ul className="rel">
+                <li>
+                  <a href="https://www.sagekite.com/blog/bloomerang-setup-guide-small-nonprofits">
+                    Bloomerang setup guide for small nonprofits
+                    <span>A step-by-step approach to your first setup.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/bloomerang-implementation-timeline">
+                    Bloomerang implementation: timeline and what to prepare
+                    <span>What to have ready before you start.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/bloomerang-funds-campaigns-appeals">
+                    Funds, campaigns and appeals in Bloomerang
+                    <span>A coding guide for consistent gift entry.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/bloomerang-consultant-vs-bloomerang-services">
+                    Bloomerang consultant or Bloomerang&apos;s own services
+                    <span>What each covers.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/bloomerang-pricing">
+                    How much does Bloomerang cost?
+                    <span>Pricing, onboarding and data conversion costs.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/best-bloomerang-setup-service-providers">
+                    Best Bloomerang setup service providers
+                    <span>How to compare the options.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/services/crm-implementation">
+                    CRM implementation services
+                    <span>How we set up, fix and support CRMs.</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* ENQUIRY */}
+          <section className="enq" id="enquiry">
+            <div className="wrap cta-final">
+              <p className="label">Discuss your project</p>
+              <h2>Get Your Bloomerang Built Around How You Raise Money.</h2>
+              <p className="sub">
+                Describe how gifts are entered and thanked today and we will tell you what we would map first and whether we are a good fit.
+              </p>
+              <div className="cta-row">
+                <Link href="/contact" className="btn">Discuss your project</Link>
+                <Link href="/book" className="btn btn-light">Book a discovery call</Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
       <Footer />
     </>
   );

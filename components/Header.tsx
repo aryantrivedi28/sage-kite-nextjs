@@ -174,7 +174,7 @@ export function Header() {
               }}
             >
               <div className="plat-row">
-                <Link href="/platforms" onClick={closeAll}>Platforms</Link>
+                <span>Platforms</span>
                 <button
                   ref={platButton}
                   type="button"
@@ -192,11 +192,6 @@ export function Header() {
                   <div className="plat-main">
                     <p className="plat-head">Our platforms</p>
                     <ul className="plat-list">{SPECIALISATION_ROWS.map(platformRow)}</ul>
-                    <p className="plat-foot">
-                      <Link href="/platforms" onClick={closeAll}>
-                        All platforms <ArrowRight size={16} aria-hidden="true" />
-                      </Link>
-                    </p>
                   </div>
                 </div>
               </div>

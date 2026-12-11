@@ -2,15 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Check } from "lucide-react";
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/content/share-image';
 
 const PAGE_URL = "https://www.sagekite.com/platforms/mindbody";
 
 export const metadata: Metadata = {
-  title: "Mindbody Setup & Consulting Services | Sage Kite",
-  description: "Mindbody consulting from Sage Kite: pricing options, intro offer follow-up, lead management, automated campaigns and retention for fitness and wellness.",
+  title: "Mindbody Setup Services & Consultant for Studios | Sage Kite",
+  description: "Mindbody setup services for studios, spas and gyms: pricing options, booking, automations, client migration and staff training. Talk to a Mindbody consultant.",
   keywords: ["Mindbody consultant", "Mindbody setup", "Mindbody marketing automation", "Mindbody lead management", "Mindbody for studios", "fitness studio CRM"],
   alternates: {
     canonical: PAGE_URL,
@@ -19,89 +18,19 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Sage Kite",
     url: PAGE_URL,
-    title: "Mindbody setup and consulting services | Sage Kite",
-    description: "Sage Kite sets up Mindbody around how studios turn first visits into members who stay: pricing, intro offers, leads, campaigns and retention.",
+    title: "Mindbody Setup Services & Consultant for Studios | Sage Kite",
+    description: "Mindbody setup services for studios, spas and gyms: pricing options, booking, automations, client migration and staff training. Talk to a Mindbody consultant.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mindbody setup and consulting services | Sage Kite",
-    description: "Mindbody setup for fitness and wellness businesses: pricing options, intro offer follow-up, lead management, campaigns and retention reporting.",
+    title: "Mindbody Setup Services & Consultant for Studios | Sage Kite",
+    description: "Mindbody setup services for studios, spas and gyms: pricing options, booking, automations, client migration and staff training. Talk to a Mindbody consultant.",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
 
-type Capability = { title: string; color: string; text: string; tags: string[]; offered: boolean };
-
-// "What we implement" rows. Offered rows also feed hasOfferCatalog, so schema always matches the page.
-const capabilities: Capability[] = [
-  { title: "Services, pricing options and contracts", color: "var(--sage)", offered: true, tags: ["Classes", "Pricing options", "Contracts"], text: "Classes, appointments, pricing options, intro offers and membership contracts structured so clients can buy the right thing and nothing old is left on sale." },
-  { title: "Online booking", color: "var(--sky)", offered: true, tags: ["Booking widgets", "Mindbody app", "Branded app"], text: "Booking on your website, your listing on the Mindbody app and, where you use it, your branded app, set up so clients can book and pay in a few taps." },
-  { title: "Lead management", color: "var(--coral)", offered: true, tags: ["Lead capture", "Pipeline", "Tasks"], text: "Enquiries from your website and social channels captured in Mindbody's lead pipeline, with follow-up tasks so every lead gets a reply." },
-  { title: "Intro offer conversion", color: "var(--butter)", offered: true, tags: ["Welcome", "Check-ins", "Offers"], text: "A journey for new clients, with welcome messages, staff check-ins and a membership offer at the right moment, so trials turn into members." },
-  { title: "Automated campaigns", color: "var(--sky)", offered: true, tags: ["Email", "Text", "Segments"], text: "Automated email and text campaigns for welcome, birthdays, milestones and inactive clients, sent to segments built from real attendance." },
-  { title: "Retention and win-back", color: "var(--ink)", offered: true, tags: ["Attendance drops", "Expiring memberships", "Win-back"], text: "Alerts and campaigns for members whose visits drop off or whose memberships are ending, so the team can step in before they leave." },
-  { title: "Messenger[ai] front desk", color: "var(--coral)", offered: true, tags: ["AI front desk", "Booking rules", "Guardrails"], text: "Mindbody's AI front desk set up with your answers, booking rules and limits where you use it, so it books and replies the way your team would." },
-  { title: "Payments and memberships billing", color: "var(--sage)", offered: true, tags: ["Autopay", "Cancellation policy", "Retail"], text: "Mindbody Payments, autopays, cancellation and late-cancel policies and retail set up so billing runs on time and policies are applied consistently." },
-  { title: "Reporting and staff training", color: "var(--ink)", offered: true, tags: ["Conversion", "Retention", "Training"], text: "Reports on intro offer conversion, retention, attendance and revenue, and training so front desk staff and instructors use Mindbody the same way." },
-  { title: "Custom website and brand design", color: "var(--light-sage)", offered: false, tags: ["Connected, not built"], text: "We connect Mindbody booking to your existing website. We do not design websites or branding." },
-];
-
-type FaqGroup = { label: string; items: { q: string; a: string }[] };
-
-// Rendered on the page and in FAQPage schema from the same data, so the text always matches.
-const faqGroups: FaqGroup[] = [
-  {
-    label: "Mindbody consulting",
-    items: [
-      { q: "What does a Mindbody consultant do?", a: "A Mindbody consultant helps a fitness or wellness business set up and run Mindbody around how it actually wins and keeps clients: pricing options and contracts, online booking, lead management, intro offer follow-up, automated campaigns, retention and reporting. Sage Kite starts by mapping the path from first visit to renewal, then configures Mindbody to match." },
-      { q: "Doesn't Mindbody include onboarding?", a: "Yes. Mindbody includes one-on-one onboarding and training on every plan, with no setup fee. That help focuses on using the product. We focus on your process: how intro offers convert, how leads are followed up, how pricing is structured, how members are kept and how you measure it." },
-      { q: "Can you clean up an existing Mindbody account?", a: "Yes. Common issues are years of old pricing options still on sale, intro offers with no follow-up, leads that never reach Mindbody, campaigns nobody set up and reports nobody reads. We audit the account, retire what is out of date, rebuild the follow-up and document how the front desk should use it." },
-      { q: "How long does a Mindbody project take?", a: "It depends on the number of locations, services and pricing options, and how much follow-up and reporting you need. Tightening one studio's setup is a much smaller project than a multi-location rebuild with a data move. Your proposal sets out the milestones and dates before work starts." },
-    ],
-  },
-  {
-    label: "Scope and setup",
-    items: [
-      { q: "Can you move our clients and memberships to Mindbody?", a: "We clean and prepare client, membership and pricing data for import, and check the records afterwards. Moving active autopays depends on your current payment processor, so we confirm what is feasible in discovery before it is included in scope." },
-      { q: "Can you set up intro offer follow-up in Mindbody?", a: "Yes. We set up a journey for new clients, with welcome messages, reminders, staff check-in tasks and a timed membership offer, so trial clients are followed up consistently instead of when someone remembers." },
-      { q: "Can you set up lead management in Mindbody?", a: "Yes. We connect your enquiry forms to Mindbody's lead pipeline and set up follow-up tasks and stages, so the team can see every lead and what happens next. Mindbody lists the lead management dashboard as part of its Ultimate plan." },
-      { q: "Can you set up Messenger[ai]?", a: "Yes, where your plan includes it. Mindbody lists its AI front desk as included on Ultimate and as an add-on on Accelerate. We set it up with your answers, booking rules and limits, and review how it replies before clients rely on it." },
-      { q: "Which Mindbody plan do we need?", a: "Mindbody's Starter plan starts at $99 a month per location, and Accelerate, Ultimate and Enterprise are priced on request. Automated email and text campaigns and lead management come with Ultimate. We recommend the smallest plan that covers how you sell and keep members." },
-    ],
-  },
-  {
-    label: "Working with Sage Kite",
-    items: [
-      { q: "Is Mindbody part of ClassPass?", a: "Mindbody and ClassPass are both part of Playlist. Many Mindbody businesses also list on ClassPass. We can set up how ClassPass fits your schedule and pricing, so it fills spare spots without undercutting your own members." },
-      { q: "Is Sage Kite a Mindbody partner?", a: "Sage Kite is an independent consultant. Mindbody is a trademark of its owner, and Sage Kite is not affiliated with, endorsed by or certified by Mindbody or Playlist. We work on your behalf and are paid by you, not by Mindbody." },
-      { q: "What happens after the project?", a: "You own the account and can run it. Handover includes training for the front desk and managers, and documentation of your pricing, follow-up and campaigns. Where it helps, Sage Kite offers maintenance with a defined support scope, and a marketing operations or social media VA to keep campaigns running." },
-      { q: "Is Sage Kite only a Mindbody consultant?", a: "No. Sage Kite is a business growth consultancy. Mindbody is one of the platforms we implement, alongside consultancy, marketing, automation and specialist staffing. Mindbody runs bookings and memberships; the broader work decides what to change and brings in new clients." },
-    ],
-  },
-];
-
-// Hero diagram: one illustrative member journey. `human` marks the step kept with a person.
-const journey = [
-  { step: "Intro offer booked online", tool: "Booking", color: "var(--sky)" },
-  { step: "Lead added to pipeline", tool: "Leads", color: "var(--sky)" },
-  { step: "Welcome texts and emails", tool: "Campaign", color: "var(--sky)" },
-  { step: "First visit, met by staff", tool: "You", color: "var(--butter)", human: true },
-  { step: "Membership sold", tool: "Contract", color: "var(--coral)" },
-  { step: "Missed visits flagged", tool: "Automation", color: "var(--sky)" },
-  { step: "Win-back or renewal", tool: "Campaign", color: "var(--sage)" },
-];
-
-// From Mindbody's published plan comparison, September 2026 (mindbodyonline.com/business/pricing). Recheck when editing.
-const plans = [
-  { row: "Price per location", starter: "From $99/month", accelerate: "On request", ultimate: "On request" },
-  { row: "Automated email and text campaigns", starter: "Not included", accelerate: "Not included", ultimate: "Included" },
-  { row: "Lead management", starter: "Not included", accelerate: "Not included", ultimate: "Included" },
-  { row: "Messenger[ai] front desk", starter: "Not included", accelerate: "Add-on", ultimate: "Included" },
-  { row: "Branded app", starter: "Not included", accelerate: "Add-on", ultimate: "Add-on" },
-];
-
-const c = (color: string) => ({ '--c': color } as React.CSSProperties);
+const c = (color: string) => ({ ['--c' as string]: color } as React.CSSProperties);
 
 export default function MindbodyPage() {
   const jsonLd = {
@@ -118,7 +47,7 @@ export default function MindbodyPage() {
         "@id": "https://www.sagekite.com/platforms/mindbody/#webpage",
         "url": PAGE_URL,
         "name": "Mindbody setup and consulting services | Sage Kite",
-        "description": "Sage Kite sets up Mindbody for fitness and wellness businesses: pricing options and contracts, online booking, lead management, intro offer conversion, automated campaigns, retention, Messenger[ai], payments and reporting.",
+        "description": "Mindbody setup services for studios, spas and gyms: pricing options, booking, automations, client migration and staff training. Talk to a Mindbody consultant.",
         "isPartOf": { "@id": "https://www.sagekite.com/#website" },
         "about": { "@id": "https://www.sagekite.com/platforms/mindbody/#service" },
         "breadcrumb": { "@id": "https://www.sagekite.com/platforms/mindbody/#breadcrumb" },
@@ -137,15 +66,13 @@ export default function MindbodyPage() {
         "@type": "Service",
         "@id": "https://www.sagekite.com/platforms/mindbody/#service",
         "name": "Mindbody setup and consulting services",
-        "serviceType": "Mindbody setup, configuration and consulting",
-        "description": "Member journey mapping, Mindbody services, pricing options and contracts, online booking, lead management, intro offer conversion, automated email and text campaigns, retention and win-back, Messenger[ai] setup, payments and memberships billing, reporting, data preparation, testing, staff training and handover.",
+        "serviceType": "Mindbody setup and consulting",
+        "description": "Mindbody setup, account clean-up, client migration and staff training for fitness and wellness studios, spas and gyms.",
         "provider": { "@id": "https://www.sagekite.com/#organization" },
         "areaServed": [
           { "@type": "Country", "name": "United States" },
           { "@type": "Country", "name": "Canada" },
-          { "@type": "Place", "name": "Europe" },
-          { "@type": "Country", "name": "Australia" },
-          { "@type": "Country", "name": "New Zealand" }
+          { "@type": "Country", "name": "United Kingdom" }
         ],
         "audience": [
           { "@type": "Audience", "audienceType": "Fitness studios and gyms" },
@@ -155,10 +82,17 @@ export default function MindbodyPage() {
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "What we implement in Mindbody",
-          "itemListElement": capabilities.filter((cap) => cap.offered).map((cap) => ({
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": cap.title }
-          }))
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Services, pricing options and contracts" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online booking" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lead management" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Intro offer conversion" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automated campaigns" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retention and win-back" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Front desk assistant (Messenger[ai])" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Payments and membership billing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Reporting and staff training" } }
+          ]
         }
       },
       {
@@ -167,451 +101,865 @@ export default function MindbodyPage() {
         "isPartOf": { "@id": "https://www.sagekite.com/#website" },
         "about": { "@id": "https://www.sagekite.com/platforms/mindbody/#service" },
         "inLanguage": "en",
-        "mainEntity": faqGroups.flatMap((g) => g.items).map((f) => ({
-          "@type": "Question",
-          "name": f.q,
-          "acceptedAnswer": { "@type": "Answer", "text": f.a }
-        }))
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a Mindbody consultant do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A Mindbody consultant sets up and improves your account around how your studio sells. We map the path from first visit to renewal, then configure pricing, booking, follow-up, campaigns and reports to match, and train your team." }
+          },
+          {
+            "@type": "Question",
+            "name": "Doesn't Mindbody include onboarding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Mindbody includes onboarding on every plan, with a specialist who helps configure the account, bring in client information and train staff. We focus on the business side: your process, pricing structure, follow-up and reports. Many studios use both." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can move our memberships and client data into Mindbody?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We can. We clean the data first, map your pricing and memberships to Mindbody, check what can transfer and verify the records after import. Autopay transfer depends on your payment processor, so we confirm it in discovery." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you set up Mindbody for more than one location?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Multi-location accounts add decisions about shared pricing, staff and reporting. Tell us how many locations you run and how they share clients, and we will tell you how we can help and scope it once we understand the setup." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does Mindbody setup help cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on the scope: locations, pricing options, data to move, the plan you are on and how much follow-up you want built. We share the price once the scope is known. Mindbody's own subscription fees are separate." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you clean up an existing Mindbody account?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We audit the account, retire outdated pricing and offers, rebuild lead and retention follow-up where your plan supports it, and document what we change." }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a Mindbody setup take?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It depends on the number of locations, services and the follow-up you want. We set milestones and dates in the proposal once we know the scope." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you set up intro offer follow-up?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We build the welcome message, the check-in after the first visit and the timed membership offer, then test the journey end to end." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Mindbody plan do we need?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The smallest plan that covers what you need to sell and retain clients. Some tools, such as automated campaigns and lead management, depend on the plan. We check this before we design anything." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you train our staff?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Handover includes training for your team and written documentation of the setup." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a consultant to implement Mindbody?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not always. If you only need the software configured, Mindbody's onboarding may be enough. A consultant helps most when your process, pricing or follow-up needs design." }
+          }
+        ]
       }
     ]
   };
 
   return (
     <>
-      <Header />
-
-      <main id="main">
-        <style dangerouslySetInnerHTML={{ __html: `
-          /* Mindbody page additions, built from the approved homepage system */
-          .sec{padding:clamp(64px,8vw,104px) 0}
-
-          /* Hero is sized to fit above the fold on a laptop screen at 100% zoom */
-          .pl-hero{padding:clamp(36px,4.2vw,60px) 0 clamp(64px,8vw,104px)}
-          .pl-hero .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
-          .pl-hero h1{font-size:clamp(2.4rem,4.2vw,3.5rem);line-height:1.04;letter-spacing:-.025em;max-width:none;text-wrap:pretty}
-          .pl-hero .sub{margin:20px 0 28px;max-width:54ch}
-          .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.875rem;color:var(--sage);font-weight:600}
-          .hero-facts span{display:inline-flex;align-items:center;gap:8px}
-
-          .journey-fig{background:var(--pale-sage);border-radius:var(--r);padding:clamp(22px,3vw,34px);clip-path:polygon(0 0,calc(100% - 48px) 0,100% 48px,100% 100%,0 100%)}
-          .journey-fig .ui{box-shadow:8px 8px 0 var(--light-sage);padding:18px 20px 16px}
-          .jsteps li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;position:relative;font-size:.925rem;color:var(--ink);font-weight:600;line-height:1.3}
-          .jsteps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:28px;height:calc(100% - 20px);width:1px;background:var(--light-sage)}
-          .jsteps .dot{width:14px;height:14px;border:2px solid var(--c);background:var(--warm-white)}
-          .jsteps li.human .dot{background:var(--butter-soft)}
-          .jsteps small{font-size:.75rem;font-weight:600;color:var(--sage);background:var(--pale-sage);padding:3px 8px;border-radius:4px;white-space:nowrap}
-          .journey-fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:12px;border-top:1px dashed var(--light-sage);font-size:.75rem;color:var(--sage);font-weight:600}
-          .journey-fig .key span{display:inline-flex;align-items:center;gap:6px}
-          .journey-fig figcaption{margin-top:14px;font-size:.75rem;color:var(--sage)}
-
-          .symptoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage);border-left:1px solid var(--light-sage)}
-          .symptoms li{border-right:1px solid var(--light-sage);border-bottom:1px solid var(--light-sage);padding:22px 24px;background:var(--warm-white)}
-          .symptoms strong{display:block;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
-          .symptoms p{font-size:.925rem;line-height:1.5}
-          .after-line{margin-top:26px;max-width:70ch;font-size:1.05rem;color:var(--ink)}
-
-          .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .start{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:26px 24px;background:var(--warm-white);display:flex;flex-direction:column}
-          .start h3{font-size:1.45rem;margin-bottom:10px}
-          .start > p{font-size:.95rem;line-height:1.5}
-          .start ul{margin-top:16px}
-          .start li{position:relative;padding:8px 0 8px 20px;font-size:.9rem;line-height:1.45;border-top:1px solid var(--light-sage)}
-          .start li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:2px;background:var(--c)}
-
-          .cap-list{margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage)}
-          .cap-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--light-sage);align-items:start}
-          .cap-row h3{display:flex;align-items:center;gap:12px;font-size:1.35rem}
-          .cap-row h3::before{content:"";width:5px;height:26px;border-radius:3px;background:var(--c);flex:0 0 auto}
-          .cap-row p{font-size:.975rem;line-height:1.55}
-          .cap-row .tags{margin:0}
-          .cap-row.muted h3,.cap-row.muted p{color:var(--sage)}
-
-          .compare{width:100%;border-collapse:collapse;margin-top:clamp(36px,4vw,52px);background:var(--warm-white);border:1px solid var(--light-sage);border-radius:var(--r);overflow:hidden;font-size:.975rem}
-          .compare th,.compare td{padding:16px 20px;border-bottom:1px solid var(--light-sage);vertical-align:top;line-height:1.5;text-align:center}
-          .compare thead th{background:var(--pale-sage);color:var(--ink);font-weight:700;font-size:1rem}
-          .compare thead th:first-child,.compare tbody th{text-align:left}
-          .compare tbody th{font-weight:600;color:var(--sage);font-size:.875rem;width:30%}
-          .compare tbody tr:last-child th,.compare tbody tr:last-child td{border-bottom:0}
-          .compare .yes{color:var(--ink);font-weight:600}
-          .compare .no{color:var(--sage)}
-          .compare-note{margin-top:20px;max-width:72ch}
-
-          .flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(40px,5vw,64px)}
-          .flow6 li{padding-right:18px}
-          .flow6 .bar{height:4px;background:var(--light-sage);margin-bottom:22px;position:relative}
-          .flow6 .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:40%;background:var(--c)}
-          .flow6 .num{font-weight:700;letter-spacing:-.02em;font-size:2.4rem;line-height:1;color:var(--sage)}
-          .flow6 h3{font-size:1.3rem;margin:8px 0 6px}
-          .flow6 p{font-size:.9rem;line-height:1.45}
-
-          .two-col,.fit2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .panel{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);background:var(--warm-white);padding:clamp(22px,3vw,34px)}
-          .panel h3{font-size:1.35rem;margin-bottom:6px}
-          .panel-k{font-size:.8125rem;font-weight:600;color:var(--sage);margin-bottom:14px}
-          .gets li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--light-sage);font-size:.95rem;line-height:1.45;color:var(--ink)}
-          .gets svg{flex:0 0 auto;margin-top:4px;color:var(--sage)}
-          .fit2 .panel p{font-size:.95rem;line-height:1.55;margin-top:14px}
-
-          .proof-ph{border:1px dashed var(--sage);border-radius:var(--r);padding:clamp(24px,3vw,36px);background:var(--warm-white);box-shadow:10px 10px 0 var(--butter-soft);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
-          .proof-ph h2{font-size:clamp(1.6rem,2.6vw,2.1rem)}
-          .proof-ph ul li{padding:8px 0;border-top:1px solid var(--light-sage);font-size:.925rem}
-
-          .conn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,44px)}
-          .conn a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:20px 20px 22px;background:var(--warm-white);text-decoration:none;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
-          .conn a:hover{transform:translateY(-3px);border-color:var(--sage);border-top-color:var(--c)}
-          .conn strong{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
-          .conn span{font-size:.875rem;line-height:1.45}
-
-          .faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:start}
-          .faq-wrap h2{font-size:clamp(1.8rem,3vw,2.4rem)}
-          .faq-grp + .faq-grp{margin-top:36px}
-          .faq-grp > .label{margin-bottom:6px}
-          .qa{border-top:1px solid var(--light-sage)}
-          .faq-grp .qa:last-child{border-bottom:1px solid var(--light-sage)}
-          .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:700;font-size:1.075rem;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
-          .qa summary::-webkit-details-marker{display:none}
-          .qa summary::after{content:"+";flex:0 0 auto;font-weight:400;font-size:1.5rem;color:var(--sage);line-height:1}
-          .qa[open] summary::after{content:"\\2212"}
-          .qa p{padding:0 0 20px;max-width:68ch;font-size:1rem}
-          .trust-note{margin-top:32px;font-size:.85rem;color:var(--sage);max-width:72ch}
-
-          @media (max-width:1040px){
-            .pl-hero .hero-grid{grid-template-columns:1fr}
-            .symptoms,.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
-            .cap-row{grid-template-columns:1fr;gap:10px}
-            .flow6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
-            .proof-ph,.faq-wrap{grid-template-columns:1fr}
-            .conn{grid-template-columns:repeat(2,minmax(0,1fr))}
-          }
-          @media (max-width:680px){
-            .journey-fig{clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}
-            .symptoms,.starts,.two-col,.fit2,.conn{grid-template-columns:1fr}
-            .flow6{grid-template-columns:1fr 1fr}
-            .compare,.compare tbody{display:block;width:100%}
-            .compare thead{display:none}
-            .compare tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-            .compare tbody th{grid-column:1/-1;width:auto;padding:10px 14px;border-bottom:0;background:var(--pale-sage)}
-            .compare td{padding:10px 14px;font-size:.9rem;text-align:left}
-            .compare td::before{content:attr(data-h);display:block;font-size:.75rem;font-weight:700;color:var(--sage);margin-bottom:2px}
-          }
-        ` }} />
-
-        {/* Hero */}
-        <section className="pl-hero" aria-labelledby="hero-title">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <div className="ribbon" aria-hidden="true">
-                <span style={{ background: 'var(--coral)' }}></span>
-                <span style={{ background: 'var(--butter)' }}></span>
-                <span style={{ background: 'var(--sky)' }}></span>
-              </div>
-              <p className="label">Platforms / Mindbody</p>
-              <h1 id="hero-title">Mindbody setup and consulting services</h1>
-              <p className="sub">
-                Sage Kite sets up Mindbody around how your studio turns first visits into members who stay. We map the path from intro offer to renewal, then build the pricing, follow-up, campaigns and reporting to match.
-              </p>
-              <div className="cta-row">
-                <Link href="/contact" className="btn">Discuss your Mindbody setup</Link>
-                <Link href="#what-we-implement" className="link">See what&apos;s included</Link>
-              </div>
-              <p className="hero-facts">
-                <span><span className="dot" style={c('var(--sage)')}></span>Studios and gyms</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>New or existing accounts</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Fixed price, agreed up front</span>
-              </p>
-            </div>
-
-            <figure className="journey-fig" aria-labelledby="journey-title">
-              <div className="ui">
-                <p className="ui-title"><b id="journey-title">A member journey in Mindbody</b><span>Example</span></p>
-                <ol className="jsteps">
-                  {journey.map((j) => (
-                    <li key={j.step} className={j.human ? 'human' : undefined} style={c(j.color)}>
-                      <span className="dot"></span>{j.step}<small>{j.tool}</small>
-                    </li>
-                  ))}
-                </ol>
-                <p className="key">
-                  <span><span className="dot" style={c('var(--sky)')}></span>Automated in Mindbody</span>
-                  <span><span className="dot" style={c('var(--butter)')}></span>Kept with your team</span>
-                </p>
-              </div>
-              <figcaption>Illustrative. Your member journey is mapped in discovery.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Problems */}
-        <section className="pale sec" id="problems" aria-labelledby="problems-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Common starting situations</p>
-              <h2 id="problems-title">Mindbody fills the schedule. Keeping clients is where most accounts fall short.</h2>
-            </div>
-            <ul className="symptoms">
-              <li><strong>Intro offers that do not convert</strong><p>Trial clients come once or twice, then leave without anyone following up.</p></li>
-              <li><strong>Leads that never reach Mindbody</strong><p>Enquiries sit in inboxes and social messages, so nobody can see or chase them.</p></li>
-              <li><strong>Pricing options everywhere</strong><p>Years of old offers and contracts are still on sale, confusing clients and staff.</p></li>
-              <li><strong>Members who leave quietly</strong><p>Nothing flags when attendance drops, so cancellations come as a surprise.</p></li>
-              <li><strong>Marketing is one newsletter</strong><p>No automated welcome, milestone or win-back messages, just an occasional blast.</p></li>
-              <li><strong>Reports nobody reads</strong><p>You cannot see intro offer conversion or retention, so decisions are guesses.</p></li>
-            </ul>
-            <p className="after-line">These are rarely software problems. They come from setting Mindbody up to take bookings and not to keep the clients who make them.</p>
-          </div>
-        </section>
-
-        {/* Starting points */}
-        <section className="sec" id="starting-points" aria-labelledby="starts-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Three starting points</p>
-              <h2 id="starts-title">A new account, one that needs tidying, or a move to Mindbody.</h2>
-            </div>
-            <div className="starts">
-              <div className="start" style={c('var(--sage)')}>
-                <h3>New Mindbody setup</h3>
-                <p>You are opening on Mindbody and want pricing and follow-up right from the first class.</p>
-                <ul>
-                  <li>Services, pricing options and contracts planned</li>
-                  <li>Online booking connected to your site</li>
-                  <li>Intro offer follow-up and welcome journey</li>
-                  <li>Front desk trained on the daily routine</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--sky)')}>
-                <h3>Account tidy-up</h3>
-                <p>You have run Mindbody for years and the setup has grown messy.</p>
-                <ul>
-                  <li>Audit of pricing, contracts and campaigns</li>
-                  <li>Old pricing options retired safely</li>
-                  <li>Lead follow-up and retention journeys built</li>
-                  <li>Reports on conversion and retention</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--coral)')}>
-                <h3>Move to Mindbody</h3>
-                <p>You are leaving another booking system or spreadsheets.</p>
-                <ul>
-                  <li>Client and membership data cleaned first</li>
-                  <li>Pricing mapped to Mindbody pricing options</li>
-                  <li>Autopay transfer assessed in discovery</li>
-                  <li>Records checked after import</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* What we implement */}
-        <section className="rule sec" id="what-we-implement" aria-labelledby="impl-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">What we implement</p>
-              <h2 id="impl-title">What Mindbody setup covers.</h2>
-              <p className="sub">Some features depend on your Mindbody plan or are add-ons. We confirm what yours includes during discovery.</p>
-            </div>
-            <div className="cap-list">
-              {capabilities.map((cap) => (
-                <div key={cap.title} className={cap.offered ? 'cap-row' : 'cap-row muted'} style={c(cap.color)}>
-                  <h3>{cap.title}</h3>
-                  <p>{cap.text}</p>
-                  <div className="tags">
-                    {cap.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Plans */}
-        <section className="pale sec" id="plans" aria-labelledby="plans-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Which Mindbody plan?</p>
-              <h2 id="plans-title">The plan decides how much follow-up you can automate.</h2>
-              <p className="sub">We recommend the smallest plan that covers how you sell and keep members. We do not earn commission on your subscription.</p>
-            </div>
-            <table className="compare">
-              <thead>
-                <tr>
-                  <th scope="col"><span className="note">What changes the setup</span></th>
-                  <th scope="col">Starter</th>
-                  <th scope="col">Accelerate</th>
-                  <th scope="col">Ultimate</th>
-                </tr>
-              </thead>
-              <tbody>
-                {plans.map((p) => (
-                  <tr key={p.row}>
-                    <th scope="row">{p.row}</th>
-                    {([['Starter', p.starter], ['Accelerate', p.accelerate], ['Ultimate', p.ultimate]] as const).map(([plan, value]) => (
-                      <td key={plan} data-h={plan} className={value === 'Not included' ? 'no' : value === 'Included' ? 'yes' : undefined}>{value}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="compare-note note">
-              Based on Mindbody&apos;s published plan comparison, September 2026. Mindbody also offers an Enterprise plan, and onboarding is included on every plan with no setup fee. Check <a className="link" href="https://www.mindbodyonline.com/business/pricing" target="_blank" rel="noopener noreferrer">Mindbody&apos;s pricing page</a> before you buy.
-            </p>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="sec" id="process" aria-labelledby="process-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">How it works</p>
-              <h2 id="process-title">How a Mindbody project runs.</h2>
-            </div>
-            <ol className="flow6">
-              <li style={c('var(--butter)')}><div className="bar"></div><div className="num">01</div><h3>Discovery</h3><p>Your services, locations, current account, plan and who signs off.</p></li>
-              <li style={c('var(--sage)')}><div className="bar"></div><div className="num">02</div><h3>Proposal</h3><p>Deliverables, exclusions, milestones and a fixed project price.</p></li>
-              <li style={c('var(--sky)')}><div className="bar"></div><div className="num">03</div><h3>Journey map</h3><p>Pricing, intro offer, lead and retention rules agreed.</p></li>
-              <li style={c('var(--coral)')}><div className="bar"></div><div className="num">04</div><h3>Build</h3><p>Pricing, booking, lead follow-up, campaigns and reports.</p></li>
-              <li style={c('var(--ink)')}><div className="bar"></div><div className="num">05</div><h3>Test</h3><p>Test bookings, purchases and campaigns run end to end.</p></li>
-              <li style={c('var(--light-sage)')}><div className="bar"></div><div className="num">06</div><h3>Handover</h3><p>Front desk and manager training, documentation and optional maintenance.</p></li>
-            </ol>
-          </div>
-        </section>
-
-        {/* Access and deliverables */}
-        <section className="tint sec" id="handover" aria-labelledby="handover-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Before and after</p>
-              <h2 id="handover-title">What we need from you, and what you receive.</h2>
-            </div>
-            <div className="two-col">
-              <div className="panel" style={c('var(--butter)')}>
-                <h3>What we need</h3>
-                <p className="panel-k">Confirmed during discovery</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />Owner or admin access to Mindbody, or your plan choice</li>
-                  <li><Check size={15} aria-hidden="true" />Your services, prices, intro offers and membership terms</li>
-                  <li><Check size={15} aria-hidden="true" />Exports from any booking system you are moving from</li>
-                  <li><Check size={15} aria-hidden="true" />Your current welcome and follow-up messages</li>
-                  <li><Check size={15} aria-hidden="true" />One person who signs off how the front desk works</li>
-                </ul>
-              </div>
-              <div className="panel" style={c('var(--sage)')}>
-                <h3>At handover</h3>
-                <p className="panel-k">Final scope set in your proposal</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />A clean set of pricing options and contracts</li>
-                  <li><Check size={15} aria-hidden="true" />Online booking that works on your site</li>
-                  <li><Check size={15} aria-hidden="true" />Lead capture and follow-up in one pipeline</li>
-                  <li><Check size={15} aria-hidden="true" />Intro offer, retention and win-back campaigns</li>
-                  <li><Check size={15} aria-hidden="true" />Reports on conversion, retention and revenue</li>
-                  <li><Check size={15} aria-hidden="true" />Training for the front desk and managers</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Fit */}
-        <section className="sec" id="fit" aria-labelledby="fit-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Is Mindbody right for you?</p>
-              <h2 id="fit-title">Mindbody suits businesses that sell classes, appointments and memberships.</h2>
-            </div>
-            <div className="fit2">
-              <div className="panel" style={c('var(--sage)')}>
-                <h3>Usually a good fit</h3>
-                <p>Fitness studios, gyms, yoga and pilates studios, martial arts schools, spas and wellness centres, from single locations to growing groups, that want booking, payments, memberships and marketing in one place and value being listed on the Mindbody app.</p>
-              </div>
-              <div className="panel" style={c('var(--coral)')}>
-                <h3>Worth comparing first</h3>
-                <p>If you mainly sell online programmes, courses or coaching rather than in-person visits, <Link className="link" href="/platforms/kajabi">Kajabi</Link> may fit better, and we implement that too. Small teams should check that the plan with the features they need earns its cost. Discovery is where we tell you honestly which way we would go.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Specialist experience: placeholder until approved, attributed examples exist */}
-        <section className="sec" style={{ paddingTop: 0 }} aria-labelledby="proof-title">
-          <div className="wrap">
-            <div className="proof-ph">
-              <div>
-                <p className="label">Specialist experience</p>
-                <h2 id="proof-title">Previous Mindbody work by a Sage Kite delivery specialist</h2>
-              </div>
-              <div>
-                <p className="note" style={{ marginBottom: '10px' }}>Examples are being prepared. We publish only approved, attributed work. Each example will show:</p>
-                <ul>
-                  <li>Specialist role and what they built</li>
-                  <li>Project context and delivery period</li>
-                  <li>Screenshots with client details removed</li>
-                  <li>Results only where there is evidence for them</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Where Mindbody sits */}
-        <section className="pale sec" id="system" aria-labelledby="conn-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Where Mindbody sits</p>
-              <h2 id="conn-title">The platform is one part of the growth system.</h2>
-              <p className="sub">Mindbody runs bookings and memberships. The work around it decides what to change and brings in new clients. See how this fits <Link className="link" href="/industries/fitness-wellness">fitness and wellness</Link>.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="sec" id="faq" aria-labelledby="faq-title">
-          <div className="wrap faq-wrap">
-            <div>
-              <p className="label">Questions</p>
-              <h2 id="faq-title">Mindbody consulting FAQs</h2>
-            </div>
-            <div>
-              {faqGroups.map((group) => (
-                <div className="faq-grp" key={group.label}>
-                  <p className="label">{group.label}</p>
-                  {group.items.map((f) => (
-                    <details className="qa" key={f.q}>
-                      <summary>{f.q}</summary>
-                      <p>{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              ))}
-              <p className="trust-note">Sage Kite is an independent consultant. Mindbody is a trademark of its owner. Sage Kite is not affiliated with, endorsed by or certified by Mindbody or Playlist.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="tint final" id="contact" aria-labelledby="final-title">
-          <div className="wrap">
-            <div className="final-inner">
-              <p className="final-words" aria-hidden="true">
-                <span><span className="dot" style={c('var(--butter)')}></span>First visits</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>Mindbody</span>
-                <span><span className="dot" style={c('var(--sage)')}></span>Team</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Members</span>
-              </p>
-              <h2 id="final-title">Build Mindbody around how you keep members.</h2>
-              <p className="sub">A discovery call looks at your current account or plan, where clients drop off today, and what a fixed-scope project would cover.</p>
-              <div className="cta-row">
-                <Link href="/book" className="btn">Book a discovery call</Link>
-                <Link href="/platforms" className="link">See other platforms we implement</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Header />
+
+      <main id="main">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .mindbody-page {
+            --warm-white: #f7f5ee;
+            --ink: #243746;
+            --dark-sage: #344033;
+            --sage: #596b57;
+            --light-sage: #d5ddd2;
+            --pale-sage: #e9eee7;
+            --coral: #d96f4f;
+            --coral-soft: #f5d6ca;
+            --butter: #efc75e;
+            --butter-soft: #f9edc4;
+            --sky: #4f82a3;
+            --sky-soft: #d6e4ee;
+            --r: 10px;
+            --sans: 'Manrope', Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            font-family: var(--sans);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            background: var(--warm-white);
+          }
+          .mindbody-page * { box-sizing: border-box; }
+          .mindbody-page h1,
+          .mindbody-page h2,
+          .mindbody-page h3 {
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin: 0;
+            font-weight: 800;
+          }
+          .mindbody-page h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 17em; }
+          .mindbody-page h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+          .mindbody-page p { margin: 0; }
+          .mindbody-page .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+          .mindbody-page .label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 14px;
+          }
+          .mindbody-page .sub {
+            font-size: 1.1rem;
+            color: #3d5262;
+            max-width: 40em;
+            margin-top: 18px;
+          }
+          .mindbody-page section { padding: clamp(64px, 9vw, 112px) 0; }
+          .mindbody-page .btn {
+            display: inline-block;
+            background: var(--coral);
+            color: var(--ink);
+            font-weight: 700;
+            padding: 15px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 0;
+            box-shadow: 0 3px 0 rgba(36, 55, 70, 0.18);
+            transition: transform 0.15s;
+            font-size: 1rem;
+            cursor: pointer;
+          }
+          .mindbody-page .btn:hover { transform: translateY(-2px); }
+          .mindbody-page .btn-light {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: none;
+          }
+          .mindbody-page .btn-light:hover { background: rgba(255, 255, 255, 0.12); }
+          .mindbody-page .text-link {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 5px;
+            color: var(--ink);
+          }
+          .mindbody-page .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 26px;
+            align-items: center;
+            margin-top: 30px;
+          }
+          .mindbody-page .sec-head { max-width: 46em; }
+          .mindbody-page .sec-head .sub { margin-top: 14px; }
+
+          /* Hero */
+          .mindbody-page .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
+          .mindbody-page .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+          }
+          .mindbody-page .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); margin-bottom: 22px; }
+          .mindbody-page .hero .lede { font-size: 1.08rem; color: #3d5262; max-width: 34em; }
+          .mindbody-page .sm-print { font-size: 0.85rem; color: #4b6173; margin-top: 22px; }
+          .mindbody-page .hero-visual {
+            position: relative;
+            background: var(--pale-sage);
+            padding: 34px 28px 48px;
+            clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%);
+          }
+          .mindbody-page .ui {
+            background: #fff;
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 6px 6px 0 var(--light-sage);
+            font-size: 0.85rem;
+          }
+          .mindbody-page .ui-title { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; }
+          .mindbody-page .hv-pipeline { width: 84%; }
+          .mindbody-page .hv-flow { width: 72%; margin: -18px 0 0 auto; position: relative; }
+          .mindbody-page .hv-revenue { width: 58%; margin-top: 16px; position: relative; }
+          .mindbody-page .bar-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 10px; align-items: center; margin: 8px 0; }
+          .mindbody-page .track-bar { height: 8px; background: #ecefe9; border-radius: 6px; overflow: hidden; }
+          .mindbody-page .fill { display: block; height: 100%; width: var(--w); background: var(--sage); border-radius: 6px; }
+          .mindbody-page .bar-row.won .fill { background: var(--coral); }
+          .mindbody-page .flow-list { list-style: none; margin: 0; padding: 0; }
+          .mindbody-page .flow-list li { display: flex; align-items: center; gap: 10px; padding: 5px 0; position: relative; }
+          .mindbody-page .flow-list li + li:before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: -9px;
+            height: 14px;
+            border-left: 2px solid var(--light-sage);
+          }
+          .mindbody-page .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sky); flex: none; }
+          .mindbody-page .hv-caption { position: absolute; right: 24px; bottom: 12px; font-size: 0.72rem; color: var(--sage); }
+
+          /* Tint section */
+          .mindbody-page .tint2 { background: var(--pale-sage); }
+
+          /* Scope list */
+          .mindbody-page .scope {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 36px;
+            list-style: none;
+            padding: 0;
+          }
+          .mindbody-page .scope li {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 20px 22px;
+            border-left: 6px solid var(--sage);
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .mindbody-page .scope li:nth-child(3n+2) { border-left-color: var(--coral); }
+          .mindbody-page .scope li:nth-child(3n) { border-left-color: var(--sky); }
+          .mindbody-page .scope h3 { font-size: 1.02rem; margin-bottom: 6px; }
+          .mindbody-page .scope p { font-size: 0.92rem; color: #3d5262; }
+          .mindbody-page .cost-note {
+            margin-top: 24px;
+            max-width: 52em;
+            font-size: 0.97rem;
+            color: #3d5262;
+          }
+          .mindbody-page .cost-note a { font-weight: 700; }
+
+          /* Fit2 */
+          .mindbody-page .fit2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+          .mindbody-page .fit2 > div {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .mindbody-page .fit2 h3 { font-size: 1.02rem; margin-bottom: 8px; }
+          .mindbody-page .fit2 p { font-size: 0.94rem; color: #3d5262; }
+
+          /* wy3 */
+          .mindbody-page .wy3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+          }
+          .mindbody-page .wy3 .s {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px 24px 28px;
+            border-top: 6px solid var(--c);
+            box-shadow: 5px 5px 0 var(--light-sage);
+          }
+          .mindbody-page .s-ico {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: var(--c);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+          }
+          .mindbody-page .s.dk .s-ico { color: var(--ink); }
+          .mindbody-page .wy3 .s h3 { margin: 2px 0 10px; }
+          .mindbody-page .wy3 .s p { color: #3d5262; font-size: 0.96rem; }
+          .mindbody-page .wy3 .choose {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--light-sage);
+            font-size: 0.92rem;
+          }
+          .mindbody-page .wy3 .choose b { color: var(--dark-sage); }
+
+          /* Process */
+          .mindbody-page .proc {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px 24px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+            counter-reset: p;
+          }
+          .mindbody-page .proc li {
+            position: relative;
+            padding-left: 52px;
+            font-size: 0.95rem;
+            color: #3d5262;
+          }
+          .mindbody-page .proc li:before {
+            counter-increment: p;
+            content: counter(p);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+          }
+          .mindbody-page .proc li b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 2px; }
+          .mindbody-page .need2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+          .mindbody-page .need2 div { background: var(--pale-sage); border-radius: 14px; padding: 22px 24px; }
+          .mindbody-page .tint2 .need2 div { background: #fff; }
+          .mindbody-page .need2 h3 { font-size: 1rem; margin-bottom: 8px; }
+          .mindbody-page .need2 p { font-size: 0.94rem; color: #3d5262; }
+
+          /* Sample tag */
+          .mindbody-page .sample-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--butter);
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+          }
+
+          /* Walkthrough */
+          .mindbody-page .walk {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 34px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+          }
+          .mindbody-page .walk .pstep {
+            position: relative;
+            background: #fff;
+            border-radius: 14px;
+            padding: 44px 18px 22px;
+            border-top: 6px solid var(--sky);
+            box-shadow: 5px 5px 0 var(--light-sage);
+            font-size: 0.84rem;
+          }
+          .mindbody-page .walk .pstep:nth-child(2) { border-top-color: var(--sage); }
+          .mindbody-page .walk .pstep:nth-child(3) { border-top-color: var(--coral); }
+          .mindbody-page .walk .pstep:nth-child(4) { border-top-color: var(--butter); }
+          .mindbody-page .walk .num {
+            position: absolute;
+            top: -20px;
+            left: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sky);
+            color: #fff;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            border: 3px solid var(--warm-white);
+          }
+          .mindbody-page .walk .pstep:nth-child(2) .num { background: var(--sage); }
+          .mindbody-page .walk .pstep:nth-child(3) .num { background: var(--coral); }
+          .mindbody-page .walk .pstep:nth-child(4) .num { background: var(--butter); color: var(--ink); }
+          .mindbody-page .walk .pstep:not(:last-child):after {
+            content: "";
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-top: 3px solid var(--ink);
+            border-right: 3px solid var(--ink);
+            transform: translateY(-50%) rotate(45deg);
+          }
+          .mindbody-page .walk .pstep h3 { font-size: 1.02rem; margin-bottom: 6px; }
+          .mindbody-page .walk .pstep p { font-size: 0.9rem; color: #3d5262; }
+          .mindbody-page .proof-note {
+            font-size: 0.88rem;
+            color: #4b6173;
+            margin-top: 26px;
+            max-width: 52em;
+          }
+
+          /* Costs */
+          .mindbody-page .costs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 28px;
+            margin-top: 34px;
+            list-style: none;
+            padding: 0;
+          }
+          .mindbody-page .costs li {
+            padding: 14px 0 14px 18px;
+            border-left: 5px solid var(--butter);
+            font-size: 0.95rem;
+            color: #3d5262;
+          }
+          .mindbody-page .costs li b { display: block; color: var(--ink); }
+
+          /* FAQs */
+          .mindbody-page .faqs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 36px;
+            margin-top: 36px;
+          }
+          .mindbody-page .faqs .faq-item {
+            background: #fff;
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .mindbody-page .faq-item h3 { font-size: 1.08rem; margin-bottom: 8px; }
+          .mindbody-page .faq-item p { font-size: 0.96rem; color: #3d5262; }
+          .mindbody-page .faq-item a { font-weight: 700; }
+
+          /* Related */
+          .mindbody-page .rel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+            list-style: none;
+            padding: 0;
+          }
+          .mindbody-page .rel a {
+            display: block;
+            background: #fff;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            border-left: 6px solid var(--coral);
+          }
+          .mindbody-page .rel a span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: #3d5262;
+            margin-top: 4px;
+          }
+
+          /* Enquiry */
+          .mindbody-page .enq { background: var(--dark-sage); color: #f1f3ec; }
+          .mindbody-page .enq h2 { color: #fff; }
+          .mindbody-page .enq .sub { color: #cfd8cc; }
+          .mindbody-page .enq .label { color: var(--butter); }
+          .mindbody-page .cta-final { max-width: 720px; }
+          .mindbody-page .cta-final .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+          /* Responsive */
+          @media (max-width: 1000px) {
+            .mindbody-page .hero-grid { grid-template-columns: 1fr; }
+            .mindbody-page .scope { grid-template-columns: 1fr 1fr; }
+            .mindbody-page .wy3 { grid-template-columns: 1fr; }
+            .mindbody-page .proc { grid-template-columns: 1fr 1fr; }
+            .mindbody-page .need2 { grid-template-columns: 1fr; }
+            .mindbody-page .walk { grid-template-columns: 1fr 1fr; gap: 34px 26px; }
+            .mindbody-page .walk .pstep:nth-child(2):after { display: none; }
+            .mindbody-page .costs { grid-template-columns: 1fr; }
+            .mindbody-page .faqs { grid-template-columns: 1fr; }
+            .mindbody-page .rel { grid-template-columns: 1fr; }
+          }
+          @media (max-width: 680px) {
+            .mindbody-page .scope { grid-template-columns: 1fr; }
+            .mindbody-page .fit2 { grid-template-columns: 1fr; }
+            .mindbody-page .walk { grid-template-columns: 1fr; }
+            .mindbody-page .walk .pstep:after { display: none !important; }
+            .mindbody-page .proc { grid-template-columns: 1fr; }
+          }
+          @media (max-width: 560px) {
+            .mindbody-page { font-size: 16px; }
+            .mindbody-page .hero-visual { padding: 24px 16px 40px; }
+            .mindbody-page .hv-pipeline { width: 100%; }
+            .mindbody-page .hv-flow { width: 92%; }
+            .mindbody-page .hv-revenue { width: 80%; }
+            .mindbody-page .bar-row { grid-template-columns: 78px 1fr 24px; }
+          }
+        ` }} />
+
+        <div className="mindbody-page">
+          {/* HERO */}
+          <section className="hero">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="label">Mindbody setup service &middot; fitness and wellness studios</p>
+                <h1>Mindbody setup and consulting services</h1>
+                <p className="lede">
+                  Sage Kite is a Mindbody consultant for studios, gyms and spas. We set up new Mindbody accounts, fix messy ones and move your clients and memberships across. Pricing options, online booking, intro-offer follow-up, automations, reports and staff training are all built around how your studio sells.
+                </p>
+                <div className="cta-row">
+                  <Link href="/contact" className="btn">Discuss your project</Link>
+                  <a href="#what-we-set-up" className="text-link">See what&apos;s included</a>
+                </div>
+                <p className="sm-print">For studios, spas and gyms in the United States, Canada, the UK and beyond.</p>
+              </div>
+              <div className="hero-visual" aria-hidden="true">
+                <div className="ui hv-pipeline">
+                  <div className="ui-title">Intro offer to member <b>Example</b></div>
+                  <div className="bar-row"><span>Lead</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '90%' }} /></div><b>01</b></div>
+                  <div className="bar-row"><span>Intro offer</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '68%' }} /></div><b>02</b></div>
+                  <div className="bar-row"><span>First visit</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '50%' }} /></div><b>03</b></div>
+                  <div className="bar-row won"><span>Membership</span><div className="track-bar"><span className="fill" style={{ ['--w' as string]: '30%' }} /></div><b>04</b></div>
+                </div>
+                <div className="ui hv-flow">
+                  <div className="ui-title">Follow-up <b>Example</b></div>
+                  <ul className="flow-list">
+                    <li><span className="dot" />Intro offer purchased</li>
+                    <li><span className="dot" />Welcome message sent</li>
+                    <li><span className="dot" />Check-in after first visit</li>
+                    <li><span className="dot" />Membership offer timed</li>
+                    <li><span className="dot" style={{ background: 'var(--coral)' }} />Renewal reminder set</li>
+                  </ul>
+                </div>
+                <div className="ui hv-revenue">
+                  <div className="ui-title">Reporting <b>Example</b></div>
+                  <svg viewBox="0 0 160 60" width="100%" height="70" preserveAspectRatio="none">
+                    <polyline points="2,52 24,44 46,47 70,33 94,27 118,19 158,6" fill="none" stroke="var(--coral)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+                <p className="hv-caption">Illustrative interface. Sample data.</p>
+              </div>
+            </div>
+          </section>
+
+          {/* PROBLEMS */}
+          <section className="tint2" id="problems">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Problems we solve</p>
+                <h2>Why Mindbody studios hire a consultant</h2>
+                <p className="sub">
+                  Most Mindbody problems are setup problems, not software problems. Intro offers that do not convert, leads that never reach Mindbody and reports nobody reads usually trace back to how the account was configured. A Mindbody consultant fixes the setup so the software supports how you actually sell.
+                </p>
+              </div>
+              <ul className="scope">
+                <li><h3>Intro offers that do not convert</h3><p>People buy the intro offer, then nothing follows. We build the welcome and check-in journey that turns first visits into memberships.</p></li>
+                <li><h3>Leads that never reach Mindbody</h3><p>Enquiries sit in inboxes or other tools. We connect lead capture to Mindbody so each lead has an owner and a next step.</p></li>
+                <li><h3>Too many old pricing options</h3><p>Years of one-off offers make the front desk slow and clients confused. We retire what is outdated and structure what is left.</p></li>
+                <li><h3>Members who leave quietly</h3><p>Nobody notices an attendance drop until the cancellation arrives. We set up alerts and win-back messages for slipping and expiring members.</p></li>
+                <li><h3>Marketing that is one newsletter</h3><p>Every client gets the same message. We segment email and text by attendance and membership status where your plan supports it.</p></li>
+                <li><h3>Reports nobody reads</h3><p>Dashboards exist but nobody trusts them. We set up the numbers you actually review, on data you can rely on.</p></li>
+              </ul>
+            </div>
+          </section>
+
+          {/* WHAT WE BUILD */}
+          <section id="what-we-set-up">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">What setup covers</p>
+                <h2>Mindbody setup service for fitness and wellness studios</h2>
+                <p className="sub">
+                  Our Mindbody setup service covers the parts of Mindbody that decide how clients book, pay and come back. The exact scope depends on your studio, your plan and what is already in the account. We agree the list with you before work starts.
+                </p>
+              </div>
+              <ul className="scope">
+                <li><h3>Services, pricing options and contracts</h3><p>Classes, appointments, memberships, packages and the pricing structure behind them.</p></li>
+                <li><h3>Online booking</h3><p>Booking on your website and the Mindbody app, connected to your services and schedule.</p></li>
+                <li><h3>Lead management</h3><p>A pipeline and follow-up tasks, where your Mindbody plan includes lead management.</p></li>
+                <li><h3>Intro offer conversion</h3><p>A welcome journey, check-ins and a timed membership offer.</p></li>
+                <li><h3>Automated campaigns</h3><p>Email and text segmented by attendance and membership, where your plan supports it.</p></li>
+                <li><h3>Retention and win-back</h3><p>Alerts for attendance drops and expiring memberships, with a message ready to send.</p></li>
+                <li><h3>Front desk assistant</h3><p>Messenger[ai] configured with your rules and limits, where your plan includes it.</p></li>
+                <li><h3>Payments and membership billing</h3><p>Autopay, cancellation policies and retail items.</p></li>
+                <li><h3>Reporting and staff training</h3><p>The reports you review each week, and training so your team can run the setup.</p></li>
+              </ul>
+              <p className="cost-note">Your website design is not part of this service. We connect Mindbody booking to the site you already have.</p>
+            </div>
+          </section>
+
+          {/* NEW / FIX / MIGRATE */}
+          <section className="tint2" id="new-fix-migrate">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Where to start</p>
+                <h2>New Mindbody setup, fixing an account, or moving to Mindbody</h2>
+                <p className="sub">
+                  Most studios start in one of three places: a new account, an existing account that has grown messy, or a move from another system. You can start with any of them, and a single broken workflow is a valid project.
+                </p>
+              </div>
+              <ul className="wy3">
+                <li className="s dk" style={c('var(--butter)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 3v4M12 17v4M3 12h4M17 12h4" /><circle cx="12" cy="12" r="4" />
+                    </svg>
+                  </div>
+                  <h3>New Mindbody setup</h3>
+                  <p>For a studio opening or launching on Mindbody. We plan services and pricing, set up online booking, build intro-offer follow-up and train your front desk.</p>
+                  <p className="choose"><b>Choose this if</b> you are starting from nothing and want the account to match how you sell.</p>
+                </li>
+                <li className="s" style={c('var(--coral)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.7-8.7z" transform="translate(-1 0)" /><path d="m5 5 3 3" />
+                    </svg>
+                  </div>
+                  <h3>Fixing an existing account</h3>
+                  <p>For an account that is in use but cluttered or underperforming. We audit it, retire old pricing, rebuild lead and retention journeys and fix the reports.</p>
+                  <p className="choose"><b>Choose this if</b> people work around Mindbody instead of with it.</p>
+                </li>
+                <li className="s" style={c('var(--sky)')}>
+                  <div className="s-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 0 1 18 0" /><rect x="3" y="12" width="4" height="7" rx="1.5" /><rect x="17" y="12" width="4" height="7" rx="1.5" /><path d="M21 19a3 3 0 0 1-3 3h-3" />
+                    </svg>
+                  </div>
+                  <h3>Moving to Mindbody</h3>
+                  <p>For studios leaving another system. We clean your data first, map pricing and memberships, check what can transfer and verify the records after import.</p>
+                  <p className="choose"><b>Choose this if</b> you are switching software and need clients and memberships moved with care.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* PROCESS */}
+          <section id="process">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Process</p>
+                <h2>How a Mindbody implementation runs</h2>
+                <p className="sub">
+                  A Mindbody implementation runs in six steps, from a first conversation to a trained team. We agree the scope in writing before any build work starts, and dates depend on the size of the project.
+                </p>
+              </div>
+              <ol className="proc">
+                <li><b>Discovery</b>We learn how your studio sells, books and retains clients, and what is not working.</li>
+                <li><b>Proposal</b>We agree what is included and what is not, and share the price once the scope is known.</li>
+                <li><b>Journey map</b>We map the path from first enquiry to renewal.</li>
+                <li><b>Build</b>We configure Mindbody, the follow-up and any data migration.</li>
+                <li><b>Test</b>We run each journey end to end and fix what we find.</li>
+                <li><b>Handover</b>Your team is trained and you receive documentation. Ongoing support is available if you want it.</li>
+              </ol>
+              <div className="need2">
+                <div>
+                  <h3>What we need from you</h3>
+                  <p>Admin access (or your plan choice if you are new), your services and prices, exports from any old system, your current client messages and one person who signs off.</p>
+                </div>
+                <div>
+                  <h3>What you receive</h3>
+                  <p>Clean pricing and contracts, working online booking, lead capture, campaigns, reports and staff training.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ONBOARDING */}
+          <section className="tint2" id="onboarding">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Mindbody onboarding</p>
+                <h2>Mindbody onboarding and what a consultant adds</h2>
+                <p className="sub">
+                  Mindbody includes onboarding with every plan, and it helps you get the software configured, your client data in and your staff trained. A consultant works on the business decisions around that: how your pricing is structured, how intro offers turn into members, and how follow-up and reports are built.
+                </p>
+              </div>
+              <div className="fit2">
+                <div>
+                  <h3>Mindbody&apos;s own onboarding</h3>
+                  <p>A Mindbody onboarding specialist helps configure your account, bring in client information and train your staff before you launch. There is no onboarding fee on any plan. If you only need the software set up, start there.</p>
+                </div>
+                <div>
+                  <h3>Where Sage Kite helps</h3>
+                  <p>We start from your process rather than the settings screens. We are useful when you want an intro-offer journey that converts, a cleaner pricing structure, segmented campaigns, retention alerts or an existing account put right.</p>
+                </div>
+              </div>
+              <p className="cost-note">
+                Some Mindbody tools depend on your plan. We check what your plan includes before we design anything, and tell you if a feature needs a different plan or an add-on. For vendor pricing, see our guide to <a href="https://www.sagekite.com/blog/mindbody-pricing">what Mindbody costs</a>.
+              </p>
+            </div>
+          </section>
+
+          {/* FIT */}
+          <section id="fit">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Is Mindbody right for you?</p>
+                <h2>Is Mindbody the right platform for your studio?</h2>
+                <p className="sub">
+                  Mindbody suits businesses that sell in-person classes, appointments and memberships. If you mainly sell online programmes, another platform may suit you better, and we will say so.
+                </p>
+              </div>
+              <div className="fit2">
+                <div>
+                  <h3>Usually a good fit</h3>
+                  <p>Studios, gyms, yoga and martial arts schools, spas and wellness centres that sell classes, appointments and memberships.</p>
+                </div>
+                <div>
+                  <h3>Worth comparing first</h3>
+                  <p>Online-only programmes and courses, where the main product is not a class or appointment at a location.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* PROOF / WALKTHROUGH */}
+          <section className="tint2" id="proof">
+            <div className="wrap">
+              <div className="sec-head">
+                <span className="sample-tag">Sample walkthrough &middot; sample data, not a client project</span>
+                <h2>A sample Mindbody workflow: intro offer to membership</h2>
+                <p className="sub">This is the kind of journey we build and test. The records below are made up.</p>
+              </div>
+              <ol className="walk">
+                <li className="pstep"><span className="num">1</span><h3>Intro offer bought</h3><p><i>Sample Client</i> buys a first-visit offer.</p></li>
+                <li className="pstep"><span className="num">2</span><h3>Welcome sent</h3><p>A confirmation and what-to-expect message go out.</p></li>
+                <li className="pstep"><span className="num">3</span><h3>Check-in after visit</h3><p>A follow-up asks how it went and shows the next step.</p></li>
+                <li className="pstep"><span className="num">4</span><h3>Membership offered</h3><p>A timed offer goes out and the result shows in the report.</p></li>
+              </ol>
+              <p className="proof-note">This illustrates how we test a workflow. It is not the result of a client project.</p>
+              <div className="cta-row">
+                <Link href="/contact" className="btn">Discuss your project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* COST */}
+          <section id="cost">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Cost</p>
+                <h2>What affects the cost of Mindbody setup help</h2>
+                <p className="sub">
+                  The price depends on the scope of the project, and we share it once the scope is known. These are the main factors.
+                </p>
+              </div>
+              <ul className="costs">
+                <li><b>Locations</b>More locations mean more pricing, staff and reporting to design.</li>
+                <li><b>Services and pricing options</b>The number of classes, appointments, memberships and packages to structure.</li>
+                <li><b>Your Mindbody plan</b>Some features depend on your plan, which changes what can be built.</li>
+                <li><b>Data to move or clean</b>Migration and cleanup effort depends on volume and condition.</li>
+                <li><b>Follow-up and automation</b>Intro-offer journeys, campaigns and retention alerts each add scope.</li>
+                <li><b>Training and support</b>Team size, training format and whether you want ongoing help.</li>
+              </ul>
+              <p className="cost-note">Mindbody subscription fees are paid to Mindbody and are separate from our work.</p>
+              <div className="cta-row" style={{ marginTop: '24px' }}>
+                <Link href="/contact" className="btn">Discuss your project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section className="tint2" id="faq">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">FAQ</p>
+                <h2>Mindbody consulting FAQs</h2>
+              </div>
+              <div className="faqs">
+                <div className="faq-item">
+                  <h3>What does a Mindbody consultant do?</h3>
+                  <p>A Mindbody consultant sets up and improves your account around how your studio sells. We map the path from first visit to renewal, then configure pricing, booking, follow-up, campaigns and reports to match, and train your team.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Doesn&apos;t Mindbody include onboarding?</h3>
+                  <p>Yes. Mindbody includes onboarding on every plan, with a specialist who helps configure the account, bring in client information and train staff. We focus on the business side: your process, pricing structure, follow-up and reports. Many studios use both.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Who can move our memberships and client data into Mindbody?</h3>
+                  <p>We can. We clean the data first, map your pricing and memberships to Mindbody, check what can transfer and verify the records after import. Autopay transfer depends on your payment processor, so we confirm it in discovery.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you set up Mindbody for more than one location?</h3>
+                  <p>Multi-location accounts add decisions about shared pricing, staff and reporting. Tell us how many locations you run and how they share clients, and we will tell you how we can help and scope it once we understand the setup.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>How much does Mindbody setup help cost?</h3>
+                  <p>It depends on the scope: locations, pricing options, data to move, the plan you are on and how much follow-up you want built. We share the price once the scope is known. Mindbody&apos;s own subscription fees are separate.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you clean up an existing Mindbody account?</h3>
+                  <p>Yes. We audit the account, retire outdated pricing and offers, rebuild lead and retention follow-up where your plan supports it, and document what we change.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>How long does a Mindbody setup take?</h3>
+                  <p>It depends on the number of locations, services and the follow-up you want. We set milestones and dates in the proposal once we know the scope.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you set up intro offer follow-up?</h3>
+                  <p>Yes. We build the welcome message, the check-in after the first visit and the timed membership offer, then test the journey end to end.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Which Mindbody plan do we need?</h3>
+                  <p>The smallest plan that covers what you need to sell and retain clients. Some tools, such as automated campaigns and lead management, depend on the plan. We check this before we design anything. See our guide to <a href="https://www.sagekite.com/blog/mindbody-pricing">what Mindbody costs</a>.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Can you train our staff?</h3>
+                  <p>Yes. Handover includes training for your team and written documentation of the setup.</p>
+                </div>
+                <div className="faq-item">
+                  <h3>Do I need a consultant to implement Mindbody?</h3>
+                  <p>Not always. If you only need the software configured, Mindbody&apos;s onboarding may be enough. A consultant helps most when your process, pricing or follow-up needs design. Read <a href="https://www.sagekite.com/blog/do-i-need-a-consultant-to-implement-mindbody">do I need a consultant to implement Mindbody</a>.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* RELATED */}
+          <section id="related">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Related</p>
+                <h2>Guides and other services</h2>
+              </div>
+              <ul className="rel">
+                <li>
+                  <a href="https://www.sagekite.com/blog/mindbody-pricing">
+                    What Mindbody costs
+                    <span>Plans and fees, separate from setup help.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/blog/do-i-need-a-consultant-to-implement-mindbody">
+                    Do I need a consultant to implement Mindbody?
+                    <span>When onboarding is enough and when help adds value.</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.sagekite.com/services/crm-implementation">
+                    CRM implementation services
+                    <span>How we set up, fix and support CRMs.</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* ENQUIRY */}
+          <section className="enq" id="enquiry">
+            <div className="wrap cta-final">
+              <p className="label">Discuss your project</p>
+              <h2>Let&apos;s Get Your Mindbody Working Better.</h2>
+              <p className="sub">
+                Tell us whether you are setting up, fixing or moving to Mindbody and we will take it from there.
+              </p>
+              <div className="cta-row">
+                <Link href="/contact" className="btn">Discuss your project</Link>
+                <Link href="/book" className="btn btn-light">Book a discovery call</Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
       <Footer />
     </>
   );

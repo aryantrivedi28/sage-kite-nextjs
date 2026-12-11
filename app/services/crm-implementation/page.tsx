@@ -2,18 +2,16 @@ import React from 'react';
 import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Check } from "lucide-react";
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/content/share-image';
-import { PLATFORMS, PLATFORM_GROUPS } from '@/content/platforms';
 
 const SITE_URL = "https://www.sagekite.com";
 const PAGE_URL = `${SITE_URL}/services/crm-implementation`;
 
 export const metadata: Metadata = {
-  title: "CRM Implementation Services & Support | Sage Kite",
-  description: "CRM implementation services for new setups, data migration and workflow configuration, plus help improving existing accounts and ongoing support.",
-  keywords: ["CRM Implementation Services", "CRM Implementation Consultant", "CRM Setup Services", "CRM Data Migration", "CRM Automation Services", "CRM Workflow Automation", "CRM Consulting Services"],
+  title: "Bloomerang, Mindbody, Dubsado & HoneyBook Setup Services | Sage Kite",
+  description: "CRM setup, migration, fixes, training and virtual assistants for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your project with Sage Kite.",
+  keywords: ["CRM Implementation Services", "CRM Implementation Consultant", "CRM Setup Services", "Bloomerang setup", "Mindbody setup", "Dubsado setup", "HoneyBook setup"],
   alternates: {
     canonical: PAGE_URL,
   },
@@ -21,83 +19,149 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Sage Kite",
     url: PAGE_URL,
-    title: "CRM Implementation Services That Fit Your Sales | Sage Kite",
-    description: "CRM implementation services for new setups, data migration and workflow configuration, plus help improving existing accounts and ongoing support.",
+    title: "Bloomerang, Mindbody, Dubsado & HoneyBook Setup Services | Sage Kite",
+    description: "CRM setup, migration, fixes, training and virtual assistants for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your project with Sage Kite.",
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRM Implementation Services: Setup & Migration | Sage Kite",
-    description: "A CRM your team uses, where every lead has an owner and a next step. Setup, cleanup, migration, automation, training and handover.",
+    title: "Bloomerang, Mindbody, Dubsado & HoneyBook Setup Services | Sage Kite",
+    description: "CRM setup, migration, fixes, training and virtual assistants for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your project with Sage Kite.",
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
 
-type Capability = { title: string; color: string; text: string; tags: string[] };
+const c = (color: string) => ({ ['--c' as string]: color } as React.CSSProperties);
 
-// "What we implement". Rendered as rows and listed in the Service schema (hasOfferCatalog),
-// so the page and schema always match.
-const capabilities: Capability[] = [
-  { title: "Process mapping and CRM design", color: "var(--butter)", text: "How you win and keep customers, mapped before anything is configured, then turned into the records, fields and stages the CRM needs.", tags: ["Process map", "Data model"] },
-  { title: "Pipeline design", color: "var(--sage)", text: "Stages that match how deals actually move, with clear ownership and a defined next step at every stage.", tags: ["Stages", "Ownership"] },
-  { title: "Data cleanup and migration", color: "var(--sky)", text: "Contacts and history cleaned, de-duplicated and moved from spreadsheets or another platform, where your current system allows it.", tags: ["De-duplication", "Mapping", "Import"] },
-  { title: "Workflows and automation", color: "var(--coral)", text: "Lead routing, follow-up, reminders and tasks built with the platform's own tools, so nothing depends on memory.", tags: ["Routing", "Follow-up", "Tasks"] },
-  { title: "Integrations", color: "var(--ink)", text: "Website forms, phones, scheduling, payments and accounting connected, using native integrations first.", tags: ["Forms", "Calendar", "Payments"] },
-  { title: "Reporting and dashboards", color: "var(--sage)", text: "The numbers you run the business on, from lead source to revenue, visible without exporting to a spreadsheet.", tags: ["Lead source", "Conversion"] },
-  { title: "Testing, training and handover", color: "var(--butter)", text: "Every path tested before go-live, your team trained by role, and the setup documented so you own it.", tags: ["Testing", "Training", "Docs"] },
-  { title: "Custom CRM development", color: "var(--sky)", text: "A CRM built around your sales process and reporting when no existing platform fits, scoped like any other project.", tags: ["Where appropriate"] },
+const faqs = [
+  { q: "What is included in complete setup?", a: "We build the forms, workflows and settings in your platform around how you work, test them and train your team. The exact scope depends on your platform and needs, and we agree it before work starts." },
+  { q: "What is the difference between setup and migration?", a: "Setup is building the account. Migration is moving your existing data into it from another system. Many projects include both. What can move depends on what your current system can export." },
+  { q: "Can you fix an account that is already built?", a: "Yes. We review it, repair broken workflows, clean up records and document what we changed. Fixing one workflow is a valid project." },
+  { q: "Can I hire you for just one thing?", a: "Yes. You can start with a single service, such as a migration, a workflow fix or a training session, and add more later." },
+  { q: "What do virtual assistants do?", a: "A virtual assistant helps with the day-to-day work in your Bloomerang, Mindbody, Dubsado or HoneyBook account. We agree what that covers when we talk." },
+  { q: "How much does it cost?", a: "It depends on the scope of the project. We share the price once we know the scope. Your platform subscription is separate and paid to the platform." },
+  { q: "How long does a project take?", a: "It depends on the scope and how quickly your team can review the work. We agree milestones with you before work starts." },
+  { q: "What should we prepare before we talk?", a: "A short description of how you work today, the system your data is in now, and what you want to change. If you already have an account, we will ask for access when the project starts." },
+  { q: "Can you help if our industry or system is not listed?", a: "Tell us about your business. If these four platforms fit, we can help. If you use a different system, we are happy to discuss it and say whether we can help." },
+  { q: "Which countries do you work in?", a: "We work with clients in the United States, Canada, the UK and more. Some platform features vary by country, and we check this with you." },
+  { q: "How do we get started?", a: "Tell us about your project and we will reply with next steps, or book a discovery call." },
 ];
 
-const symptoms = [
-  { title: "Leads with no owner", text: "Enquiries arrive from several places, and nobody is sure who should respond or by when." },
-  { title: "Follow-up from memory", text: "The next call or email happens only if someone remembers, so warm leads go quiet." },
-  { title: "A pipeline that does not fit", text: "Stages were copied from a template and no longer match how deals actually move." },
-  { title: "Data nobody trusts", text: "Duplicates, empty fields and old tags mean every list has to be checked by hand." },
-  { title: "Reports built in spreadsheets", text: "Numbers are exported and reworked every month because the dashboards were never set up." },
-  { title: "A half-finished setup", text: "An implementation started, stalled, and left the team working around it." },
-];
-
-// "Why CRM implementations fail" and what Sage Kite does instead.
-const failures = [
-  { cause: "No clear goal", fix: "We start with how you sell and the decisions the CRM must support, then configure only what serves them." },
-  { cause: "The team does not use it", fix: "The CRM is built around the team's daily work, and each role is trained on what it needs to do." },
-  { cause: "Bad data moved across", fix: "Records are cleaned and de-duplicated before migration, not after the team has lost trust in them." },
-  { cause: "Too much, too soon", fix: "We build what the process needs now, document it, and leave room to add more once it is working." },
-];
-
-type FaqGroup = { label: string; items: { q: string; a: string }[] };
-
-// Rendered on the page and in FAQPage schema from the same data, so the text always matches.
-const faqGroups: FaqGroup[] = [
+const services = [
   {
-    label: "Understanding CRM implementation",
-    items: [
-      { q: "What is included in a CRM implementation?", a: "A Sage Kite CRM implementation covers process mapping, CRM design, pipeline setup, data cleanup and migration where feasible, workflows and automation, integrations with your other tools, reporting, testing, training and handover. Your proposal lists exactly which of these your project includes." },
-      { q: "What does a CRM implementation consultant do?", a: "A CRM implementation consultant works out how your business sells, designs the CRM around that process, configures the platform, moves your data, connects your other tools and trains the team. The aim is a CRM the team relies on every day, not one that is simply switched on." },
-      { q: "Why do CRM implementations fail?", a: "Most fail for the same few reasons: no clear goal, a team that was never shown why or how to use the system, poor data moved across from the old system, and too much built too soon. Sage Kite starts with your sales process, cleans data before migration, trains each role and keeps the first build focused." },
-      { q: "Which CRM platforms does Sage Kite implement?", a: "GoHighLevel, Keap, HubSpot and ActiveCampaign across industries, plus industry platforms including Follow Up Boss, Lofty, ServiceTitan, Housecall Pro, Jobber, Kajabi, Clio Grow, Dubsado, HoneyBook, Mindbody and Bloomerang. Where no platform fits, Sage Kite can build a custom CRM." },
-      { q: "Should we use an existing CRM platform or build a custom one?", a: "Usually an existing platform. Configuring one is faster and cheaper, and it comes with support and updates. A custom CRM makes sense when your sales process or reporting cannot be handled by any platform without heavy workarounds. Discovery tells you which applies." },
-    ],
+    title: "Complete setup",
+    color: "var(--butter)",
+    text: "We build your account around how you work and test it before you rely on it.",
+    items: ["Forms, templates and settings", "Workflows and reminders", "Reports and dashboards"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4" /><circle cx="12" cy="12" r="4" />
+      </svg>
+    ),
   },
   {
-    label: "Projects",
-    items: [
-      { q: "Can you fix a CRM that has already been set up?", a: "Yes. Many projects start with an existing account that has drifted from how the business works. We audit the setup, fix the pipeline, data and automations that matter, and document how the team should use it, often without switching platforms." },
-      { q: "Can you move our data from spreadsheets or another CRM?", a: "Usually. We map, clean and de-duplicate contacts and history before importing them. What can be moved depends on what your current system can export, which we confirm during discovery before the migration is scoped." },
-      { q: "How long does a CRM implementation take?", a: "It depends on the platform, the amount of data, the number of automations and integrations, and how many people need training. A focused cleanup is much smaller than a new setup with a migration. Your proposal sets out the milestones before work starts." },
-      { q: "How is CRM implementation priced?", a: "Every project starts with a discovery call. The proposal then sets out the deliverables, exclusions, milestones and a fixed project price. Platform subscriptions are paid directly to the platform and are separate from our fee." },
-      { q: "What happens after the CRM goes live?", a: "Your team is trained and the setup is documented at handover. Optional maintenance is available with a defined support scope, and Sage Kite can provide a CRM and automation VA to keep data clean and workflows running." },
-    ],
+    title: "Migration",
+    color: "var(--sky)",
+    text: "We move your data from your old system into the new one and check it afterwards.",
+    items: ["Clean and de-duplicate records", "Map fields between systems", "Check records after import"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 7h13l-3-3M20 17H7l3 3" />
+      </svg>
+    ),
+  },
+  {
+    title: "Fixes and cleanup",
+    color: "var(--coral)",
+    text: "We review an account you already have, repair what is broken and tidy the data.",
+    items: ["Broken or missing automations", "Duplicate or messy records", "Unreliable reports"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.7-8.7z" transform="translate(-1 0)" /><path d="m5 5 3 3" />
+      </svg>
+    ),
+  },
+  {
+    title: "Workflows and forms",
+    color: "var(--sage)",
+    text: "We turn repeated manual steps into automations your team can trust.",
+    items: ["Enquiry and booking forms", "Follow-up and reminders", "Connected tools where your plan allows"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="18" r="2.5" /><path d="M8.5 6H12a2 2 0 0 1 2 2v1M8.5 18H12a2 2 0 0 0 2-2v-1" />
+      </svg>
+    ),
+  },
+  {
+    title: "Training",
+    color: "var(--butter)",
+    text: "We show your team how to use what we built and leave a written guide.",
+    items: ["Live walkthroughs", "Written guide for your account", "Answers to your team's questions"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 8l9-4 9 4-9 4-9-4z" /><path d="M7 10.5V15c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" />
+      </svg>
+    ),
+  },
+  {
+    title: "Ongoing support",
+    color: "var(--sky)",
+    text: "We stay on after handover to maintain the setup as your business changes.",
+    items: ["Adjustments and new workflows", "Help when something breaks", "Day-to-day help from a virtual assistant"],
+    icon: (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 0 1 18 0" /><rect x="3" y="12" width="4" height="7" rx="1.5" /><rect x="17" y="12" width="4" height="7" rx="1.5" /><path d="M21 19a3 3 0 0 1-3 3h-3" />
+      </svg>
+    ),
   },
 ];
 
-const c = (color: string) => ({ '--c': color } as React.CSSProperties);
+const platforms = [
+  {
+    title: "Bloomerang",
+    color: "var(--sky)",
+    sub: "Donor and gift management.",
+    items: ["Donor records and gift forms", "Acknowledgements and receipts", "Funds, campaigns and appeals", "Fundraising reports"],
+    href: "/platforms/bloomerang",
+  },
+  {
+    title: "Mindbody",
+    color: "var(--coral)",
+    sub: "Bookings and memberships.",
+    items: ["Class and appointment setup", "Memberships and pricing options", "Introductory offers and follow-up", "Client communication"],
+    href: "/platforms/mindbody",
+  },
+  {
+    title: "Dubsado",
+    color: "var(--sage)",
+    sub: "From enquiry to onboarding.",
+    items: ["Lead capture forms", "Proposals and contracts", "Invoices and payment plans", "Onboarding workflows"],
+    href: "/platforms/dubsado",
+  },
+  {
+    title: "HoneyBook",
+    color: "var(--butter)",
+    sub: "From inquiry to payment.",
+    items: ["Lead forms and Smart Files", "Contracts and signatures", "Invoices and payment reminders", "Client workflows"],
+    href: "/platforms/honeybook",
+  },
+];
+
+const industries = [
+  { tag: "Bloomerang", tagColor: "var(--sky)", title: "Nonprofits", text: "Donor records, gift forms, acknowledgements and fundraising reports.", href: "/platforms/bloomerang", linkText: "Bloomerang setup" },
+  { tag: "Mindbody", tagColor: "var(--coral)", title: "Fitness and wellness studios", text: "Bookings, memberships, pricing and introductory offers.", href: "/platforms/mindbody", linkText: "Mindbody setup" },
+  { tag: "Dubsado", tagColor: "var(--sage)", title: "Service businesses", text: "Enquiries, proposals, contracts, payments and onboarding.", href: "/platforms/dubsado", linkText: "Dubsado setup" },
+  { tag: "HoneyBook", tagColor: "var(--butter)", title: "Photographers and creative businesses", text: "Lead forms, Smart Files, contracts, invoices and payments.", href: "/platforms/honeybook", linkText: "HoneyBook setup" },
+];
+
+const guides = [
+  { tag: "Bloomerang", tagColor: "var(--sky)", href: "/blog/bloomerang-funds-campaigns-appeals", title: "Funds, Campaigns and Appeals in Bloomerang: A Coding Guide", text: "How to plan funds, campaigns and appeals, with worked examples and common mistakes." },
+  { tag: "Mindbody", tagColor: "var(--coral)", href: "/blog/do-i-need-a-consultant-to-implement-mindbody", title: "Do I need a consultant to implement Mindbody?", text: "When Mindbody onboarding is enough and when a consultant adds value." },
+  { tag: "Dubsado", tagColor: "var(--sage)", href: "/blog/how-can-dubsado-workflow-automation-reduce-repetitive-admin-tasks", title: "How Can Dubsado Workflow Automation Reduce Repetitive Admin Tasks?", text: "How workflow automation cuts repeat admin and client communication." },
+  { tag: "HoneyBook", tagColor: "var(--butter)", href: "/blog/what-is-honeybook", title: "What Is HoneyBook? What It Does and Who It's For", text: "What HoneyBook does, how it works and where it fits." },
+];
 
 export default function CrmImplementationPage() {
-  const groups = PLATFORM_GROUPS
-    .map((g) => ({ ...g, platforms: PLATFORMS.filter((p) => p.group === g.id) }))
-    .filter((g) => g.platforms.length > 0);
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -105,468 +169,797 @@ export default function CrmImplementationPage() {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         "name": "Sage Kite",
-        "url": `${SITE_URL}/`
+        "url": `${SITE_URL}/`,
       },
       {
         "@type": "WebPage",
         "@id": `${PAGE_URL}/#webpage`,
         "url": PAGE_URL,
-        "name": "CRM Implementation Services: Setup & Migration | Sage Kite",
-        "description": "CRM implementation services from Sage Kite: setup, pipeline design, data cleanup and migration, automation, training and handover, built around how you sell.",
+        "name": "Bloomerang, Mindbody, Dubsado and HoneyBook setup services",
+        "description": "CRM setup, migration, fixes, training and virtual assistants for Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your project with Sage Kite.",
         "isPartOf": { "@id": `${SITE_URL}/#website` },
-        "about": { "@id": `${PAGE_URL}/#service` },
         "breadcrumb": { "@id": `${PAGE_URL}/#breadcrumb` },
-        "inLanguage": "en"
+        "inLanguage": "en",
       },
       {
         "@type": "BreadcrumbList",
         "@id": `${PAGE_URL}/#breadcrumb`,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE_URL}/services` },
-          { "@type": "ListItem", "position": 3, "name": "CRM implementation" }
-        ]
-      },
-      {
-        "@type": "Service",
-        "@id": `${PAGE_URL}/#service`,
-        "name": "CRM implementation services",
-        "serviceType": "CRM implementation",
-        "description": "CRM setup, pipeline design, data cleanup and migration, workflows and automation, integrations, reporting, testing, training and handover, plus custom CRM development where no platform fits.",
-        "provider": { "@id": `${SITE_URL}/#organization` },
-        "areaServed": [
-          { "@type": "Country", "name": "United States" },
-          { "@type": "Country", "name": "Canada" },
-          { "@type": "Place", "name": "Europe" },
-          { "@type": "Country", "name": "Australia" },
-          { "@type": "Country", "name": "New Zealand" }
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": PAGE_URL },
         ],
-        "audience": { "@type": "BusinessAudience", "audienceType": "Small and medium-sized businesses" },
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "CRM implementation services",
-          "itemListElement": capabilities.map((cap) => ({
-            "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": cap.title, "description": cap.text }
-          }))
-        }
       },
       {
         "@type": "FAQPage",
         "@id": `${PAGE_URL}/#faq`,
         "isPartOf": { "@id": `${SITE_URL}/#website` },
-        "about": { "@id": `${PAGE_URL}/#service` },
+        "about": { "@id": `${PAGE_URL}/#webpage` },
         "inLanguage": "en",
-        "mainEntity": faqGroups.flatMap((g) => g.items).map((f) => ({
+        "mainEntity": faqs.map((f) => ({
           "@type": "Question",
           "name": f.q,
-          "acceptedAnswer": { "@type": "Answer", "text": f.a }
-        }))
-      }
-    ]
+          "acceptedAnswer": { "@type": "Answer", "text": f.a },
+        })),
+      },
+    ],
   };
 
   return (
     <>
-      <Header />
-
-      <main id="main">
-        <style dangerouslySetInnerHTML={{ __html: `
-          /* CRM implementation service page, built from the approved homepage system */
-          .sec{padding:clamp(64px,8vw,104px) 0}
-
-          /* Hero is sized to fit above the fold on a laptop screen at 100% zoom */
-          .crm-hero{padding:clamp(36px,4.2vw,60px) 0 clamp(64px,8vw,104px)}
-          .crm-hero .hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
-          .crm-hero h1{font-size:clamp(2.4rem,4.2vw,3.5rem);line-height:1.04;letter-spacing:-.025em;max-width:none;text-wrap:pretty}
-          .crm-hero .sub{margin:20px 0 28px;max-width:54ch}
-          .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.875rem;color:var(--sage);font-weight:600}
-          .hero-facts span{display:inline-flex;align-items:center;gap:8px}
-
-          /* Hero figure: a lead moving through a well-set-up CRM */
-          .lead-fig{background:var(--pale-sage);border-radius:var(--r);padding:clamp(22px,3vw,34px);clip-path:polygon(0 0,calc(100% - 48px) 0,100% 48px,100% 100%,0 100%)}
-          .lead-fig .ui{box-shadow:8px 8px 0 var(--light-sage);padding:18px 20px 16px}
-          .lsteps li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;position:relative;font-size:.925rem;color:var(--ink);font-weight:600;line-height:1.3}
-          .lsteps li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:28px;height:calc(100% - 20px);width:1px;background:var(--light-sage)}
-          .lsteps .dot{width:14px;height:14px;border:2px solid var(--c);background:var(--warm-white)}
-          .lsteps small{font-size:.75rem;font-weight:600;color:var(--sage);background:var(--pale-sage);padding:3px 8px;border-radius:4px;white-space:nowrap}
-          .lead-fig figcaption{margin-top:14px;font-size:.75rem;color:var(--sage)}
-
-          /* Starting situations */
-          .symptoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage);border-left:1px solid var(--light-sage)}
-          .symptoms li{border-right:1px solid var(--light-sage);border-bottom:1px solid var(--light-sage);padding:22px 24px;background:var(--warm-white)}
-          .symptoms strong{display:block;font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3;margin-bottom:6px}
-          .symptoms p{font-size:.925rem;line-height:1.5}
-          .after-line{margin-top:26px;max-width:70ch;font-size:1.05rem;color:var(--ink)}
-
-          /* Three starting points */
-          .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .start{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:26px 24px;background:var(--warm-white);display:flex;flex-direction:column}
-          .start h3{font-size:1.45rem;margin-bottom:10px}
-          .start > p{font-size:.95rem;line-height:1.5}
-          .start ul{margin-top:16px}
-          .start li{position:relative;padding:8px 0 8px 20px;font-size:.9rem;line-height:1.45;border-top:1px solid var(--light-sage)}
-          .start li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:2px;background:var(--c)}
-
-          /* What we implement */
-          .cap-list{margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage)}
-          .cap-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--light-sage);align-items:start;scroll-margin-top:110px}
-          .cap-row h3{display:flex;align-items:center;gap:12px;font-size:1.35rem}
-          .cap-row h3::before{content:"";width:5px;height:26px;border-radius:3px;background:var(--c);flex:0 0 auto}
-          .cap-row p{font-size:.975rem;line-height:1.55}
-          .cap-row .tags{margin:0}
-
-          /* Why implementations fail */
-          .fails{margin-top:clamp(36px,4vw,52px);border-top:1px solid var(--light-sage)}
-          .fails li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--light-sage);align-items:baseline}
-          .fails .cause{display:flex;align-items:baseline;gap:14px;font-size:1.2rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
-          .fails .n{font-size:.875rem;font-weight:700;color:var(--coral)}
-          .fails p{font-size:1rem;line-height:1.55}
-
-          /* Platforms */
-          .plat-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:clamp(36px,4vw,52px)}
-          .pg h3{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:700;margin-bottom:10px}
-          .pg h3::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--c);flex:0 0 auto}
-          .pg ul{display:flex;flex-wrap:wrap;gap:6px}
-          .pg a,.pg span{font-size:.875rem;font-weight:500;padding:5px 10px;background:var(--warm-white);border:1px solid var(--light-sage);border-radius:4px;color:var(--ink);text-decoration:none;transition:border-color var(--t) var(--ease)}
-          .pg a:hover{border-color:var(--sage)}
-          .plat-note{margin-top:28px;max-width:72ch;font-size:1.05rem;color:var(--ink)}
-
-          /* Process */
-          .flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(40px,5vw,64px)}
-          .flow6 li{padding-right:18px}
-          .flow6 .bar{height:4px;background:var(--light-sage);margin-bottom:22px;position:relative}
-          .flow6 .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:40%;background:var(--c)}
-          .flow6 .num{font-weight:700;letter-spacing:-.02em;font-size:2.4rem;line-height:1;color:var(--sage)}
-          .flow6 h3{font-size:1.3rem;margin:8px 0 6px}
-          .flow6 p{font-size:.9rem;line-height:1.45}
-
-          /* Before and after */
-          .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(36px,4vw,52px)}
-          .panel{border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);background:var(--warm-white);padding:clamp(22px,3vw,34px)}
-          .panel h3{font-size:1.35rem;margin-bottom:6px}
-          .panel-k{font-size:.8125rem;font-weight:600;color:var(--sage);margin-bottom:14px}
-          .gets li{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--light-sage);font-size:.95rem;line-height:1.45;color:var(--ink)}
-          .gets svg{flex:0 0 auto;margin-top:4px;color:var(--sage)}
-
-          /* Connected services */
-          .conn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(32px,4vw,44px)}
-          .conn a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--light-sage);border-top:5px solid var(--c);border-radius:var(--r);padding:20px 20px 22px;background:var(--warm-white);text-decoration:none;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease)}
-          .conn a:hover{transform:translateY(-3px);border-color:var(--sage);border-top-color:var(--c)}
-          .conn strong{font-size:1.15rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
-          .conn span{font-size:.875rem;line-height:1.45}
-
-          /* FAQ */
-          .faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,72px);align-items:start}
-          .faq-wrap h2{font-size:clamp(1.8rem,3vw,2.4rem)}
-          .faq-grp + .faq-grp{margin-top:36px}
-          .faq-grp > .label{margin-bottom:6px}
-          .qa{border-top:1px solid var(--light-sage)}
-          .faq-grp .qa:last-child{border-bottom:1px solid var(--light-sage)}
-          .qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-weight:700;font-size:1.075rem;color:var(--ink);letter-spacing:-.01em;line-height:1.35}
-          .qa summary::-webkit-details-marker{display:none}
-          .qa summary::after{content:"+";flex:0 0 auto;font-weight:400;font-size:1.5rem;color:var(--sage);line-height:1}
-          .qa[open] summary::after{content:"\\2212"}
-          .qa p{padding:0 0 20px;max-width:68ch;font-size:1rem}
-          .trust-note{margin-top:32px;font-size:.85rem;color:var(--sage);max-width:72ch}
-
-          @media (max-width:1040px){
-            .crm-hero .hero-grid{grid-template-columns:1fr}
-            .symptoms{grid-template-columns:repeat(2,minmax(0,1fr))}
-            .starts{grid-template-columns:1fr}
-            .cap-row{grid-template-columns:1fr;gap:10px}
-            .plat-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
-            .flow6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
-            .faq-wrap{grid-template-columns:1fr}
-            .conn{grid-template-columns:repeat(2,minmax(0,1fr))}
-          }
-          @media (max-width:680px){
-            .lead-fig{clip-path:polygon(0 0,calc(100% - 32px) 0,100% 32px,100% 100%,0 100%)}
-            .symptoms,.two-col,.conn,.plat-groups{grid-template-columns:1fr}
-            .fails li{grid-template-columns:1fr;gap:6px}
-            .flow6{grid-template-columns:1fr 1fr}
-          }
-        ` }} />
-
-        {/* Hero */}
-        <section className="crm-hero" aria-labelledby="hero-title">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <div className="ribbon" aria-hidden="true">
-                <span style={{ background: 'var(--coral)' }}></span>
-                <span style={{ background: 'var(--butter)' }}></span>
-                <span style={{ background: 'var(--sky)' }}></span>
-              </div>
-              <p className="label">Services / CRM implementation</p>
-              <h1 id="hero-title">CRM implementation services, built around how you sell</h1>
-              <p className="sub">
-                Sage Kite sets up CRMs that teams actually use. We map how you win and keep customers, then build the pipeline, data, automation and reporting to match, so every lead has an owner and a next step.
-              </p>
-              <div className="cta-row">
-                <Link href="/contact" className="btn">Discuss your CRM</Link>
-                <Link href="#what-we-implement" className="link">See what&apos;s included</Link>
-              </div>
-              <p className="hero-facts">
-                <span><span className="dot" style={c('var(--sage)')}></span>{PLATFORMS.length} platforms, or custom</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>New, existing or migrating</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Fixed price, agreed up front</span>
-              </p>
-            </div>
-
-            <figure className="lead-fig" aria-labelledby="lead-title">
-              <div className="ui">
-                <p className="ui-title"><b id="lead-title">A new lead in a well-set-up CRM</b><span>Example</span></p>
-                <ol className="lsteps">
-                  <li style={c('var(--butter)')}><span className="dot"></span>Enquiry captured<small>Form</small></li>
-                  <li style={c('var(--sage)')}><span className="dot"></span>Owner assigned<small>Routing</small></li>
-                  <li style={c('var(--sky)')}><span className="dot"></span>Follow-up starts<small>Automation</small></li>
-                  <li style={c('var(--coral)')}><span className="dot"></span>Call booked and held<small>Your team</small></li>
-                  <li style={c('var(--ink)')}><span className="dot"></span>Deal moves stage<small>Pipeline</small></li>
-                  <li style={c('var(--sage)')}><span className="dot"></span>Source to revenue reported<small>Dashboard</small></li>
-                </ol>
-              </div>
-              <figcaption>Illustrative. Your process is mapped in discovery.</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Starting situations */}
-        <section className="pale sec" id="problems" aria-labelledby="problems-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Common starting situations</p>
-              <h2 id="problems-title">Most CRM problems are setup problems.</h2>
-            </div>
-            <ul className="symptoms">
-              {symptoms.map((x) => (
-                <li key={x.title}><strong>{x.title}</strong><p>{x.text}</p></li>
-              ))}
-            </ul>
-            <p className="after-line">The platform is rarely the cause. These come from a CRM set up without a map of how the business actually sells, and they can usually be fixed without switching.</p>
-          </div>
-        </section>
-
-        {/* Three starting points */}
-        <section className="sec" id="starting-points" aria-labelledby="starts-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Three starting points</p>
-              <h2 id="starts-title">A new CRM, one that needs fixing, or a move to a new one.</h2>
-            </div>
-            <div className="starts">
-              <div className="start" style={c('var(--sage)')}>
-                <h3>New CRM setup</h3>
-                <p>You are choosing or starting a CRM and want it right before the team relies on it.</p>
-                <ul>
-                  <li>Platform recommendation, if you have not chosen</li>
-                  <li>Process mapped before configuration</li>
-                  <li>Pipeline, automation and reporting built</li>
-                  <li>Tested and trained before go-live</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--sky)')}>
-                <h3>CRM cleanup and optimisation</h3>
-                <p>You have a CRM, but it has drifted away from how the business works.</p>
-                <ul>
-                  <li>Audit of data, pipeline and automations</li>
-                  <li>Duplicates, fields and tags cleaned up</li>
-                  <li>Pipeline and workflows rebuilt to fit</li>
-                  <li>Reporting the team can trust</li>
-                </ul>
-              </div>
-              <div className="start" style={c('var(--coral)')}>
-                <h3>CRM migration</h3>
-                <p>You are moving from spreadsheets or another platform.</p>
-                <ul>
-                  <li>Export options confirmed in discovery</li>
-                  <li>Data mapped, cleaned and de-duplicated</li>
-                  <li>Workflows rebuilt, not just copied</li>
-                  <li>Old tools retired once the new setup is live</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* What we implement */}
-        <section className="rule sec" id="what-we-implement" aria-labelledby="impl-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">What we implement</p>
-              <h2 id="impl-title">What CRM implementation covers.</h2>
-              <p className="sub">Your proposal lists which of these your project includes. What is possible depends on the platform and plan, which we confirm in discovery.</p>
-            </div>
-            <div className="cap-list">
-              {capabilities.map((cap) => (
-                <div key={cap.title} className="cap-row" style={c(cap.color)} id={cap.title.startsWith('Custom') ? 'custom-crm' : undefined}>
-                  <h3>{cap.title}</h3>
-                  <p>{cap.text}</p>
-                  <div className="tags">
-                    {cap.tags.map((t) => <span key={t} className="tag">{t}</span>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Why implementations fail */}
-        <section className="pale sec" id="why-crms-fail" aria-labelledby="fail-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Getting it right</p>
-              <h2 id="fail-title">Why CRM implementations fail, and what we do instead.</h2>
-              <p className="sub">The same few causes come up again and again. None of them is about the software.</p>
-            </div>
-            <ol className="fails">
-              {failures.map((f, i) => (
-                <li key={f.cause}>
-                  <span className="cause"><span className="n">{String(i + 1).padStart(2, '0')}</span>{f.cause}</span>
-                  <p>{f.fix}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Platforms */}
-        <section className="sec" id="platforms" aria-labelledby="platforms-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Platforms</p>
-              <h2 id="platforms-title">The platforms we implement.</h2>
-              <p className="sub">General CRMs and industry platforms, each set up around your process. Each platform page explains the work in detail.</p>
-            </div>
-            <div className="plat-groups">
-              {groups.map((g) => (
-                <div key={g.id} className="pg" style={c(g.color)}>
-                  <h3>{g.label}</h3>
-                  <ul>
-                    {g.platforms.map((p) => (
-                      <li key={p.name}>
-                        {p.slug ? <Link href={`/platforms/${p.slug}`}>{p.name}</Link> : <span>{p.name}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="plat-note">Not sure which platform fits? <Link className="link" href="/platforms">Compare the platforms we implement</Link>. If none fits how you sell, we can build a <a className="link" href="#custom-crm">custom CRM</a>.</p>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="rule sec" id="process" aria-labelledby="process-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">How it works</p>
-              <h2 id="process-title">How a CRM implementation runs.</h2>
-            </div>
-            <ol className="flow6">
-              <li style={c('var(--butter)')}><div className="bar"></div><div className="num">01</div><h3>Discovery</h3><p>How you sell, your current tools and data, access and who signs off.</p></li>
-              <li style={c('var(--sage)')}><div className="bar"></div><div className="num">02</div><h3>Proposal</h3><p>Deliverables, exclusions, milestones and a fixed project price.</p></li>
-              <li style={c('var(--sky)')}><div className="bar"></div><div className="num">03</div><h3>Process map</h3><p>Stages, ownership, fields and automations agreed before building.</p></li>
-              <li style={c('var(--coral)')}><div className="bar"></div><div className="num">04</div><h3>Build</h3><p>Configuration, data migration, workflows and integrations.</p></li>
-              <li style={c('var(--ink)')}><div className="bar"></div><div className="num">05</div><h3>Test</h3><p>Every path run end to end with test leads before go-live.</p></li>
-              <li style={c('var(--light-sage)')}><div className="bar"></div><div className="num">06</div><h3>Handover</h3><p>Training by role, documentation and optional maintenance.</p></li>
-            </ol>
-          </div>
-        </section>
-
-        {/* Before and after */}
-        <section className="tint sec" id="handover" aria-labelledby="handover-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Before and after</p>
-              <h2 id="handover-title">What we need from you, and what you receive.</h2>
-            </div>
-            <div className="two-col">
-              <div className="panel" style={c('var(--butter)')}>
-                <h3>What we need</h3>
-                <p className="panel-k">Confirmed during discovery</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />Admin access to your CRM, or your platform choice</li>
-                  <li><Check size={15} aria-hidden="true" />Time with the people who sell and follow up</li>
-                  <li><Check size={15} aria-hidden="true" />Exports from spreadsheets or your current system</li>
-                  <li><Check size={15} aria-hidden="true" />Access to forms, calendars and tools to connect</li>
-                  <li><Check size={15} aria-hidden="true" />A decision maker for sign-off</li>
-                </ul>
-              </div>
-              <div className="panel" style={c('var(--sage)')}>
-                <h3>At handover</h3>
-                <p className="panel-k">Final scope set in your proposal</p>
-                <ul className="gets">
-                  <li><Check size={15} aria-hidden="true" />A configured, tested CRM</li>
-                  <li><Check size={15} aria-hidden="true" />Clean, migrated data</li>
-                  <li><Check size={15} aria-hidden="true" />Pipelines and automations that match your process</li>
-                  <li><Check size={15} aria-hidden="true" />Dashboards for the numbers you run on</li>
-                  <li><Check size={15} aria-hidden="true" />Documentation and training by role</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Connected services */}
-        <section className="sec" id="system" aria-labelledby="conn-title">
-          <div className="wrap">
-            <div className="head">
-              <p className="label">Where the CRM sits</p>
-              <h2 id="conn-title">The CRM is one part of the growth system.</h2>
-              <p className="sub">It records and routes every lead. The work around it decides what to sell, brings demand in and keeps the system running.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="rule sec" id="faq" aria-labelledby="faq-title">
-          <div className="wrap faq-wrap">
-            <div>
-              <p className="label">Questions</p>
-              <h2 id="faq-title">CRM implementation FAQs</h2>
-            </div>
-            <div>
-              {faqGroups.map((group) => (
-                <div className="faq-grp" key={group.label}>
-                  <p className="label">{group.label}</p>
-                  {group.items.map((f) => (
-                    <details className="qa" key={f.q}>
-                      <summary>{f.q}</summary>
-                      <p>{f.a}</p>
-                    </details>
-                  ))}
-                </div>
-              ))}
-              <p className="trust-note">Platform names are trademarks of their owners. Sage Kite is an independent consultant and is not affiliated with, endorsed by or certified by the platforms listed. GoHighLevel work is delivered with <a href="https://www.ghlscaleup.com" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline', textDecorationThickness: '1px', textUnderlineOffset: '3px' }}>GHL Scale Up</a>.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className="tint final" id="contact" aria-labelledby="final-title">
-          <div className="wrap">
-            <div className="final-inner">
-              <p className="final-words" aria-hidden="true">
-                <span><span className="dot" style={c('var(--butter)')}></span>Process</span>
-                <span><span className="dot" style={c('var(--sage)')}></span>CRM</span>
-                <span><span className="dot" style={c('var(--sky)')}></span>Team</span>
-                <span><span className="dot" style={c('var(--coral)')}></span>Growth</span>
-              </p>
-              <h2 id="final-title">Build a CRM your team relies on.</h2>
-              <p className="sub">A discovery call looks at how you sell today, the system you have or are considering, and what a fixed-scope project would cover.</p>
-              <div className="cta-row">
-                <Link href="/book" className="btn">Book a discovery call</Link>
-                <Link href="/platforms" className="link">See the platforms we implement</Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Header />
+
+      <main id="main">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .crm-page {
+            --warm-white: #f7f5ee;
+            --ink: #243746;
+            --dark-sage: #344033;
+            --sage: #596b57;
+            --light-sage: #d5ddd2;
+            --pale-sage: #e9eee7;
+            --coral: #d96f4f;
+            --coral-soft: #f5d6ca;
+            --butter: #efc75e;
+            --butter-soft: #f9edc4;
+            --sky: #4f82a3;
+            --sky-soft: #d6e4ee;
+            --r: 10px;
+            --sans: 'Manrope', Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            font-family: var(--sans);
+            color: var(--ink);
+            line-height: 1.6;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            background: var(--warm-white);
+          }
+          .crm-page * { box-sizing: border-box; }
+          .crm-page h1, .crm-page h2, .crm-page h3 {
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin: 0;
+            font-weight: 800;
+          }
+          .crm-page h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 17em; }
+          .crm-page h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+          .crm-page p { margin: 0; }
+          .crm-page .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+          .crm-page .label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 14px;
+          }
+          .crm-page .sub {
+            font-size: 1.1rem;
+            color: #3d5262;
+            max-width: 40em;
+            margin-top: 18px;
+          }
+          .crm-page section { padding: clamp(64px, 9vw, 112px) 0; }
+          .crm-page .btn {
+            display: inline-block;
+            background: var(--coral);
+            color: var(--ink);
+            font-weight: 700;
+            padding: 15px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 0;
+            box-shadow: 0 3px 0 rgba(36, 55, 70, 0.18);
+            transition: transform 0.15s;
+            font-size: 1rem;
+            cursor: pointer;
+          }
+          .crm-page .btn:hover { transform: translateY(-2px); }
+          .crm-page .btn-light {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: none;
+          }
+          .crm-page .btn-light:hover { background: rgba(255, 255, 255, 0.12); }
+          .crm-page .text-link {
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 5px;
+            color: var(--ink);
+          }
+          .crm-page .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 26px;
+            align-items: center;
+            margin-top: 30px;
+          }
+          .crm-page .sec-head { max-width: 46em; }
+          .crm-page .sec-head .sub { margin-top: 14px; }
+
+          /* Hero */
+          .crm-page .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px); position: relative; overflow: hidden; }
+          .crm-page .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+          }
+          .crm-page .hero h1 { font-size: clamp(2rem, 4.3vw, 3.15rem); margin-bottom: 22px; }
+          .crm-page .u {
+            background: linear-gradient(transparent 82%, var(--butter) 82%);
+            padding: 0 0.04em;
+          }
+          .crm-page .hero .lede { font-size: 1.08rem; color: #3d5262; max-width: 34em; }
+          .crm-page .sm-print { margin-top: 16px; font-size: 0.88rem; color: #3d5262; }
+          .crm-page .hero-visual {
+            position: relative;
+            background: var(--pale-sage);
+            padding: 34px 28px 48px;
+            clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%);
+          }
+
+          /* 4-platform matrix visual */
+          .crm-page .mxv { padding: 30px 26px; display: block; }
+          .crm-page .mx {
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 6px 6px 0 rgba(36, 55, 70, 0.15);
+          }
+          .crm-page .mxh, .crm-page .mxr {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            gap: 8px;
+            align-items: center;
+          }
+          .crm-page .mxh b {
+            font-size: 0.62rem;
+            color: #fff;
+            border-radius: 99px;
+            padding: 4px 2px;
+            text-align: center;
+            overflow: hidden;
+            font-weight: 800;
+          }
+          .crm-page .mxr {
+            padding: 11px 0;
+            border-top: 1px solid var(--light-sage);
+            margin-top: 8px;
+          }
+          .crm-page .mxr span { font-weight: 700; font-size: 0.92rem; }
+          .crm-page .mxr i {
+            display: block;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin: 0 auto;
+          }
+          .crm-page .mxv .hv-caption {
+            position: static;
+            margin: 18px 0 0;
+            text-align: right;
+            font-size: 0.72rem;
+            color: var(--sage);
+          }
+
+          .crm-page .tint2 { background: var(--pale-sage); }
+
+          /* Services (sv7s) */
+          .crm-page .sv7s {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 34px;
+            list-style: none;
+            padding: 0;
+          }
+          .crm-page .sv7 {
+            background: #fff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 5px 5px 0 var(--light-sage);
+          }
+          .crm-page .cap-ico {
+            display: grid;
+            place-items: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--c);
+            color: var(--ink);
+            margin-bottom: 14px;
+          }
+          .crm-page .sv7 h3 { font-size: 1.2rem; margin: 0 0 6px; }
+          .crm-page .sv7 > p { margin: 0 0 12px; color: #3d5262; font-size: 0.96rem; }
+          .crm-page .sv7 ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid var(--light-sage);
+          }
+          .crm-page .sv7 li {
+            padding: 8px 0 0 22px;
+            position: relative;
+            font-size: 0.92rem;
+          }
+          .crm-page .sv7 li:before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 15px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c);
+          }
+
+          /* Platform cards (pl4s) */
+          .crm-page .pl4s {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 34px;
+            list-style: none;
+            padding: 0;
+          }
+          .crm-page .pl4 {
+            background: #fff;
+            border-radius: 20px;
+            padding: 26px 28px;
+            border-top: 8px solid var(--c);
+            box-shadow: 5px 5px 0 var(--light-sage);
+          }
+          .crm-page .pl4 h3 { font-size: 1.4rem; margin: 0; }
+          .crm-page .pl4 > p { margin: 4px 0 12px; color: #3d5262; }
+          .crm-page .pl4 ul { list-style: none; padding: 0; margin: 0 0 16px; }
+          .crm-page .pl4 li { padding: 5px 0 5px 22px; position: relative; }
+          .crm-page .pl4 li:before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 13px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c);
+          }
+          .crm-page .pl4 .go {
+            font-weight: 800;
+            border-bottom: 2px solid var(--c);
+            text-decoration: none;
+            color: var(--ink);
+          }
+
+          /* Industries (in7s) */
+          .crm-page .in7s {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 34px;
+            list-style: none;
+            padding: 0;
+          }
+          .crm-page .in7 {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 5px 5px 0 var(--light-sage);
+            display: flex;
+            flex-direction: column;
+          }
+          .crm-page .tag7 {
+            align-self: flex-start;
+            background: var(--c);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.78rem;
+            border-radius: 99px;
+            padding: 4px 12px;
+            margin-bottom: 12px;
+          }
+          .crm-page .in7:nth-child(4) .tag7 { color: var(--ink); }
+          .crm-page .in7 h3 { font-size: 1.15rem; margin: 0 0 6px; }
+          .crm-page .in7 p { margin: 0 0 14px; color: #3d5262; font-size: 0.95rem; flex: 1; }
+          .crm-page .in7 .go {
+            font-weight: 800;
+            border-bottom: 2px solid var(--c);
+            align-self: flex-start;
+            text-decoration: none;
+            color: var(--ink);
+          }
+          .crm-page .other7 {
+            margin-top: 30px;
+            background: var(--dark-sage);
+            color: #f1f3ec;
+            border-radius: 20px;
+            padding: 28px 32px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+          }
+          .crm-page .other7 h3 { color: #fff; margin: 0 0 6px; font-size: 1.3rem; }
+          .crm-page .other7 p { margin: 0; color: #cfd8cc; max-width: 640px; }
+
+          /* How it works (how) */
+          .crm-page .how {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 44px;
+            list-style: none;
+            padding: 0;
+            counter-reset: h;
+          }
+          .crm-page .how li {
+            position: relative;
+            padding: 0 18px 0 0;
+            font-size: 0.93rem;
+            color: #3d5262;
+          }
+          .crm-page .how li b {
+            display: block;
+            color: var(--ink);
+            font-size: 1rem;
+            margin-bottom: 2px;
+          }
+          .crm-page .how li:before {
+            counter-increment: h;
+            content: counter(h);
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+          }
+          .crm-page .how li:not(:last-child):after {
+            content: "";
+            position: absolute;
+            left: 36px;
+            right: 6px;
+            top: 14px;
+            border-top: 2px dashed var(--sage);
+          }
+
+          /* VA band */
+          .crm-page .vaband {
+            background: var(--dark-sage);
+            color: #f1f3ec;
+            padding: clamp(48px, 7vw, 84px) 0;
+          }
+          .crm-page .vaband h2 { color: #fff; }
+          .crm-page .vaband .sub { color: #cfd8cc; }
+          .crm-page .vaband .label { color: var(--butter); }
+          .crm-page .va-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: clamp(24px, 5vw, 64px);
+            align-items: center;
+          }
+          .crm-page .va-chips {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+          }
+          .crm-page .va-chips li {
+            background: var(--c);
+            color: #fff;
+            font-weight: 800;
+            border-radius: 99px;
+            padding: 14px 22px;
+            text-align: center;
+            font-size: 1.05rem;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+          }
+
+          /* Cost chips */
+          .crm-page .cchips {
+            list-style: none;
+            padding: 0;
+            margin: 26px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+          }
+          .crm-page .cchips li {
+            background: var(--pale-sage);
+            border-radius: 99px;
+            padding: 12px 22px;
+            font-weight: 700;
+          }
+
+          /* Guides */
+          .crm-page .guides {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 40px;
+            list-style: none;
+            padding: 0;
+          }
+          .crm-page .guide {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px 18px 22px;
+            border-left: 6px solid var(--c);
+            box-shadow: 5px 5px 0 var(--light-sage);
+            text-decoration: none;
+            color: var(--ink);
+          }
+          .crm-page .guide .tag {
+            align-self: flex-start;
+            background: var(--soft, var(--pale-sage));
+            border: 1px solid var(--c);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 999px;
+            padding: 3px 10px;
+          }
+          .crm-page .guide h3 { font-size: 1.05rem; line-height: 1.25; }
+          .crm-page .guide p { font-size: 0.9rem; color: #3d5262; }
+          .crm-page .guide .go {
+            margin-top: auto;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            text-decoration-thickness: 2px;
+            font-size: 0.92rem;
+          }
+          .crm-page .all-guides { margin-top: 26px; }
+
+          /* FAQ */
+          .crm-page .faq7 { max-width: 100%; }
+          .crm-page .fq {
+            background: #fff;
+            border-radius: 14px;
+            padding: 0;
+            margin-top: 12px;
+            box-shadow: 4px 4px 0 var(--light-sage);
+          }
+          .crm-page .fq summary {
+            cursor: pointer;
+            font-weight: 700;
+            padding: 18px 54px 18px 22px;
+            list-style: none;
+            position: relative;
+            font-size: 1.05rem;
+          }
+          .crm-page .fq summary::-webkit-details-marker { display: none; }
+          .crm-page .fq summary:after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--coral);
+            font-weight: 700;
+          }
+          .crm-page .fq[open] summary:after { content: "\\2212"; }
+          .crm-page .fq p { margin: 0; padding: 0 22px 20px; color: #3d5262; }
+
+          /* Enquiry */
+          .crm-page .enq { background: var(--dark-sage); color: #f1f3ec; }
+          .crm-page .enq h2 { color: #fff; }
+          .crm-page .enq .sub { color: #cfd8cc; }
+          .crm-page .enq .label { color: var(--butter); }
+          .crm-page .cta-final { max-width: 720px; }
+          .crm-page .cta-final .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+
+          /* Responsive */
+          @media (max-width: 1000px) {
+            .crm-page .hero-grid { grid-template-columns: 1fr; }
+            .crm-page .sv7s { grid-template-columns: 1fr 1fr; }
+            .crm-page .pl4s { grid-template-columns: 1fr; }
+            .crm-page .in7s { grid-template-columns: 1fr 1fr; }
+            .crm-page .how { grid-template-columns: 1fr 1fr; gap: 28px 10px; }
+            .crm-page .how li:nth-child(2):after { display: none; }
+            .crm-page .va-grid { grid-template-columns: 1fr; }
+            .crm-page .guides { grid-template-columns: 1fr 1fr; }
+            .crm-page .hero-visual { padding: 24px 6px; }
+          }
+          @media (max-width: 560px) {
+            .crm-page { font-size: 16px; }
+            .crm-page .sv7s,
+            .crm-page .in7s,
+            .crm-page .how,
+            .crm-page .guides { grid-template-columns: 1fr; }
+            .crm-page .other7 { padding: 22px; }
+            .crm-page .how li:after { display: none !important; }
+            .crm-page .mxv { padding: 20px 0; }
+            .crm-page .mx { padding: 14px 12px; }
+            .crm-page .mxh b { font-size: 0.5rem; }
+            .crm-page .mxr span { font-size: 0.78rem; }
+            .crm-page .va-chips { grid-template-columns: 1fr; }
+          }
+        ` }} />
+
+        <div className="crm-page">
+          {/* HERO */}
+          <section className="hero" id="top">
+            <div className="wrap hero-grid">
+              <div className="hero-copy">
+                <p className="label">Our services</p>
+                <h1>
+                  Bloomerang, Mindbody, Dubsado and HoneyBook <span className="u">Setup Services</span>
+                </h1>
+                <p className="lede">
+                  Complete setup, data migration, fixes and cleanup, workflows and forms, team training and virtual assistants. All four platforms, one specialist team.
+                </p>
+                <div className="cta-row">
+                  <Link href="/contact" className="btn">Discuss Your Project</Link>
+                  <a href="#services" className="text-link">See what we do</a>
+                </div>
+                <p className="sm-print">Clients in the United States, Canada, the UK and more.</p>
+              </div>
+              <div className="hero-visual mxv" aria-hidden="true">
+                <div className="mx">
+                  <div className="mxh">
+                    <span></span>
+                    <b style={{ background: 'var(--sky)' }}>Bloomerang</b>
+                    <b style={{ background: 'var(--coral)' }}>Mindbody</b>
+                    <b style={{ background: 'var(--sage)' }}>Dubsado</b>
+                    <b style={{ background: 'var(--butter)', color: 'var(--ink)' }}>HoneyBook</b>
+                  </div>
+                  {["Complete setup", "Migration", "Fixes and cleanup", "Workflows and forms", "Training", "Virtual assistants"].map((row) => (
+                    <div className="mxr" key={row}>
+                      <span>{row}</span>
+                      <i style={{ background: 'var(--sky)' }} />
+                      <i style={{ background: 'var(--coral)' }} />
+                      <i style={{ background: 'var(--sage)' }} />
+                      <i style={{ background: 'var(--butter)' }} />
+                    </div>
+                  ))}
+                </div>
+                <p className="hv-caption">Every service, on all four platforms</p>
+              </div>
+            </div>
+          </section>
+
+          {/* SERVICES */}
+          <section className="tint2" id="services">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">What we do</p>
+                <h2>Six services, built around your platform</h2>
+                <p className="sub">Start with one, or combine them. A single workflow fix is a valid project.</p>
+              </div>
+              <ul className="sv7s">
+                {services.map((s) => (
+                  <li className="sv7" key={s.title} style={c(s.color)}>
+                    <span className="cap-ico">{s.icon}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    <ul>
+                      {s.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* PLATFORMS */}
+          <section id="platforms">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">By platform</p>
+                <h2>What we set up in each platform</h2>
+              </div>
+              <ul className="pl4s">
+                {platforms.map((p) => (
+                  <li className="pl4" key={p.title} style={c(p.color)}>
+                    <h3>{p.title}</h3>
+                    <p>{p.sub}</p>
+                    <ul>
+                      {p.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                    <Link href={p.href} className="go">Explore {p.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* INDUSTRIES */}
+          <section className="tint2" id="industries">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Who we work with</p>
+                <h2>Businesses we set these platforms up for</h2>
+              </div>
+              <ul className="in7s">
+                {industries.map((i) => (
+                  <li className="in7" key={i.title} style={c(i.tagColor)}>
+                    <span className="tag7">{i.tag}</span>
+                    <h3>{i.title}</h3>
+                    <p>{i.text}</p>
+                    <Link href={i.href} className="go">{i.linkText}</Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="other7">
+                <div>
+                  <h3>Another industry, or another system?</h3>
+                  <p>If your business is not listed, or you use a different system, tell us about it. We are happy to discuss what you need and whether we can help.</p>
+                </div>
+                <Link href="/contact" className="btn">Discuss your industry or system</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* HOW IT WORKS */}
+          <section id="how">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">How it works</p>
+                <h2>How a project runs</h2>
+              </div>
+              <ol className="how">
+                <li><b>Discuss</b>Tell us what you need.</li>
+                <li><b>Plan</b>We agree the scope and price.</li>
+                <li><b>Build and test</b>We set it up and check every step.</li>
+                <li><b>Hand over</b>Training, then support if you want it.</li>
+              </ol>
+              <div className="cta-row" style={{ marginTop: '34px' }}>
+                <Link href="/contact" className="btn">Discuss Your Project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* VA BAND */}
+          <section className="vaband" id="assistants">
+            <div className="wrap va-grid">
+              <div>
+                <p className="label">Ongoing help</p>
+                <h2>Virtual assistants who know your platform</h2>
+                <p className="sub">
+                  Need hands for the day-to-day work in Bloomerang, Mindbody, Dubsado or HoneyBook? Our virtual assistants work inside your account so your team does not have to.
+                </p>
+                <div className="cta-row">
+                  <Link href="/contact" className="btn">Ask about a virtual assistant</Link>
+                </div>
+              </div>
+              <ul className="va-chips">
+                <li style={c('var(--sky)')}>Bloomerang</li>
+                <li style={c('var(--coral)')}>Mindbody</li>
+                <li style={c('var(--sage)')}>Dubsado</li>
+                <li style={{ background: 'var(--butter)', color: 'var(--ink)', fontWeight: 800, borderRadius: '99px', padding: '14px 22px', textAlign: 'center', fontSize: '1.05rem', boxShadow: '4px 4px 0 rgba(0,0,0,.25)', listStyle: 'none' }}>HoneyBook</li>
+              </ul>
+            </div>
+          </section>
+
+          {/* COST */}
+          <section id="cost">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Cost</p>
+                <h2>What shapes the price</h2>
+                <p className="sub">
+                  Price depends on the scope of your project. We share it once we know the scope. Your platform subscription is paid to the platform and is separate.
+                </p>
+              </div>
+              <ul className="cchips">
+                <li>Number of workflows</li>
+                <li>Amount and condition of your data</li>
+                <li>Forms and documents to build</li>
+                <li>Tools to connect</li>
+                <li>Training and support you want</li>
+              </ul>
+              <div className="cta-row" style={{ marginTop: '30px' }}>
+                <Link href="/contact" className="btn">Get a quote for your project</Link>
+              </div>
+            </div>
+          </section>
+
+          {/* GUIDES */}
+          <section className="tint2" id="guides">
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="label">Resources</p>
+                <h2>Guides and resources</h2>
+              </div>
+              <ul className="guides">
+                {guides.map((g) => (
+                  <li key={g.title}>
+                    <Link
+                      href={g.href}
+                      className="guide"
+                      style={{ ['--c' as string]: g.tagColor }}
+                    >
+                      <span className="tag">{g.tag}</span>
+                      <h3>{g.title}</h3>
+                      <p>{g.text}</p>
+                      <span className="go">Read the guide</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="all-guides">
+                <Link href="/blog" className="text-link">View all guides</Link>
+              </p>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section className="tint2" id="faq">
+            <div className="wrap faq7">
+              <div className="sec-head">
+                <p className="label">FAQ</p>
+                <h2>Service questions, answered</h2>
+              </div>
+              {faqs.map((f) => (
+                <details className="fq" key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {/* ENQUIRY */}
+          <section className="enq" id="enquiry">
+            <div className="wrap cta-final">
+              <p className="label">Discuss your project</p>
+              <h2>Let&apos;s Get Your Platform Working Better.</h2>
+              <p className="sub">
+                Whether you are setting up Bloomerang, Mindbody, Dubsado or HoneyBook, or fixing an account that has drifted, let&apos;s discuss your project.
+              </p>
+              <div className="cta-row">
+                <Link href="/contact" className="btn">Discuss Your Project</Link>
+                <Link href="/book" className="btn btn-light">Book a Discovery Call</Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
       <Footer />
     </>
   );
