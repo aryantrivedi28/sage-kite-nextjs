@@ -1,39 +1,10 @@
 import Link from 'next/link';
 
 const PLATFORMS = [
-  {
-    slug: 'bloomerang',
-    top: 'Nonprofit CRM',
-    name: 'Bloomerang',
-    desc: 'Donor management, fundraising records and workflows.',
-    accent: 'var(--sky)',
-    soft: 'var(--sky-soft)',
-  },
-  {
-    slug: 'mindbody',
-    top: 'Fitness and wellness',
-    name: 'Mindbody',
-    desc: 'Bookings, memberships, pricing and client management.',
-    accent: 'var(--coral)',
-    soft: 'var(--coral-soft)',
-  },
-  {
-    slug: 'dubsado',
-    top: 'Service businesses',
-    name: 'Dubsado',
-    desc: 'Lead management, proposals, contracts and workflows.',
-    accent: 'var(--sage)',
-    soft: 'var(--light-sage)',
-  },
-  {
-    slug: 'honeybook',
-    top: 'Service and creative',
-    name: 'HoneyBook',
-    desc: 'Lead forms, Smart Files, contracts, invoices and payments.',
-    accent: 'var(--butter)',
-    soft: 'var(--butter-soft)',
-    dark: true,
-  },
+  { slug: 'bloomerang', name: 'Bloomerang', desc: 'Donor records, gift forms, acknowledgements and reports.', accent: 'var(--sky)' },
+  { slug: 'mindbody',   name: 'Mindbody',   desc: 'Bookings, memberships, pricing and intro offers.',         accent: 'var(--coral)' },
+  { slug: 'dubsado',    name: 'Dubsado',    desc: 'Forms, proposals, contracts, payments and onboarding.',    accent: 'var(--sage)' },
+  { slug: 'honeybook',  name: 'HoneyBook',  desc: 'Lead forms, Smart Files, contracts, invoices and payments.',accent: 'var(--butter)', dark: true },
 ];
 
 export function PlatformCards() {
@@ -41,23 +12,22 @@ export function PlatformCards() {
     <section id="platforms">
       <div className="wrap">
         <div className="sec-head">
-          <p className="label">Current specialisations</p>
-          <h2>CRM Platforms We Work With</h2>
+          <p className="label">Our platforms</p>
+          <h2>Four platforms. One specialist team.</h2>
         </div>
-
         <ul className="pcards">
           {PLATFORMS.map((p) => (
             <li key={p.slug}>
               <Link
                 href={`/platforms/${p.slug}`}
                 className={`pcard${p.dark ? ' dk' : ''}`}
-                style={{ '--c': p.accent, '--soft': p.soft } as React.CSSProperties}
+                style={{ '--c': p.accent } as React.CSSProperties}
               >
-                <span className="pcard-top">{p.top}</span>
+                <span className="pcard-top">Setup · Migration · Support</span>
                 <span className="pcard-body">
                   <h3>{p.name}</h3>
                   <p>{p.desc}</p>
-                  <span className="go">{p.name} setup and support</span>
+                  <span className="go">Explore {p.name}</span>
                 </span>
               </Link>
             </li>

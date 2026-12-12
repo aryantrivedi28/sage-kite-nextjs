@@ -5,7 +5,7 @@ export function ProofWalkthrough() {
     <section id="proof">
       <div className="wrap">
         <div className="sec-head">
-          <span className="sample-tag">Sample walkthrough &middot; sample data, not a client project</span>
+          <span className="sample-tag">Sample walkthrough · sample data, not a client project</span>
           <h2>From membership form to report: a Bloomerang walkthrough</h2>
           <p className="sub">The four checks we make on a new donor or membership workflow.</p>
         </div>
@@ -21,7 +21,6 @@ export function ProofWalkthrough() {
               <div className="btnish">Join</div>
             </div>
           </li>
-
           <li className="pstep">
             <span className="num">2</span>
             <h3>Gift on the donor record</h3>
@@ -32,7 +31,6 @@ export function ProofWalkthrough() {
               <div className="r"><span>Status</span><span className="ok">Recorded</span></div>
             </div>
           </li>
-
           <li className="pstep">
             <span className="num">3</span>
             <h3>Acknowledgement sent</h3>
@@ -42,7 +40,6 @@ export function ProofWalkthrough() {
               <div className="r"><span>Delivery</span><span className="ok">Sent</span></div>
             </div>
           </li>
-
           <li className="pstep">
             <span className="num">4</span>
             <h3>Gift in the report</h3>
@@ -59,7 +56,6 @@ export function ProofWalkthrough() {
         <p className="proof-note">
           Illustrative sample using made-up records. It shows how we check a workflow, not the result of a client project.
         </p>
-
         <div className="cta-row">
           <Link href="/platforms/bloomerang" className="btn">Discuss your Bloomerang project</Link>
         </div>

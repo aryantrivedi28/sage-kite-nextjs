@@ -1,29 +1,28 @@
-export function HowItWorks() {
-  const steps = [
-    { num: '01', title: 'Understand', desc: 'Discovery, then a fixed-price proposal.', color: 'var(--butter)' },
-    { num: '02', title: 'Build', desc: 'Systems implemented and tested.', color: 'var(--sage)' },
-    { num: '03', title: 'Connect', desc: 'CRM, marketing and automation joined up. Team trained.', color: 'var(--sky)' },
-    { num: '04', title: 'Execute', desc: 'Marketing and specialist support run the system.', color: 'var(--coral)' },
-    { num: '05', title: 'Improve', desc: 'Maintenance and refinement as the business grows.', color: 'var(--light-sage)' },
-  ];
+import Link from 'next/link';
 
+const STEPS = [
+  { label: 'Discuss', body: 'Tell us what you need.' },
+  { label: 'Plan', body: 'We agree the scope and price.' },
+  { label: 'Build and test', body: 'We set it up and check every step.' },
+  { label: 'Hand over', body: 'Training, then support if you want it.' },
+];
+
+export function HowItWorks() {
   return (
-    <section className="tint" style={{ padding: 'clamp(72px,10vw,120px) 0' }}>
-      <div className="wrap reveal">
-        <p className="label">How it works</p>
-        <h2 style={{ maxWidth: '16em' }}>
-          Consultancy, implementation and ongoing execution, in one line.
-        </h2>
-        
-        <div className="steps">
-          {steps.map((step, i) => (
-            <div key={i} className="step" style={{ '--c': step.color } as React.CSSProperties}>
-              <div className="bar"></div>
-              <div className="num">{step.num}</div>
-              <h3>{step.title}</h3>
-              <p>{step.desc}</p>
-            </div>
+    <section className="tint2" id="how">
+      <div className="wrap">
+        <div className="sec-head">
+          <p className="label">How it works</p>
+          <h2>From first call to handover</h2>
+        </div>
+        <ol className="how">
+          {STEPS.map((s) => (
+            <li key={s.label}><b>{s.label}</b>{s.body}</li>
           ))}
+        </ol>
+        <div className="cta-row" style={{ marginTop: 34 }}>
+          <Link href="/contact" className="btn">Discuss Your Project</Link>
+          <Link href="/services/crm-implementation" className="text-link">See our services</Link>
         </div>
       </div>
     </section>

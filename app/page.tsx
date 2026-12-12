@@ -122,48 +122,41 @@
 //   );
 // }
 
-
-
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { Hero } from '../components/home/Hero';
+import { Capabilities } from '../components/home/Capabilities';
 import { PlatformCards } from '../components/home/PlatformCards';
+import { HowItWorks } from '../components/home/HowItWorks';
+import { VirtualAssistants } from '../components/home/VirtualAssistants';
 import { ProofWalkthrough } from '../components/home/ProofWalkthrough';
-import { CrmServices } from '../components/home/CrmServices';
 import { CrmGuides } from '../components/home/CrmGuides';
+import { FaqHome } from '../components/home/FaqHome';
 import { Founder } from '../components/home/Founder';
 import { EnquirySection } from '../components/home/EnquirySection';
 import type { Metadata } from 'next';
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from '@/content/share-image';
 
 export const metadata: Metadata = {
-  title: 'CRM Consulting Services, Setup & Support | Sage Kite',
+  title: 'Bloomerang, Mindbody, Dubsado & HoneyBook Specialists | Sage Kite',
   description:
-    'CRM consulting, setup, fixes and ongoing support. Specialist help with Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
-  keywords: [
-    'CRM Consulting',
-    'CRM Setup',
-    'CRM Implementation',
-    'Bloomerang',
-    'Mindbody',
-    'Dubsado',
-    'HoneyBook',
-  ],
+    'Setup, migration and support for Bloomerang, Mindbody, Dubsado and HoneyBook, with virtual assistants. Specialist CRM help. Discuss your project.',
+  keywords: ['Bloomerang', 'Mindbody', 'Dubsado', 'HoneyBook', 'CRM setup', 'CRM migration', 'CRM support', 'CRM virtual assistant'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Sage Kite',
     url: 'https://www.sagekite.com/',
-    title: 'CRM Consulting Services, Setup & Support | Sage Kite',
+    title: 'Bloomerang, Mindbody, Dubsado & HoneyBook Specialists | Sage Kite',
     description:
-      'CRM consulting, setup, fixes and ongoing support. Specialist help with Bloomerang, Mindbody, Dubsado and HoneyBook. Discuss your CRM project with Sage Kite.',
+      'Setup, migration and support for Bloomerang, Mindbody, Dubsado and HoneyBook, with virtual assistants. Specialist CRM help. Discuss your project.',
     images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CRM Consulting Services, Setup & Support | Sage Kite',
+    title: 'Bloomerang, Mindbody, Dubsado & HoneyBook Specialists | Sage Kite',
     description:
-      'CRM consulting, setup, fixes and ongoing support. Specialist help with Bloomerang, Mindbody, Dubsado and HoneyBook.',
+      'Setup, migration and support for Bloomerang, Mindbody, Dubsado and HoneyBook, with virtual assistants.',
     images: DEFAULT_TWITTER_IMAGES,
   },
 };
@@ -175,12 +168,31 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': 'https://www.sagekite.com/#webpage',
       url: 'https://www.sagekite.com/',
-      name: 'CRM Consulting Services, Setup & Support | Sage Kite',
+      name: 'Bloomerang, Mindbody, Dubsado & HoneyBook Specialists | Sage Kite',
       description:
-        'CRM consulting, setup, fixes and ongoing support. Specialist help with Bloomerang, Mindbody, Dubsado and HoneyBook.',
+        'Setup, migration and support for Bloomerang, Mindbody, Dubsado and HoneyBook, with virtual assistants. Specialist CRM help.',
       isPartOf: { '@id': 'https://www.sagekite.com/#website' },
       about: { '@id': 'https://www.sagekite.com/#organization' },
       inLanguage: 'en',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://www.sagekite.com/#faq',
+      isPartOf: { '@id': 'https://www.sagekite.com/#website' },
+      about: { '@id': 'https://www.sagekite.com/#organization' },
+      inLanguage: 'en',
+      mainEntity: [
+        { '@type': 'Question', name: 'Which platforms do you set up and support?', acceptedAnswer: { '@type': 'Answer', text: 'Bloomerang, Mindbody, Dubsado and HoneyBook. That is all we do, so we know each one well.' } },
+        { '@type': 'Question', name: 'Can you do the complete setup?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We build the forms, workflows and settings around how you work, test everything and train your team.' } },
+        { '@type': 'Question', name: 'Can you migrate our data from another system?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We prepare and clean your data, move it across and check the records afterwards. What is possible depends on what your current system can export.' } },
+        { '@type': 'Question', name: 'How much does it cost?', acceptedAnswer: { '@type': 'Answer', text: 'It depends on the scope of the project. We share the price once we know the scope. Your platform subscription is paid to the platform and is separate.' } },
+        { '@type': 'Question', name: 'How long does a project take?', acceptedAnswer: { '@type': 'Answer', text: 'It depends on the scope. We agree milestones with you before work starts.' } },
+        { '@type': 'Question', name: 'Do you offer virtual assistants?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, for all four platforms. A virtual assistant helps with the day-to-day work in your account. We agree what that covers when we talk.' } },
+        { '@type': 'Question', name: 'Can you fix an account we already have?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We review it, repair broken workflows, clean up data and document what we changed.' } },
+        { '@type': 'Question', name: 'Do we need a specialist, or can we do it ourselves?', acceptedAnswer: { '@type': 'Answer', text: "If your needs are simple, the platform's own onboarding may be enough. A specialist helps when you have a lot to build, data to move or little time." } },
+        { '@type': 'Question', name: 'Will you train our team?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Handover includes training and a written guide.' } },
+        { '@type': 'Question', name: 'How do we get started?', acceptedAnswer: { '@type': 'Answer', text: 'Tell us about your project and we will reply with next steps, or book a discovery call.' } },
+      ],
     },
   ],
 };
@@ -188,17 +200,17 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main>
         <Hero />
+        <Capabilities />
         <PlatformCards />
+        <HowItWorks />
+        <VirtualAssistants />
         <ProofWalkthrough />
-        <CrmServices />
         <CrmGuides />
+        <FaqHome />
         <Founder />
         <EnquirySection />
       </main>
