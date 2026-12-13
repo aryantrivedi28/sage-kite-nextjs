@@ -1102,31 +1102,50 @@ html {
    rounded corners and overflow:hidden; the table draws the outer edge and each cell draws its right and bottom
    lines, except the last column and the last row, which the outer edge closes. All the lines use --table-line. */
 .article-content table {
-  --table-line: var(--sage);
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: 0 0 28px;
-  font-size: 0.98rem;
-  border: 1px solid var(--table-line);
-  border-radius: var(--r);
-  overflow: hidden;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
 }
-.article-content thead { background: var(--pale-sage); }
-.article-content th {
-  text-align: left;
-  font-weight: 700;
-  color: var(--ink);
-  padding: 12px 16px;
-  border-right: 1px solid var(--table-line);
-  border-bottom: 1px solid var(--table-line);
+
+.article-content table thead,
+.article-content table tbody,
+.article-content table tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
 }
-.article-content td {
-  padding: 12px 16px;
-  border-right: 1px solid var(--table-line);
-  border-bottom: 1px solid var(--table-line);
+
+.article-content table th,
+.article-content table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   vertical-align: top;
-  color: var(--dark-sage);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+}
+
+.article-content table th {
+  background: #F7F5EE;
+  font-weight: 600;
+}
+
+.article-content table tr + tr td {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 640px) {
+  .article-content table {
+    white-space: normal;
+    font-size: 0.95rem;
+  }
+  .article-content table th,
+  .article-content table td {
+    padding: 0.5rem 0.6rem;
+  }
 }
 .article-content tr > :last-child { border-right: 0; }
 .article-content tbody tr:last-child td { border-bottom: 0; }
