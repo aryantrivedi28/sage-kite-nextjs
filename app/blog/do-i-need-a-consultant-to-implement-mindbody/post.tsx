@@ -11,7 +11,7 @@ const post: BlogPost = {
   category: 'CRM',
   author: AUTHOR,
   authorImage: AUTHOR_IMAGE,
-  publishedAt: '2026-11-11',
+  publishedAt: '2026-12-08',
   updatedAt: '2026-12-08',
   readingTime: '20 min read',
   featuredImage: '/images/blog/mindbody-onboarding-setup-help-timeline.png',
