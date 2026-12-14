@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/blog/JsonLd';
 import type { BlogPost } from '@/content/blog';
 import { getPublishedPosts } from '@/content/blog/live';
 import { featuredImageName, namedImageUrl } from '@/lib/sanity/image';
+import { ProjectHelpCard } from './ProjectHelpCard';
 
 /**
  * Page shell shared by every blog post (code and Sanity): header, hero, guide
@@ -96,9 +97,13 @@ export async function BlogArticleLayout({
               </div>
 
               <aside className="article-sidebar">
-                {post.guide && post.guide.length > 0 && (
-                  <BlogGuide items={post.guide} />
-                )}
+                <div className="flex flex-col gap-5">
+                  <ProjectHelpCard href="/book" />
+
+                  {post.guide && post.guide.length > 0 && (
+                    <BlogGuide items={post.guide} />
+                  )}
+                </div>
               </aside>
             </div>
 
