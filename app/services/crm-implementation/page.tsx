@@ -186,8 +186,47 @@ export default function CrmImplementationPage() {
         "@id": `${PAGE_URL}/#breadcrumb`,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Services", "item": PAGE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": `${SITE_URL}/services` },
+          { "@type": "ListItem", "position": 3, "name": "CRM Implementation" },
         ],
+      },
+      {
+        "@type": "Service",
+        "@id": `${PAGE_URL}/#service`,
+        "name": "CRM Implementation Services (Bloomerang, Mindbody, Dubsado & HoneyBook)",
+        "serviceType": "CRM Implementation",
+        "description": "Complete setup, data migration, fixes and cleanup, workflows and forms, team training and virtual assistants for Bloomerang, Mindbody, Dubsado and HoneyBook.",
+        "provider": {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "Canada" },
+          { "@type": "Country", "name": "United Kingdom" },
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "CRM Implementation Services",
+          "itemListElement": [
+            ...services.map((s) => ({
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": s.title,
+                "description": s.text,
+              },
+            })),
+            ...platforms.map((p) => ({
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": `${p.title} setup`,
+                "description": `${p.title}: ${p.sub}`,
+              },
+            })),
+          ],
+        },
+        "mainEntityOfPage": { "@id": `${PAGE_URL}/#webpage` },
       },
       {
         "@type": "FAQPage",
@@ -213,7 +252,8 @@ export default function CrmImplementationPage() {
       <Header />
 
       <main id="main">
-        <style dangerouslySetInnerHTML={{ __html: `
+        <style dangerouslySetInnerHTML={{
+          __html: `
           .crm-page {
             --warm-white: #f7f5ee;
             --ink: #243746;
