@@ -4,13 +4,6 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { CONTACT, CONTACT_WEBHOOK_URL, ENQUIRY_TYPES } from '@/content/contact';
 
-/*
- * Temporary submit handler supplied by the team lead: sends the enquiry straight
- * to a GoHighLevel inbound webhook. The webhook URL is CONTACT_WEBHOOK_URL in
- * content/contact.ts.
- */
-
-
 const GHL_WEBHOOK_URL = CONTACT_WEBHOOK_URL;
 
 type FormData = {
@@ -18,15 +11,19 @@ type FormData = {
   email: string;
   phone: string;
   service: string;
+  serviceOther: string;
   message: string;
 };
 
-/**
- * Enquiry form for /contact. A ?service=<value> query string
- * (e.g. /contact?service=marketing) preselects "What do you need?".
- */
 export function ContactForm() {
-  const [formData, setFormData] = useState<FormData>({ name: '', email: '', phone: '', service: '', message: '' });
+  const [formData, setFormData] = useState<FormData>({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    serviceOther: '',
+    message: '',
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -37,8 +34,15 @@ export function ContactForm() {
     if (s && ENQUIRY_TYPES.some((t) => t.value === s)) setFormData((f) => ({ ...f, service: s }));
   }, []);
 
-  const set = (k: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k: keyof FormData) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((f) => {
+      const next = { ...f, [k]: e.target.value };
+      // Clear the "Other" text when the visitor switches away from "Other"
+      if (k === 'service' && e.target.value !== 'other') next.serviceOther = '';
+      return next;
+    });
     if (error) setError('');
   };
 
@@ -48,7 +52,6 @@ export function ContactForm() {
     setIsSubmitting(true);
     setError('');
 
-    // Validate form data
     if (!formData.name.trim()) {
       setError('Please enter your name');
       setIsSubmitting(false);
@@ -61,13 +64,25 @@ export function ContactForm() {
       return;
     }
 
+    if (!formData.service) {
+      setError('Please choose what you need');
+      setIsSubmitting(false);
+      return;
+    }
+
+    if (formData.service === 'other' && !formData.serviceOther.trim()) {
+      setError('Please tell us what you need');
+      setIsSubmitting(false);
+      return;
+    }
+
     if (!formData.message.trim()) {
       setError('Please enter your message');
       setIsSubmitting(false);
       return;
     }
 
-    // No webhook configured yet: do not report a send that did not happen.
+    console.log('GHL_WEBHOOK_URL:', GHL_WEBHOOK_URL);
     if (!GHL_WEBHOOK_URL) {
       setError(`The form is not accepting enquiries yet. Please email ${CONTACT.email}`);
       setIsSubmitting(false);
@@ -75,19 +90,22 @@ export function ContactForm() {
     }
 
     try {
-      // Split name into first and last name
       const nameParts = formData.name.trim().split(' ');
       const firstName = nameParts[0];
       const lastName = nameParts.slice(1).join(' ') || '';
 
-      // Prepare payload for GoHighLevel
+      // If "Other" was chosen, send the typed text as the service value.
+      const serviceValue =
+        formData.service === 'other' ? formData.serviceOther.trim() : formData.service;
+
       const payload = {
         name: formData.name,
         first_name: firstName,
         last_name: lastName,
         email: formData.email,
         phone: formData.phone || '',
-        service: formData.service || 'Not specified',
+        service: serviceValue || 'Not specified',
+        service_other: formData.service === 'other' ? formData.serviceOther.trim() : '',
         message: formData.message,
         source: 'Website Contact Form',
         timestamp: new Date().toISOString(),
@@ -95,12 +113,9 @@ export function ContactForm() {
         user_agent: typeof window !== 'undefined' ? window.navigator.userAgent : '',
       };
 
-      // Send to GoHighLevel Webhook
       const response = await fetch(GHL_WEBHOOK_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
 
@@ -114,11 +129,10 @@ export function ContactForm() {
         email: '',
         phone: '',
         service: '',
+        serviceOther: '',
         message: '',
       });
 
-      setTimeout(() => setIsSuccess(false), 5000);
-      // Optional: Track conversion in Google Analytics
       if (typeof window !== 'undefined' && (window as any).gtag) {
         (window as any).gtag('event', 'generate_lead', {
           event_category: 'form',
@@ -127,7 +141,6 @@ export function ContactForm() {
       }
 
       setTimeout(() => setIsSuccess(false), 5000);
-
     } catch (err) {
       console.error('Form submission error:', err);
       setError('Something went wrong. Please try again.');
@@ -162,7 +175,7 @@ export function ContactForm() {
       <div className="cf-row">
         <div className="cf-field">
           <label htmlFor="cf-service">What do you need?</label>
-          <select id="cf-service" name="service" value={formData.service} onChange={set('service')}>
+          <select id="cf-service" name="service" required value={formData.service} onChange={set('service')}>
             <option value="" disabled>Choose a service</option>
             {ENQUIRY_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
           </select>
@@ -172,6 +185,22 @@ export function ContactForm() {
           <input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={formData.phone} onChange={set('phone')} />
         </div>
       </div>
+
+      {/* Shown only when "Other" is selected */}
+      {formData.service === 'other' && (
+        <div className="cf-field">
+          <label htmlFor="cf-service-other">Please specify <span aria-hidden="true">*</span></label>
+          <input
+            id="cf-service-other"
+            name="service_other"
+            required
+            autoFocus
+            placeholder="Tell us what you need"
+            value={formData.serviceOther}
+            onChange={set('serviceOther')}
+          />
+        </div>
+      )}
 
       <div className="cf-field">
         <label htmlFor="cf-message">How can we help? <span aria-hidden="true">*</span></label>
@@ -184,7 +213,7 @@ export function ContactForm() {
         <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
       </div>
 
-      <button type="submit" className="btn cf-submit" disabled={isSubmitting}>
+      <button type="submit" className="cf-submit btn" disabled={isSubmitting}>
         {isSubmitting ? 'Sending…' : <>Send enquiry <ArrowRight size={18} aria-hidden="true" /></>}
       </button>
 

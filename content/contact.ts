@@ -41,8 +41,5 @@ export const OFFICE_HOURS = [
 export const ENQUIRY_TYPES = [
   { value: 'consultancy', label: 'Consultancy (GTM, AI, fractional CMO)' },
   { value: 'crm-implementation', label: 'CRM implementation' },
-  { value: 'marketing', label: 'Marketing' },
-  { value: 'specialist-staffing', label: 'Specialist staffing' },
-  { value: 'white-label', label: 'White-label delivery (for agencies)' },
-  { value: 'not-sure', label: 'Not sure yet' },
+  { value: 'other', label: 'Other' },
 ];
