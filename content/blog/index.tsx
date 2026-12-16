@@ -106,6 +106,7 @@ import mindbodyMembershipsClassPacksContracts from '@/app/blog/mindbody-membersh
 import bloomerangDataConversion from '@/app/blog/bloomerang-data-conversion/post';
 import mindbodyAccountCleanupChecklist from '@/app/blog/mindbody-account-cleanup-checklist/post';
 import bloomerangEmailIntegrations from '@/app/blog/bloomerang-email-integrations/post';
+import mindbodyPaymentsProcessingFees from '@/app/blog/mindbody-payments-processing-fees/post';
 
 export * from './types';
 
@@ -131,6 +132,7 @@ export const posts: BlogPost[] = [
       bloomerangDataConversion,
       mindbodyAccountCleanupChecklist,
       bloomerangEmailIntegrations,
+      mindbodyPaymentsProcessingFees,
 ];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
