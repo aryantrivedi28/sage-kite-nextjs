@@ -41,5 +41,9 @@ export const OFFICE_HOURS = [
 export const ENQUIRY_TYPES = [
   { value: 'consultancy', label: 'Consultancy (GTM, AI, fractional CMO)' },
   { value: 'crm-implementation', label: 'CRM implementation' },
-  { value: 'other', label: 'Other' },
+  { value: 'Blooemrang service', label: 'Blooemrang service' },
+  { value: 'Mindbody service', label: 'Mindbody service' },
+  { value: 'Honeybook service', label: 'Honeybook service' },
+  { value: 'dubsado service', label: 'Dubsado service' },
+  { value: 'other-crm', label: 'Other CRM-related services' },
 ];
