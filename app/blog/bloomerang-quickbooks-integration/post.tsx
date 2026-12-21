@@ -11,8 +11,8 @@ const post: BlogPost = {
   category: 'CRM',
   author: AUTHOR,
   authorImage: AUTHOR_IMAGE,
-  publishedAt: '2026-12-21',
-  updatedAt: '2026-12-21',
+  publishedAt: '2026-12-18',
+  updatedAt: '2026-12-18',
   readingTime: '22 min read',
   featuredImage: '/images/blog/bloomerang-quickbooks-integration.png',
   imageAlt:
