@@ -108,6 +108,7 @@ import mindbodyAccountCleanupChecklist from '@/app/blog/mindbody-account-cleanup
 import bloomerangEmailIntegrations from '@/app/blog/bloomerang-email-integrations/post';
 import mindbodyPaymentsProcessingFees from '@/app/blog/mindbody-payments-processing-fees/post';
 import bloomerangQuickbooksIntegration from '@/app/blog/bloomerang-quickbooks-integration/post';
+import mindbodyWebsiteBookingWidgets from '@/app/blog/mindbody-website-booking-widgets/post';
 
 export * from './types';
 
@@ -135,6 +136,7 @@ export const posts: BlogPost[] = [
       bloomerangEmailIntegrations,
       mindbodyPaymentsProcessingFees,
       bloomerangQuickbooksIntegration,
+      mindbodyWebsiteBookingWidgets,
 ];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
