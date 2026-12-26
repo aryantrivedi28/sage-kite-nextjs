@@ -111,6 +111,7 @@ import bloomerangQuickbooksIntegration from '@/app/blog/bloomerang-quickbooks-in
 import mindbodyWebsiteBookingWidgets from '@/app/blog/mindbody-website-booking-widgets/post';
 import bloomerangIntegrationsOverview from '@/app/blog/bloomerang-integrations-overview/post';
 import mindbodyDataMigrationChecklist from '@/app/blog/mindbody-data-migration-checklist/post';
+import bloomerangThankYouEmailsReceipts from '@/app/blog/bloomerang-thank-you-emails-receipts/post';
 
 export * from './types';
 
@@ -141,6 +142,7 @@ export const posts: BlogPost[] = [
       mindbodyWebsiteBookingWidgets,
       bloomerangIntegrationsOverview,
       mindbodyDataMigrationChecklist,
+      bloomerangThankYouEmailsReceipts
 ];
 
 /* ─────────────────────────── Selectors ───────────────────────────────────
